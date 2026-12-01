@@ -43,7 +43,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .sec-sub{color:var(--text2);max-width:640px;font-size:.92rem;margin-bottom:2.5rem}
 .sec-rule{border:none;border-top:1px solid var(--border);margin-bottom:2.5rem}
 #tab-hero{background:var(--bg);position:relative}
-#tab-hero::before{content:'';position:absolute;inset:0;background:url('/bg-home-v3.webp') center/cover no-repeat;opacity:.15;pointer-events:none}
+#tab-hero::before{content:'';position:absolute;inset:0;background:url('/bg-home-v4.webp') center/cover no-repeat;opacity:.15;pointer-events:none}
 .hero-banner{width:100%;max-width:100%;height:auto;border-radius:0;margin-bottom:0;transition:transform .5s ease,filter .5s ease;cursor:pointer;display:block}
 .hero-banner:hover{transform:scale(1.015);filter:brightness(1.08)}
 .hero-banner-wrap{position:relative;margin-bottom:1.5rem;overflow:hidden;border-radius:8px}
