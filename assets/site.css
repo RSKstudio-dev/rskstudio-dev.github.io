@@ -1024,8 +1024,11 @@ body.light .hd-menu{box-shadow:0 18px 40px rgba(20,30,60,.14)}
 .hd-menu a{white-space:nowrap}
 /* page backdrops: soft edges in both themes, a light wash of the same art in light mode */
 .tab-panel::before{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 70%,transparent 100%)}
-body.light .tab-panel::before{opacity:.16!important;mix-blend-mode:normal!important;filter:saturate(.85) brightness(1.05)}
-body.light #tab-hero::before{opacity:.12!important}
+body.light .tab-panel::before{opacity:.42!important;mix-blend-mode:normal!important;filter:saturate(1.1) brightness(1.08) contrast(.9)}
+body.light #tab-hero::before{opacity:.32!important}
 body.light::before{opacity:.5}
 /* overflow-x:hidden on html+body turned body into the scroller and broke the sticky header; clip does not */
 html,body{overflow-x:clip!important;overflow-y:visible!important}
+/* light: panels sit on the backdrop, so they need a solid face */
+body.light :is(.lx,.lic-hl,.lic-card-new,.lic-card,.lic-box,.lic-allowed,.lic-prohibited,.eula-card,.sup-ch,.sup-detail,.sup-box,.qs-card,.qs-steps,.qs-info,.faq-item,.suite-featured,.xp-card,.cx-t,.cx-row,.vx-card,.vx-feat){background:rgba(255,255,255,.94)!important;backdrop-filter:blur(6px)}
+body.light .lx *{opacity:1}
