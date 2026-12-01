@@ -798,6 +798,23 @@ footer span{font-size:.8rem!important}
 /* quick start: platform names in the brand sans */
 .qs-platform-name{font-family:var(--fh)!important;font-size:.95rem!important;letter-spacing:.01em!important}
 .sft-gold,.sft-pink{border-color:rgba(0,229,255,.25)!important;color:var(--cyan)!important;background:rgba(0,229,255,.06)!important}
+
+/* race & drift showcase: footage first */
+.dx{border:1px solid rgba(255,160,40,.3);border-radius:16px;overflow:hidden;background:var(--card);margin-bottom:1.2rem}
+.dx-media{position:relative;aspect-ratio:1280/556;background:#05070f}
+.dx-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dx-over{position:absolute;left:0;right:0;bottom:0;padding:3.5rem 1.8rem 1.4rem;background:linear-gradient(0deg,rgba(6,7,26,.95) 0%,rgba(6,7,26,.6) 55%,rgba(6,7,26,0) 100%)}
+.dx-kick{font-family:var(--fh);font-weight:700;font-size:.9rem;color:#ffa028;letter-spacing:.02em}
+.dx-title{font-family:var(--fh);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1.05;color:#fff;margin:.2rem 0 0}
+.dx-body{display:grid;grid-template-columns:1.05fr 1fr;gap:1.8rem;padding:1.5rem 1.8rem 1.8rem}
+.dx-main .suite-featured-desc{margin-top:0}
+.dx-main .sf-btns{margin-top:1.1rem}
+.dx-gal{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-content:start}
+.dx-gal a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/8}
+.dx-gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.dx-gal a:hover img{transform:scale(1.04)}
+@media(max-width:800px){.dx-body{grid-template-columns:1fr;gap:1.1rem;padding:0 1rem 1.3rem}.dx-media{aspect-ratio:auto;display:flex;flex-direction:column;background:none}.dx-vid{position:relative;inset:auto;aspect-ratio:16/9;height:auto}.dx-over{position:relative;background:none;padding:1rem 1rem .6rem}.dx-title{font-size:1.6rem}}
+body:not(.es) .sf-btn[data-l="en"],body.es .sf-btn[data-l="es"]{display:inline-flex!important}
 </style>
 </head>
 <body>
@@ -1051,19 +1068,30 @@ footer span{font-size:.8rem!important}
     </div>
   </div>
 
-  <div class="suite-featured rev" style="border-color:rgba(255,160,40,.2)" id="race-card">
-    <div class="suite-featured-img"><img src="thumbnails/rsk_race_drift_dlc.jpg" alt="Race &amp; Drift: Underground" loading="lazy" style="object-fit:contain;background:#080a1a"></div>
-    <div class="suite-featured-info">
-      <div class="suite-featured-label" style="color:#ffa028" data-l="en">DLC · Coming soon</div><div class="suite-featured-label" style="color:#ffa028" data-l="es">DLC · Próximamente</div>
-      <div class="suite-featured-name">Race &amp; Drift: Underground</div>
-      <p class="suite-featured-desc" data-l="en">Street racing in 3D inside your RPG Maker MZ game. Drive free through Shinjuku and Shibuya, joined as one open world, with traffic that stops at red lights, honks and signals, pedestrians on the sidewalks, drifting, nitro, rain and night. Circuits for races are included.</p><p class="suite-featured-desc" data-l="es">Carreras callejeras en 3D dentro de tu juego de RPG Maker MZ. Conduce libre por Shinjuku y Shibuya, unidos en un mundo abierto, con tráfico que para en rojo, pita y pone intermitentes, peatones en las aceras, derrapes, nitro, lluvia y noche. Incluye circuitos para carreras.</p>
-      <div class="dlc-shots"><a href="dlc/racing_1.webp" target="_blank" rel="noopener"><img src="dlc/racing_1.webp" alt="Race &amp; Drift: night street in Shinjuku with traffic" loading="lazy"></a><a href="dlc/racing_2.webp" target="_blank" rel="noopener"><img src="dlc/racing_2.webp" alt="Race &amp; Drift: convenience store street in the rain" loading="lazy"></a></div>
-      <div class="suite-featured-meta"><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Open world</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Mundo abierto</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Traffic AI</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Tráfico con IA</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Drift &amp; nitro</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Derrape y nitro</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Runs on Model Studio 3D</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Funciona con Model Studio 3D</span></div>
-      <div class="sf-btns">
-        <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="sf-btn sf-soon" data-l="en">Get notified on Discord</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="sf-btn sf-soon" data-l="es">Avísame en Discord</a>
+  <article class="dx rev" id="race-card" aria-labelledby="dx-race-h">
+    <div class="dx-media">
+      <video class="dx-vid" muted loop playsinline preload="none" poster="dlc/race-poster.webp" aria-label="Race &amp; Drift gameplay: night rain, 230 km/h through Shinjuku"><source src="dlc/race-loop.mp4" type="video/mp4"></video>
+      <div class="dx-over">
+        <span class="dx-kick" data-l="en">DLC · Coming soon</span><span class="dx-kick" data-l="es">DLC · Próximamente</span>
+        <h3 class="dx-title" id="dx-race-h">Race &amp; Drift: Underground</h3>
       </div>
     </div>
-  </div>
+    <div class="dx-body">
+      <div class="dx-main">
+        <p class="suite-featured-desc" data-l="en">Street racing in 3D inside your RPG Maker MZ game. Drive free through Shinjuku and Shibuya, joined as one open world, with traffic that stops at red lights, honks and signals, pedestrians on the sidewalks, drifting, nitro, rain and night. Circuits for races are included.</p><p class="suite-featured-desc" data-l="es">Carreras callejeras en 3D dentro de tu juego de RPG Maker MZ. Conduce libre por Shinjuku y Shibuya, unidos en un mundo abierto, con tráfico que para en rojo, pita y pone intermitentes, peatones en las aceras, derrapes, nitro, lluvia y noche. Incluye circuitos para carreras.</p>
+        <div class="suite-featured-meta"><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Open world</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Mundo abierto</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Traffic AI</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Tráfico con IA</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Drift &amp; nitro</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Derrape y nitro</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Runs on Model Studio 3D</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Funciona con Model Studio 3D</span></div>
+        <div class="sf-btns">
+        <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="sf-btn sf-soon" data-l="en">Get notified on Discord</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="sf-btn sf-soon" data-l="es">Avísame en Discord</a>
+      </div>
+      </div>
+      <div class="dx-gal">
+        <a href="dlc/race-still-1.webp" target="_blank" rel="noopener"><img src="dlc/race-still-1.webp" alt="Red sports car in the rain at night" loading="lazy" width="960" height="455"></a>
+        <a href="dlc/race-still-2.webp" target="_blank" rel="noopener"><img src="dlc/race-still-2.webp" alt="Neon street under the elevated road" loading="lazy" width="960" height="457"></a>
+        <a href="dlc/racing_1.webp" target="_blank" rel="noopener"><img src="dlc/racing_1.webp" alt="Traffic on a night street in Shinjuku" loading="lazy" width="1280" height="670"></a>
+        <a href="dlc/racing_2.webp" target="_blank" rel="noopener"><img src="dlc/racing_2.webp" alt="Shibuya street with lit shop fronts" loading="lazy" width="1280" height="670"></a>
+      </div>
+    </div>
+  </article>
 
   <div class="suite-featured rev" style="border-color:rgba(255,160,40,.2)" id="shooter-card">
     <div class="suite-featured-img"><img src="thumbnails/rsk_shooter_dlc.jpg" alt="Shooter Mode" loading="lazy" style="object-fit:contain;background:#080a1a"></div>
@@ -1349,7 +1377,7 @@ function updateFilterCounts(){var suiteN=PLUGINS.filter(function(p){return p.pac
 (function(){var c=document.getElementById("hero-canvas");if(!c)return;var ctx=c.getContext("2d");var pts=[];function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight;}function mk(){return{x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+.5,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,a:Math.random()*Math.PI*2};}resize();window.addEventListener("resize",resize);for(var i=0;i<80;i++)pts.push(mk());function draw(){ctx.clearRect(0,0,c.width,c.height);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;p.a+=.008;if(p.x<0)p.x=c.width;if(p.x>c.width)p.x=0;if(p.y<0)p.y=c.height;if(p.y>c.height)p.y=0;var alpha=0.15+0.25*Math.abs(Math.sin(p.a));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(0,229,255,"+alpha+")";ctx.fill();}requestAnimationFrame(draw);}draw();})();
 (function(){var bar=document.getElementById("loading-bar");var w=0;var iv=setInterval(function(){w+=Math.random()*18;if(w>85)w=85;bar.style.width=w+"%";},120);window.addEventListener("load",function(){clearInterval(iv);bar.style.width="100%";setTimeout(function(){bar.classList.add("done");},400);});})();
 function toggleFaq(btn){btn.classList.toggle("open");btn.nextElementSibling.classList.toggle("vis");}
-function animateCounters(){document.querySelectorAll(".stat-n[data-target]").forEach(function(el){var t=parseInt(el.getAttribute("data-target")),c=0;el.textContent=0;var iv=setInterval(function(){c++;el.textContent=c;if(c>=t)clearInterval(iv);},1000/t);});}var _sA=false,_sO=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting&&!_sA){_sA=true;animateCounters();_sO.disconnect();}});});_sO.observe(document.querySelector(".hero-stats"));
+function animateCounters(){document.querySelectorAll(".stat-n[data-target]").forEach(function(el){var t=parseInt(el.getAttribute("data-target")),c=0;el.textContent=0;var iv=setInterval(function(){c++;el.textContent=c;if(c>=t)clearInterval(iv);},1000/t);});}var _sA=false,_sO=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting&&!_sA){_sA=true;animateCounters();_sO.disconnect();}});});var _sE=document.querySelector(".hero-stats");if(_sE)_sO.observe(_sE);
 function toggleTheme(){document.body.classList.toggle('light');var isLight=document.body.classList.contains('light');localStorage.setItem('rsk-theme',isLight?'light':'dark');}
 (function(){var saved=localStorage.getItem('rsk-theme');if(saved==='light')document.body.classList.add('light');})();
 (function(){var bc=document.getElementById("banner-particles");if(!bc)return;var bctx=bc.getContext("2d");var bpts=[];function bresize(){var wrap=bc.parentElement;bc.width=wrap.offsetWidth;bc.height=wrap.offsetHeight;}function bmk(){return{x:Math.random()*bc.width,y:Math.random()*bc.height,r:Math.random()*1.5+.3,vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.15,a:Math.random()*Math.PI*2};}bresize();window.addEventListener("resize",bresize);for(var i=0;i<30;i++)bpts.push(bmk());function bdraw(){bctx.clearRect(0,0,bc.width,bc.height);bpts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.a+=.01;if(p.x<-5)p.x=bc.width+5;if(p.x>bc.width+5)p.x=-5;if(p.y<-5)p.y=bc.height+5;if(p.y>bc.height+5)p.y=-5;var alpha=0.2+0.3*Math.abs(Math.sin(p.a));bctx.beginPath();bctx.arc(p.x,p.y,p.r,0,Math.PI*2);bctx.fillStyle="rgba(0,229,255,"+alpha+")";bctx.fill();});requestAnimationFrame(bdraw);}bdraw();})();
@@ -1381,6 +1409,14 @@ const RSK_SHORTS=[
     row.appendChild(b);
   }
 })();
+</script>
+
+<script>
+/* play the race loop only while it is on screen; respect reduced motion */
+(function(){var v=document.querySelector('.dx-vid');if(!v)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(!('IntersectionObserver' in window)){v.preload='auto';v.play().catch(function(){});return;}
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(v.preload!=='auto')v.preload='auto';v.play().catch(function(){});}else v.pause();});},{threshold:.35}).observe(v);})();
 </script>
 </body>
 </html>
