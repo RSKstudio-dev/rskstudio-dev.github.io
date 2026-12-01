@@ -846,33 +846,25 @@ a.tab-btn{text-decoration:none;display:inline-flex;align-items:center}
 .hx-trust svg{width:18px;height:18px;fill:none;stroke:var(--cyan);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 @media(max-width:700px){.hx-trust{display:grid;grid-template-columns:1fr;justify-items:start;gap:.55rem;padding-left:.5rem}}
 
-/* creator: full portrait with manga speech bubbles that pop in one after another */
+/* creator: wide portrait, right half blurred and darkened, manga bubbles stacked on it */
 .me{margin:3rem 0 1rem;text-align:center}
 .me-h{font-family:var(--fh);font-weight:700;font-size:clamp(1.5rem,2.6vw,2rem);color:#fff;margin:0 0 1.4rem}
-.me-stage{position:relative;max-width:1100px;margin:0 auto;height:640px}
-.me-img{position:absolute;left:50%;top:0;height:100%;width:auto;transform:translateX(-50%);border-radius:16px;border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,.55)}
-.me-b{position:absolute;max-width:290px;text-align:left;background:#fff;color:#0b1020;border:3px solid #0b1020;border-radius:22px;padding:.9rem 1.1rem;font-family:var(--fh);font-weight:600;font-size:1.02rem;line-height:1.35;box-shadow:6px 6px 0 rgba(0,229,255,.85);text-decoration:none;
-  opacity:0;transform:scale(.6) rotate(-3deg);transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.6,.4,1)}
+.me-stage{position:relative;max-width:1180px;margin:0 auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.me-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.me-b{position:absolute;left:51%;width:42%;text-align:left;background:#fff;color:#0b1020;border:3px solid #0b1020;border-radius:20px;padding:.8rem 1.1rem;font-family:var(--fh);font-weight:600;font-size:clamp(.88rem,1.15vw,1.05rem);line-height:1.38;box-shadow:6px 6px 0 rgba(0,229,255,.85);text-decoration:none;
+  opacity:0;transform:translateX(24px) scale(.85);transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.5,.4,1)}
 .me-b b{color:#0077a8}
-.me-b1{left:4%;top:8%}
-.me-b2{left:2%;top:46%}
-.me-b3{right:4%;top:14%;box-shadow:6px 6px 0 rgba(155,123,255,.9)}
-.me-b4{right:2%;top:54%;box-shadow:6px 6px 0 rgba(233,30,140,.85)}
-.me-b::after{content:'';position:absolute;width:26px;height:20px;background:#0b1020;clip-path:polygon(0 0,100% 0,50% 100%)}
-.me-b::before{content:'';position:absolute;width:18px;height:14px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%);z-index:1}
-.me-b1::after{right:40px;bottom:-20px}.me-b1::before{right:44px;bottom:-14px}
-.me-b3::after{left:40px;bottom:-20px}.me-b3::before{left:44px;bottom:-14px}
-.me-b2::after,.me-b4::after{top:50%;margin-top:-10px;width:20px;height:26px}
-.me-b2::after{right:-20px;clip-path:polygon(0 0,100% 50%,0 100%)}.me-b2::before{right:-14px;top:50%;margin-top:-7px;width:14px;height:18px;clip-path:polygon(0 0,100% 50%,0 100%)}
-.me-b4::after{left:-20px;clip-path:polygon(100% 0,0 50%,100% 100%)}.me-b4::before{left:-14px;top:50%;margin-top:-7px;width:14px;height:18px;clip-path:polygon(100% 0,0 50%,100% 100%)}
-.me-b4 em{display:block!important;font-style:normal;font-weight:700;color:#e91e8c;margin-top:.35rem}
-.me-b4:hover{transform:scale(1.04) rotate(-1deg)!important}
+.me-b1{top:7%}.me-b2{top:29%;left:55%;box-shadow:6px 6px 0 rgba(0,229,255,.85)}.me-b3{top:53%;box-shadow:6px 6px 0 rgba(155,123,255,.9)}.me-b4{top:73%;left:55%;box-shadow:6px 6px 0 rgba(233,30,140,.85)}
+.me-b::after{content:'';position:absolute;left:-20px;top:50%;margin-top:-12px;width:20px;height:24px;background:#0b1020;clip-path:polygon(100% 0,0 50%,100% 100%)}
+.me-b::before{content:'';position:absolute;left:-14px;top:50%;margin-top:-8px;width:15px;height:16px;background:#fff;clip-path:polygon(100% 0,0 50%,100% 100%);z-index:1}
+.me-b4 em{display:block!important;font-style:normal;font-weight:700;color:#e91e8c;margin-top:.3rem}
+.me-b4:hover{transform:translateX(-3px)!important}
 .me.in .me-b{opacity:1;transform:none}
-.me.in .me-b2{transition-delay:.35s}.me.in .me-b3{transition-delay:.7s}.me.in .me-b4{transition-delay:1.05s}
+.me.in .me-b2{transition-delay:.3s}.me.in .me-b3{transition-delay:.6s}.me.in .me-b4{transition-delay:.9s}
 @media(max-width:900px){
-  .me-stage{height:auto;display:flex;flex-direction:column;align-items:center;gap:1rem}
-  .me-img{position:relative;left:auto;transform:none;height:auto;width:min(100%,420px)}
-  .me-b{position:relative;left:auto!important;right:auto!important;top:auto!important;max-width:min(100%,420px);width:100%}
+  .me-stage{aspect-ratio:auto;overflow:visible;border:0;box-shadow:none;display:flex;flex-direction:column;gap:.9rem}
+  .me-img{position:relative;inset:auto;height:auto;border-radius:16px;border:1px solid var(--border)}
+  .me-b{position:relative;left:auto!important;top:auto!important;width:100%;font-size:1rem}
   .me-b::after,.me-b::before{display:none}
 }
 @media(prefers-reduced-motion:reduce){.me-b{opacity:1;transform:none}}
@@ -1053,7 +1045,7 @@ body.es .me-b4 em[data-l="es"],body:not(.es) .me-b4 em[data-l="en"]{display:bloc
   <section class="me" id="creator" aria-labelledby="me-h">
     <h2 class="me-h" id="me-h"><span data-l="en">The person behind RSK Studio</span><span data-l="es">La persona detrás de RSK Studio</span></h2>
     <div class="me-stage">
-      <img class="me-img" src="img/creator.webp" alt="Anime portrait of Isaak Ramos (Ramsak), the developer behind RSK Studio" width="768" height="1290" loading="lazy">
+      <picture><source media="(max-width: 900px)" srcset="img/creator-m.webp"><img class="me-img" src="img/creator-wide.webp" alt="Anime portrait of Isaak Ramos (Ramsak), the developer behind RSK Studio" width="1920" height="1080" loading="lazy"></picture>
       <div class="me-b me-b1"><span data-l="en">Hi! I'm <b>Isaak Ramos</b>, aka <b>Ramsak</b>. Every RSK plugin is made by me.</span><span data-l="es">¡Hola! Soy <b>Isaak Ramos</b>, <b>Ramsak</b>. Cada plugin de RSK lo hago yo.</span></div>
       <div class="me-b me-b2"><span data-l="en">From <b>Barcelona, Spain</b>. Tinkering with computers since I was a kid. Today my weekdays go to polishing every RSK plugin and planning the next ones.</span><span data-l="es">Desde <b>Barcelona</b>. Trasteo con el ordenador desde pequeño. Hoy dedico la semana a pulir cada plugin de RSK y a pensar los próximos.</span></div>
       <div class="me-b me-b3"><span data-l="en">RSK comes from <b>RamSaK</b>: <b>RAM</b> from Ramos, <b>SAK</b> from Isaak.</span><span data-l="es">RSK viene de <b>RamSaK</b>: <b>RAM</b> de Ramos y <b>SAK</b> de Isaak.</span></div>
