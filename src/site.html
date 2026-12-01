@@ -920,6 +920,26 @@ body.light .buy-c h3{color:#1a2040}
 .buy-status{grid-column:1/-1;margin:0;text-align:center;font-size:.92rem;color:var(--text2)}
 .suite-featured-info .soon{margin:.2rem 0 0;align-self:flex-start}
 @media(max-width:700px){.soon{font-size:.85rem;text-align:left;border-radius:14px}}
+
+/* spacing: hero → offer → where to buy */
+#tab-hero > .container{padding-top:0!important}
+#tab-hero .container .hero-wrap{padding-top:0!important}
+.hx-trust{margin-top:1.1rem}
+@media(min-width:701px){.hx-trust{display:grid;grid-template-columns:auto auto;justify-content:center;gap:.7rem 2.6rem}.hx-trust li{white-space:nowrap}}
+.buy{margin-top:3.2rem!important}
+.buy-head{grid-column:1/-1;text-align:center;margin:0 0 .4rem}
+.buy-head h2{font-family:var(--fh);font-weight:700;font-size:clamp(1.4rem,2.4vw,1.8rem);color:#fff;margin:0 0 .35rem}
+.buy-head p{margin:0 auto;max-width:56ch;color:var(--text2);font-size:.95rem;line-height:1.55}
+/* closing CTA v2 */
+.fin{position:relative;isolation:isolate}
+.fin::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16z M28 64v33' fill='none' stroke='%2300e5ff' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E");background-size:56px 97px;-webkit-mask-image:radial-gradient(70% 90% at 50% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(70% 90% at 50% 50%,#000 20%,transparent 75%)}
+.fin::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(45% 70% at 50% 0%,rgba(0,229,255,.16),transparent 70%),radial-gradient(40% 60% at 85% 100%,rgba(233,30,140,.12),transparent 70%)}
+.fin-in{gap:1rem!important;padding:3.2rem 1.5rem 2.8rem!important}
+.fin-h{text-wrap:balance;max-width:26ch;font-size:clamp(1.7rem,3vw,2.5rem)!important}
+.fin .soon{margin:0}
+.fin-facts li{background:rgba(6,7,26,.65)!important;backdrop-filter:blur(4px)}
+.fin-help{margin-top:.2rem}
+.fin-facts li{display:inline-flex;align-items:center;gap:.3rem;min-height:2.3rem}
 </style>
 </head>
 <body>
@@ -968,8 +988,6 @@ body.light .buy-c h3{color:#1a2040}
         <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-s" data-l="en">Launch news on Discord</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-s" data-l="es">Novedades en Discord</a>
         <a href="plugins/" class="btn-s" data-l="en">View all plugins</a><a href="plugins/" class="btn-s" data-l="es">Ver todos los plugins</a>
       </div>
-    <p class="hx-facts" data-l="en">RPG Maker MZ · Commercial use included · Windows, browser and Android / JoiPlay</p>
-    <p class="hx-facts" data-l="es">RPG Maker MZ · Uso comercial incluido · Windows, navegador y Android / JoiPlay</p>
     <ul class="hx-trust" aria-label="Why buy here">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span data-l="en">Sold through Steam and itch.io</span><span data-l="es">A la venta en Steam e itch.io</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span data-l="en">Commercial license, no royalties</span><span data-l="es">Licencia comercial, sin royalties</span></li>
@@ -988,7 +1006,7 @@ body.light .buy-c h3{color:#1a2040}
     </div>
     <div class="hero-text">
       <section class="buy" aria-label="Where to buy">
-        <p class="buy-status"><span data-l="en">Not on sale yet. Both stores open on launch day.</span><span data-l="es">Aún no está a la venta. Las dos tiendas abren el día del lanzamiento.</span></p>
+        <header class="buy-head"><h2><span data-l="en">Where to get it</span><span data-l="es">Dónde conseguirlo</span></h2><p><span data-l="en">Not on sale yet: both stores open on launch day. Wishlist or follow now to hear first.</span><span data-l="es">Aún no está a la venta: las dos tiendas abren el día del lanzamiento. Añádelo a deseados o síguelo para enterarte el primero.</span></p></header>
         <article class="buy-c buy-steam">
           <header><span class="buy-logo"><svg viewBox="0 0 24 24" fill="currentColor" ><path d="M11.98 0C5.36 0 .02 5.06.02 11.34L6.08 14c.57-.39 1.25-.62 1.99-.62l2.97-4.3v-.06c0-2.48 2.02-4.5 4.5-4.5s4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5h-.1l-4.24 3.02c0 .05.01.1.01.15 0 1.86-1.52 3.38-3.38 3.38-1.65 0-3.03-1.2-3.32-2.77L.15 14.96C1.52 19.85 6.3 23.5 11.98 23.5c6.9 0 12.5-5.37 12.5-12S18.88 0 11.98 0z"/></svg></span><div><h3>Steam</h3><p data-l="en">Best for the full Engine Suite</p><p data-l="es">Lo mejor para el Engine Suite completo</p></div></header>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">RSK Studio Launcher + all 22 plugins</span><span data-l="es">RSK Studio Launcher + los 22 plugins</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Weapon &amp; mount assets, UI elements</span><span data-l="es">Assets de armas y monturas, elementos de UI</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">32 music tracks</span><span data-l="es">32 pistas de música</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">License activates automatically through Steam</span><span data-l="es">La licencia se activa sola con Steam</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Updates through Steam and the Launcher</span><span data-l="es">Actualizaciones por Steam y el Launcher</span></li></ul>
@@ -1095,6 +1113,7 @@ body.light .buy-c h3{color:#1a2040}
   </section>
   <section class="fin" aria-labelledby="fin-h">
     <div class="fin-in">
+      <p class="soon"><span data-l="en"><span class="soon-dot"></span>Coming soon on Steam</span><span data-l="es"><span class="soon-dot"></span>Próximamente en Steam</span></p>
       <h2 id="fin-h" class="fin-h"><span data-l="en">Build your RPG Maker MZ game with the full suite</span><span data-l="es">Crea tu juego de RPG Maker MZ con la suite completa</span></h2>
       <ul class="fin-facts">
         <li><b>22</b> <span data-l="en">plugins</span><span data-l="es">plugins</span></li>
@@ -1102,7 +1121,7 @@ body.light .buy-c h3{color:#1a2040}
         <li><b>0</b> <span data-l="en">royalties</span><span data-l="es">royalties</span></li>
         <li><span data-l="en">PC, browser and Android</span><span data-l="es">PC, navegador y Android</span></li>
       </ul>
-      <p class="soon"><span data-l="en"><span class="soon-dot"></span>Coming soon on Steam</span><span data-l="es"><span class="soon-dot"></span>Próximamente en Steam</span></p>
+      
       <div class="fin-btns">
         <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="en">Wishlist on Steam ↗</a><a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="es">Añadir a deseados en Steam ↗</a>
         <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-p fin-itch" data-l="en">Join the Discord ↗</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-p fin-itch" data-l="es">Únete al Discord ↗</a>
