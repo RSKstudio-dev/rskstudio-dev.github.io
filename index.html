@@ -732,6 +732,44 @@ footer span{font-size:.8rem!important}
 .sup-ch-title,.sup-detail-h{text-transform:none!important;letter-spacing:.01em!important;font-size:1.02rem!important}
 .sup-ch-meta{font-family:var(--fh)!important;text-transform:none!important;letter-spacing:.02em!important;font-size:.8rem!important}
 .sup-doc-link{font-family:var(--fh)!important;font-size:.85rem!important;letter-spacing:.02em!important}
+
+/* plugins grid v2 */
+.filter-btn[data-filter="browser"],.filter-btn[data-filter="maldives"]{display:none!important}
+.pc{display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.pc:hover{border-color:rgba(0,229,255,.45);transform:translateY(-2px)}
+.pc-img{width:100%;height:auto;aspect-ratio:816/648;object-fit:cover;display:block;border-bottom:1px solid var(--border)}
+.pc-b{display:flex;flex-direction:column;gap:.25rem;padding:.9rem 1rem 1rem;flex:1}
+.pc-top{display:flex;align-items:center;gap:.5rem}
+.pc-n{font-family:var(--fh);font-weight:700;font-size:1.12rem;color:var(--text-strong,#fff);line-height:1.2}
+.pc-v{margin-left:auto;font-family:var(--fm);font-size:.72rem;color:var(--text3)}
+.pc-badge{font-family:var(--fh);font-weight:700;font-size:.72rem;padding:.08rem .45rem;border-radius:5px;background:rgba(0,229,255,.14);color:var(--cyan)}
+.pc-badge.free{background:rgba(61,220,151,.14);color:#3ddc97}
+.pc-cat{font-size:.9rem;color:var(--cyan);font-weight:600}
+.pc-code{font-family:var(--fm);font-size:.72rem;color:var(--text3);background:none!important;border:0!important;padding:0!important}
+.pc-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:auto;padding-top:.6rem}
+.pc-tag{font-family:var(--fh);font-weight:600;font-size:.76rem;padding:.15rem .55rem;border-radius:999px;border:1px solid var(--border);color:var(--text2)}
+.pc-tag.ok{color:#3ddc97;border-color:rgba(61,220,151,.35);background:rgba(61,220,151,.07)}
+.pc-tag.tbs{color:#ff9f43;border-color:rgba(255,159,67,.4);background:rgba(255,159,67,.08)}
+@media(max-width:700px){
+  #pgrid{gap:.6rem!important}
+  .pc{flex-direction:row;align-items:flex-start;padding:.6rem}
+  .pc-img{width:112px;flex-shrink:0;aspect-ratio:816/648;height:auto;border:1px solid var(--border);border-radius:8px}
+  .pc-top{flex-wrap:wrap;row-gap:.1rem}
+  .pc-v{order:3;width:100%;margin-left:0}
+  .pc-code{display:none}
+  .pc-b{padding:0 0 0 .75rem;min-width:0}
+  .pc-n{font-size:1rem}
+  .pc-cat{font-size:.82rem}
+  .pc-tags{padding-top:.4rem}
+  .pc-tag{font-size:.7rem;padding:.12rem .45rem}
+}
+/* closing CTA price */
+.fin-price{margin:0;font-size:1rem;color:var(--text2);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.fin-price s{color:var(--text3)}
+.fin-price b{font-family:var(--fh);font-size:1.5rem;color:var(--gold)}
+.fin-off{font-family:var(--fh);font-weight:700;background:var(--cyan);color:#00141a;border-radius:6px;padding:.1rem .5rem}
+.lic-card-h,.eula-card-header h3{text-transform:none!important;letter-spacing:.01em!important;font-size:1.05rem!important}
+.eula-footer span{font-family:var(--fh)!important;letter-spacing:.02em!important;font-size:.85rem!important}
 </style>
 </head>
 <body>
@@ -906,6 +944,7 @@ footer span{font-size:.8rem!important}
         <li><b>0</b> <span data-l="en">royalties</span><span data-l="es">royalties</span></li>
         <li><span data-l="en">PC, browser and Android</span><span data-l="es">PC, navegador y Android</span></li>
       </ul>
+      <p class="fin-price"><span class="fin-off">-25%</span> <span data-l="en">Engine Suite on Steam</span><span data-l="es">Engine Suite en Steam</span> <s>$79.99</s> <b>$59.99</b></p>
       <div class="fin-btns">
         <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="en">Get on Steam ↗</a><a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="es">Conseguir en Steam ↗</a>
         <a href="https://rsk-studio.itch.io" target="_blank" rel="noopener" class="btn-p fin-itch" data-l="en">Get on itch.io ↗</a><a href="https://rsk-studio.itch.io" target="_blank" rel="noopener" class="btn-p fin-itch" data-l="es">Conseguir en itch.io ↗</a>
@@ -919,7 +958,7 @@ footer span{font-size:.8rem!important}
 <div class="tab-panel" id="tab-plugins"><div class="container">
   <p class="sec-label">Plugins</p>
   <h2 class="sec-title" data-l="en">All plugins</h2><h2 class="sec-title" data-l="es">Todos los plugins</h2>
-  <p class="sec-sub" data-l="en">Click any card to expand features and plugin commands. Filter by platform compatibility.</p><p class="sec-sub" data-l="es">Haz clic en cualquier tarjeta para ver características y comandos. Filtra por compatibilidad de plataforma.</p>
+  <p class="sec-sub" data-l="en">Each card opens the plugin page on itch.io. All of them run on PC and in the browser.</p><p class="sec-sub" data-l="es">Cada tarjeta abre la página del plugin en itch.io. Todos funcionan en PC y en navegador.</p>
   <hr class="sec-rule">
   <div class="search-wrap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" class="search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1101,8 +1140,7 @@ footer span{font-size:.8rem!important}
       <div class="lic-card-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-l="en">Allowed</span><span data-l="es">Permitido</span></div>
       <div class="lic-item"><span class="lic-item-icon">✓</span><span data-l="en">Use in unlimited personal and commercial games.</span><span data-l="es">Uso en proyectos personales y comerciales ilimitados.</span></div>
       <div class="lic-item"><span class="lic-item-icon">✓</span><span data-l="en">Include compiled plugins in released games (desktop, mobile, browser).</span><span data-l="es">Incluir plugins compilados en juegos publicados (escritorio, móvil, navegador).</span></div>
-      <div class="lic-item"><span class="lic-item-icon">✓</span><span data-l="en">Use the Software in an unlimited number of personal projects.</span><span data-l="es">Usar el Software en un número ilimitado de proyectos personales.</span></div>
-      <div class="lic-item"><span class="lic-item-icon">✓</span><span data-l="en">No royalties required. Attribution appreciated but not legally required.</span><span data-l="es">Sin regalías adicionales. Atribución apreciada pero no legalmente obligatoria.</span></div>
+      <div class="lic-item"><span class="lic-item-icon">✓</span><span data-l="en">No royalties. Crediting <em>Plugins by RSK Studio</em> is appreciated, not required.</span><span data-l="es">Sin regalías. Mencionar <em>Plugins by RSK Studio</em> en los créditos se agradece, no es obligatorio.</span></div>
     </div>
     <div class="lic-card-new lic-card-no rev">
       <div class="lic-card-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span data-l="en">Prohibited</span><span data-l="es">Prohibido</span></div>
@@ -1110,14 +1148,6 @@ footer span{font-size:.8rem!important}
       <div class="lic-item"><span class="lic-item-icon">✕</span><span data-l="en">Redistributing raw .js source files (free or paid) on any platform.</span><span data-l="es">Redistribuir los archivos fuente .js originales (gratis o de pago) en cualquier plataforma.</span></div>
       <div class="lic-item"><span class="lic-item-icon">✕</span><span data-l="en">Packaging plugins in bundles or asset packs for resale.</span><span data-l="es">Empaquetar plugins en bundles o packs de assets para reventa.</span></div>
       <div class="lic-item"><span class="lic-item-icon">✕</span><span data-l="en">Removing copyright notices, author credits, or version tags from the source.</span><span data-l="es">Eliminar avisos de copyright, créditos de autor o etiquetas de versión del código.</span></div>
-    </div>
-  </div>
-
-  <div class="lic-commercial rev">
-    <div class="lic-commercial-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/><circle cx="12" cy="14" r="2"/><path d="M12 16v2"/></svg></div>
-    <div class="lic-commercial-text">
-      <div class="lic-commercial-title" data-l="en">Commercial Use — Fully Allowed</div><div class="lic-commercial-title" data-l="es">Uso Comercial — Totalmente Permitido</div>
-      <p class="lic-commercial-desc" data-l="en">You MAY use the Software in commercial games sold for money. No additional royalties are required. Attribution (<em>'Plugins by RSK Studio / rsk-studio.itch.io'</em>) in your game credits is appreciated but not legally required.</p><p class="lic-commercial-desc" data-l="es">PUEDES usar el Software en juegos comerciales vendidos por dinero. No se requieren regalías adicionales. La atribución (<em>'Plugins by RSK Studio / rsk-studio.itch.io'</em>) en los créditos de tu juego es apreciada pero no legalmente obligatoria.</p>
     </div>
   </div>
 
@@ -1260,7 +1290,11 @@ function searchPlugins(val){searchTerm=val.toLowerCase();buildPlugins();}
 function setLang(l){lang=l;document.body.classList.toggle('es',l==='es');document.getElementById('lbtn-en').classList.toggle('on',l==='en');document.getElementById('lbtn-es').classList.toggle('on',l==='es');updateTabLabels();buildPlugins();buildChangelog();buildCompatTable();}
 function openTab(id){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));document.getElementById('tab-'+id).classList.add('on');document.getElementById('tnav-'+id).classList.add('on');curTab=id;window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{document.querySelectorAll('#tab-'+id+' .rev').forEach(el=>{observer.observe(el);});},50);}
 function compatBadges(compat){return compat.map(c=>{if(c==='joiplay')return'<span class="ct ct-j" data-tip="Compatible with Android, JoiPlay & MalDives">Android / JoiPlay / MalDives</span>';if(c==='maldives')return'';if(c==='browser')return'<span class="ct ct-b" data-tip="Works in Browser & NW.js desktop">Browser</span>';if(c==='vistella')return'<span class="ct ct-vs" data-tip="VisuStella Core Engine compatible">VisuStella</span>';return'';}).join('');}
-function buildPlugins(){const grid=document.getElementById('pgrid');var filtered=getFiltered();if(searchTerm){filtered=filtered.filter(p=>p.name.toLowerCase().includes(searchTerm)||p.cat.en.toLowerCase().includes(searchTerm)||p.cat.es.toLowerCase().includes(searchTerm));}grid.innerHTML=filtered.map((p,i)=>{const thumbHtml=p.thumb?'<div class="p-thumb-wrap"><img src="'+p.thumb+'" alt="'+p.name+'" class="p-thumb" loading="lazy"></div>':'';const packClass=p.pack==='tbs'?' p-card-tbs':'';const packLabel=p.pack==='tbs'?'<span class="p-pack-label">'+(lang==='en'?'TBS STUDIO':'TBS STUDIO')+'</span>':'';const linkOpen=p.url?'<a href="'+p.url+'" target="_blank" rel="noopener" class="p-card-link">':'';const linkClose=p.url?'</a>':'';return linkOpen+'<div class="p-card'+packClass+'" style="animation-delay:'+i*60+'ms">'+thumbHtml+'<div class="p-info">'+packLabel+'<div class="p-head"><div class="p-name">'+p.name+(p.badge?'<span class="p-badge-new'+(p.badge==='FREE'?' p-badge-free':'')+'">'+p.badge+'</span>':'')+'</div><span class="p-ver">'+p.ver+'</span></div><div class="p-cat">'+p.cat[lang]+'</div><div class="p-compat">'+compatBadges(p.compat)+'</div></div></div>'+linkClose;}).join('');grid.querySelectorAll('.rev').forEach(el=>observer.observe(el));}
+function buildPlugins(){const grid=document.getElementById('pgrid');var filtered=getFiltered();if(searchTerm){filtered=filtered.filter(p=>p.name.toLowerCase().includes(searchTerm)||p.cat.en.toLowerCase().includes(searchTerm)||p.cat.es.toLowerCase().includes(searchTerm));}grid.innerHTML=filtered.map((p,i)=>{const tbs=p.pack==='tbs';const andr=p.compat.includes('joiplay')||p.compat.includes('maldives');const vs=p.compat.includes('vistella');
+const badge=p.badge?'<span class="pc-badge'+(p.badge==='FREE'?' free':'')+'">'+(p.badge==='FREE'?(lang==='es'?'Gratis':'Free'):(lang==='es'?'Nuevo':'New'))+'</span>':'';
+const tags=(tbs?'<span class="pc-tag tbs">'+(lang==='es'?'Requiere TBS Studio':'Needs TBS Studio')+'</span>':'')+(andr?'<span class="pc-tag ok">✓ Android</span>':'')+(vs?'<span class="pc-tag ok">✓ VisuStella</span>':'');
+const open=p.url?'<a href="'+p.url+'" target="_blank" rel="noopener" class="p-card-link pc">':'<div class="pc">',close=p.url?'</a>':'</div>';
+return open+(p.thumb?'<img class="pc-img" src="'+p.thumb+'" alt="" loading="lazy" width="816" height="648">':'')+'<div class="pc-b"><div class="pc-top"><span class="pc-n">'+rskPretty(p.name)+'</span>'+badge+'<span class="pc-v">'+p.ver+'</span></div><span class="pc-cat">'+p.cat[lang]+'</span><code class="pc-code">'+p.name+'</code>'+(tags?'<div class="pc-tags">'+tags+'</div>':'')+'</div>'+close;}).join('');grid.querySelectorAll('.rev').forEach(el=>observer.observe(el));}
 function toggleCard(btn){const body=btn.nextElementSibling;const open=btn.classList.toggle('open');body.classList.toggle('vis',open);}
 function filterPlugins(btn,filter){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');curFilter=filter;buildPlugins();}
 function getFiltered(){if(curFilter==='all')return PLUGINS;if(curFilter==='suite')return PLUGINS.filter(p=>p.pack!=='standalone');if(curFilter==='tbs')return PLUGINS.filter(p=>p.pack==='tbs');if(curFilter==='standalone')return PLUGINS.filter(p=>p.badge==='FREE');return PLUGINS.filter(p=>p.compat.includes(curFilter));}
