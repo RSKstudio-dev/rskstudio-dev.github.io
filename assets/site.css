@@ -1032,3 +1032,4 @@ html,body{overflow-x:clip!important;overflow-y:visible!important}
 /* light: panels sit on the backdrop, so they need a solid face */
 body.light :is(.lx,.lic-hl,.lic-card-new,.lic-card,.lic-box,.lic-allowed,.lic-prohibited,.eula-card,.sup-ch,.sup-detail,.sup-box,.qs-card,.qs-steps,.qs-info,.faq-item,.suite-featured,.xp-card,.cx-t,.cx-row,.vx-card,.vx-feat){background:rgba(255,255,255,.94)!important;backdrop-filter:blur(6px)}
 body.light .lx *{opacity:1}
+div.pc:hover,div.vx-card:hover{transform:none;border-color:var(--border)}
