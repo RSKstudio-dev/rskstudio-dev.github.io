@@ -1107,6 +1107,9 @@ body:not(.light) .tab-panel:not(#tab-race):not(#tab-shooter)::before{opacity:.3!
 body:not(.light) #tab-hero::before{opacity:.22!important}
 body.light #tab-hero::before{opacity:.2!important;filter:saturate(.9) brightness(1.1) blur(2px)}
 body:not(.light) #tab-hero::before{opacity:.26!important}
+/* dark mode: backdrops softer (blurred) so the text in front stays crisp */
+body:not(.light) .tab-panel:not(#tab-race):not(#tab-shooter)::before{filter:blur(4px)}
+body:not(.light) #tab-hero::before{opacity:.34!important}
 </style>
 </head>
 <body>
