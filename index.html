@@ -671,8 +671,7 @@ footer span{font-size:.8rem!important}
 .sh-card{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:#05080c;scroll-snap-align:start;cursor:pointer;padding:0;color:inherit;font:inherit;text-align:left}
 .sh-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .sh-card:hover img{transform:scale(1.03)}
-.sh-card::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,7,26,.92) 0%,rgba(6,7,26,0) 45%);pointer-events:none}
-.sh-play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,229,255,.9);display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 0 24px rgba(0,229,255,.45)}
+.sh-play{position:absolute;left:50%;top:50%;opacity:.88;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,229,255,.9);display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 0 24px rgba(0,229,255,.45)}
 .sh-play svg{width:22px;height:22px;margin-left:3px;fill:#00141a}
 .sh-cap{position:absolute;left:.8rem;right:.8rem;bottom:.75rem;z-index:2;font-family:var(--fh);font-weight:700;font-size:.95rem;line-height:1.2;color:#fff}
 .sh-card iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
@@ -1223,6 +1222,10 @@ function lxPick(i){var b=document.querySelectorAll('.lx-shot');b.forEach(functio
 <script>
 /* Shorts: paste the ID from each link (youtube.com/shorts/ID) and a short title. Empty list = section hidden. */
 const RSK_SHORTS=[
+  {id:'KDrk8GGU8bo',title:'Turn-based battles in 3D'},
+  {id:'LQf3DGj7iN4',title:'RPG Maker MZ as a 3D FPS'},
+  {id:'9bbk9nnhls0',title:'Would you play this?'},
+  {id:'ZTYGDTrgy7k',title:'Building 3D maps in RPG Maker MZ'},
 ];
 (function(){
   const row=document.getElementById('sh-row'), sec=document.getElementById('shorts');
@@ -1232,8 +1235,7 @@ const RSK_SHORTS=[
     const b=document.createElement('button'); b.className='sh-card'; b.type='button';
     b.setAttribute('aria-label','Play: '+v.title);
     b.innerHTML='<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v.id+'/oar2.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg\'">'+
-      '<span class="sh-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="sh-cap"></span>';
-    b.querySelector('.sh-cap').textContent=v.title;
+      '<span class="sh-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>';
     b.addEventListener('click',()=>{ if(b.querySelector('iframe')) return;
       const f=document.createElement('iframe');
       f.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&playsinline=1&rel=0&loop=1&playlist='+v.id;
