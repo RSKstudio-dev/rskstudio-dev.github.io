@@ -1086,6 +1086,22 @@ body.light .dx:not(.dx-lite) .dx-media{background:none}
 #tab-shooter::before{background-image:url('bg-shooter.webp')}
 #tab-race>.container,#tab-shooter>.container{position:relative;z-index:1}
 body.light #tab-race::before,body.light #tab-shooter::before{opacity:.45!important;filter:saturate(1.1) brightness(1.15)}
+/* lightbox for DLC galleries */
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(3,4,14,.94);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.lb.open{opacity:1;visibility:visible}
+.lb-img{max-width:min(92vw,1600px);max-height:82vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);user-select:none;transition:opacity .15s}
+.lb-cap{position:absolute;left:0;right:0;bottom:1.4rem;text-align:center;color:#c8d6ee;font-family:var(--fh);font-size:.95rem;padding:0 4rem}
+.lb-cap b{color:#fff;margin-right:.6rem}
+.lb-btn{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.lb-btn:hover{background:rgba(0,229,255,.15);border-color:rgba(0,229,255,.6)}
+.lb-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lb-prev{left:1.4rem}.lb-next{right:1.4rem}
+.lb-x{top:1.4rem;right:1.4rem;margin-top:0}
+.lb-dots{position:absolute;top:1.6rem;left:50%;transform:translateX(-50%);display:flex;gap:.45rem}
+.lb-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}
+.lb-dots i.on{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.dx-gal a{cursor:zoom-in}
+@media(max-width:700px){.lb-btn{width:44px;height:44px;margin-top:-22px}.lb-prev{left:.5rem}.lb-next{right:.5rem}.lb-x{top:.8rem;right:.8rem}.lb-img{max-width:96vw}.lb-cap{padding:0 1rem}}
 </style>
 </head>
 <body>
@@ -1396,10 +1412,10 @@ body.light #tab-race::before,body.light #tab-shooter::before{opacity:.45!importa
       </div>
       </div>
       <div class="dx-gal">
-        <a href="dlc/race-still-1.webp" target="_blank" rel="noopener"><img src="dlc/race-still-1.webp" alt="Race start: GO! under the starting gate with four rivals ahead" loading="lazy" width="1600" height="900"></a>
-        <a href="dlc/race-still-2.webp" target="_blank" rel="noopener"><img src="dlc/race-still-2.webp" alt="Drifting at 175 km/h, drift bonus filling the nitro" loading="lazy" width="1600" height="900"></a>
-        <a href="dlc/race-still-3.webp" target="_blank" rel="noopener"><img src="dlc/race-still-3.webp" alt="Victory screen: 1st of 5 with race results and confetti" loading="lazy" width="1600" height="900"></a>
-        <a href="dlc/race-still-4.webp" target="_blank" rel="noopener"><img src="dlc/race-still-4.webp" alt="Track select: Tokio Underground, 1.41 km" loading="lazy" width="1600" height="900"></a>
+        <a href="dlc/race-still-1.webp"><img src="dlc/race-still-1.webp" alt="Race start: GO! under the starting gate with four rivals ahead" loading="lazy" width="1600" height="900"></a>
+        <a href="dlc/race-still-2.webp"><img src="dlc/race-still-2.webp" alt="Drifting at 175 km/h, drift bonus filling the nitro" loading="lazy" width="1600" height="900"></a>
+        <a href="dlc/race-still-3.webp"><img src="dlc/race-still-3.webp" alt="Victory screen: 1st of 5 with race results and confetti" loading="lazy" width="1600" height="900"></a>
+        <a href="dlc/race-still-4.webp"><img src="dlc/race-still-4.webp" alt="Track select: Tokio Underground, 1.41 km" loading="lazy" width="1600" height="900"></a>
       </div>
     </div>
   </article>
@@ -1429,10 +1445,10 @@ body.light #tab-race::before,body.light #tab-shooter::before{opacity:.45!importa
       </div>
       </div>
       <div class="dx-gal">
-        <a href="dlc/shooter-still-1.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-1.webp" alt="Headshot for +150 in the Factory District" loading="lazy" width="1600" height="843"></a>
-        <a href="dlc/shooter-still-2.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-2.webp" alt="Tactical nuke ready in Warsaw's Old Town" loading="lazy" width="1600" height="843"></a>
-        <a href="dlc/shooter-still-3.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-3.webp" alt="Match over: your team wins, full scoreboard" loading="lazy" width="1600" height="843"></a>
-        <a href="dlc/shooter-still-4.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-4.webp" alt="Match menu: 17 maps, mode, players per team, view and killcam" loading="lazy" width="1600" height="843"></a>
+        <a href="dlc/shooter-still-1.webp"><img src="dlc/shooter-still-1.webp" alt="Headshot for +150 in the Factory District" loading="lazy" width="1600" height="843"></a>
+        <a href="dlc/shooter-still-2.webp"><img src="dlc/shooter-still-2.webp" alt="Tactical nuke ready in Warsaw's Old Town" loading="lazy" width="1600" height="843"></a>
+        <a href="dlc/shooter-still-3.webp"><img src="dlc/shooter-still-3.webp" alt="Match over: your team wins, full scoreboard" loading="lazy" width="1600" height="843"></a>
+        <a href="dlc/shooter-still-4.webp"><img src="dlc/shooter-still-4.webp" alt="Match menu: 17 maps, mode, players per team, view and killcam" loading="lazy" width="1600" height="843"></a>
       </div>
     </div>
   </article>
@@ -1766,6 +1782,27 @@ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecti
 (function(){var h=document.getElementById('hdr');if(!h)return;var b=h.querySelector('.hd-burger'),m=document.getElementById('hd-mob');
 b.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){m.hidden=true;h.classList.remove('open');b.setAttribute('aria-expanded',false);b.focus();}});})();
+</script>
+
+<script>
+/* DLC gallery lightbox: click opens in place, arrows / keys / swipe move between shots, Esc or backdrop closes */
+(function(){var gals=document.querySelectorAll('.dx-gal');if(!gals.length)return;
+var ic=function(d){return '<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'};
+var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Screenshot viewer');
+lb.innerHTML='<div class="lb-dots"></div><img class="lb-img" alt=""><p class="lb-cap"></p><button class="lb-btn lb-prev" aria-label="Previous">'+ic('M15 5l-7 7 7 7')+'</button><button class="lb-btn lb-next" aria-label="Next">'+ic('M9 5l7 7-7 7')+'</button><button class="lb-btn lb-x" aria-label="Close">'+ic('M6 6l12 12M18 6L6 18')+'</button>';
+document.body.appendChild(lb);
+var img=lb.querySelector('.lb-img'),cap=lb.querySelector('.lb-cap'),dots=lb.querySelector('.lb-dots'),items=[],k=0,last=null;
+function show(n){k=(n+items.length)%items.length;var a=items[k];img.style.opacity=0;var pre=new Image();pre.onload=function(){img.src=a.href;img.alt=a.alt;img.style.opacity=1};pre.src=a.href;
+cap.innerHTML='<b>'+(k+1)+' / '+items.length+'</b>'+a.alt;dots.innerHTML=items.map(function(_,i){return '<i'+(i===k?' class="on"':'')+'></i>'}).join('');}
+function open(list,n){items=list;last=document.activeElement;lb.classList.add('open');document.documentElement.style.overflow='hidden';show(n);lb.querySelector('.lb-next').focus();}
+function close(){lb.classList.remove('open');document.documentElement.style.overflow='';if(last)last.focus();}
+gals.forEach(function(g){var as=[].slice.call(g.querySelectorAll('a'));var list=as.map(function(a){var im=a.querySelector('img');return{href:a.getAttribute('href'),alt:im?im.alt:''}});
+as.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();open(list,i)})})});
+lb.querySelector('.lb-prev').onclick=function(e){e.stopPropagation();show(k-1)};lb.querySelector('.lb-next').onclick=function(e){e.stopPropagation();show(k+1)};
+lb.querySelector('.lb-x').onclick=close;lb.addEventListener('click',function(e){if(e.target===lb)close()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(k+1);else if(e.key==='ArrowLeft')show(k-1)});
+var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(k+(dx<0?1:-1));sx=null});
+})();
 </script>
 </body>
 </html>

@@ -95,6 +95,27 @@ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecti
 b.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){m.hidden=true;h.classList.remove('open');b.setAttribute('aria-expanded',false);b.focus();}});})();
 
+;
+
+/* DLC gallery lightbox: click opens in place, arrows / keys / swipe move between shots, Esc or backdrop closes */
+(function(){var gals=document.querySelectorAll('.dx-gal');if(!gals.length)return;
+var ic=function(d){return '<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'};
+var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Screenshot viewer');
+lb.innerHTML='<div class="lb-dots"></div><img class="lb-img" alt=""><p class="lb-cap"></p><button class="lb-btn lb-prev" aria-label="Previous">'+ic('M15 5l-7 7 7 7')+'</button><button class="lb-btn lb-next" aria-label="Next">'+ic('M9 5l7 7-7 7')+'</button><button class="lb-btn lb-x" aria-label="Close">'+ic('M6 6l12 12M18 6L6 18')+'</button>';
+document.body.appendChild(lb);
+var img=lb.querySelector('.lb-img'),cap=lb.querySelector('.lb-cap'),dots=lb.querySelector('.lb-dots'),items=[],k=0,last=null;
+function show(n){k=(n+items.length)%items.length;var a=items[k];img.style.opacity=0;var pre=new Image();pre.onload=function(){img.src=a.href;img.alt=a.alt;img.style.opacity=1};pre.src=a.href;
+cap.innerHTML='<b>'+(k+1)+' / '+items.length+'</b>'+a.alt;dots.innerHTML=items.map(function(_,i){return '<i'+(i===k?' class="on"':'')+'></i>'}).join('');}
+function open(list,n){items=list;last=document.activeElement;lb.classList.add('open');document.documentElement.style.overflow='hidden';show(n);lb.querySelector('.lb-next').focus();}
+function close(){lb.classList.remove('open');document.documentElement.style.overflow='';if(last)last.focus();}
+gals.forEach(function(g){var as=[].slice.call(g.querySelectorAll('a'));var list=as.map(function(a){var im=a.querySelector('img');return{href:a.getAttribute('href'),alt:im?im.alt:''}});
+as.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();open(list,i)})})});
+lb.querySelector('.lb-prev').onclick=function(e){e.stopPropagation();show(k-1)};lb.querySelector('.lb-next').onclick=function(e){e.stopPropagation();show(k+1)};
+lb.querySelector('.lb-x').onclick=close;lb.addEventListener('click',function(e){if(e.target===lb)close()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(k+1);else if(e.key==='ArrowLeft')show(k-1)});
+var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(k+(dx<0?1:-1));sx=null});
+})();
+
 ;/* multipage: tabs are real pages now */
 var RSK_ROUTES = {"hero": "/", "plugins": "/plugins/", "race": "/race-drift/", "shooter": "/shooter/", "qs": "/plugins/quick-start/", "compat": "/plugins/compatibility/", "cl": "/plugins/versions/", "lic": "/license/", "faq": "/faq/", "sup": "/support/"};
 openTab = function (id) {
