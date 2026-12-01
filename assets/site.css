@@ -1013,3 +1013,9 @@ body.light .xp-link,body.light .pc,body.light .vx-card{color:inherit}
 }
 body.light .tab-panel::before,body.light #tab-hero::before{display:none!important}
 @media(max-width:700px){.btn-p,.btn-s{font-size:.95rem!important}}
+.hd-mob-theme{display:flex;align-items:center;gap:.6rem;margin:.9rem .6rem 0;padding:.75rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:var(--text);font-family:var(--fh);font-weight:600;font-size:1rem;cursor:pointer;text-align:left}
+.hd-mob-theme svg{width:20px;height:20px;fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hd-mob-theme .mt-moon,.hd-mob-theme .mt-d{display:none}
+body.light .hd-mob-theme .mt-sun,body.light .hd-mob-theme .mt-l{display:none}
+body.light .hd-mob-theme .mt-moon,body.light .hd-mob-theme .mt-d{display:inline-flex}
+body.light .hd-mob-theme{border-color:rgba(20,30,60,.12);background:#f3f6fb;color:#24304d}
