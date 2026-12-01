@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/assets/site.css?v=b924078a">
+<link rel="stylesheet" href="/assets/site.css?v=83098989">
 </head>
 <body>
 <div id="loading-bar"></div>
@@ -68,23 +68,16 @@
     <h1 class="hx-h1" id="hx-h1">RSK Studio Engine Suite</h1>
     <p class="hx-suite" data-l="en"><strong>Engine Suite</strong> — 22 plugins, weapon &amp; mount assets, UI elements, 32 music tracks and the RSK Launcher.</p>
     <p class="hx-suite" data-l="es"><strong>Engine Suite</strong> — 22 plugins, assets de armas y monturas, elementos UI, 32 pistas de música y el RSK Launcher.</p>
-    <div class="price-strip">
-        <div class="price-discount">-25%</div>
-        <div class="price-values"><span class="price-old">$79.99</span><span class="price-new">$59.99</span></div>
-        <div class="price-offer" data-l="en">Steam Launch Offer</div><div class="price-offer" data-l="es">Oferta Lanzamiento Steam</div>
-      </div>
+    <p class="soon"><span data-l="en"><span class="soon-dot"></span>Coming soon on Steam · launch price announced on Discord first</span><span data-l="es"><span class="soon-dot"></span>Próximamente en Steam · el precio de lanzamiento se anuncia primero en Discord</span></p>
     <div class="hero-btns">
-        <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="en">Get on Steam ↗</a>
-        <a href="https://rsk-studio.itch.io" target="_blank" rel="noopener" class="btn-p" style="background:var(--pink);box-shadow:0 0 20px var(--pink-dim);" data-l="en">Get on itch.io ↗</a>
-        <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="es">Conseguir en Steam ↗</a>
-        <a href="https://rsk-studio.itch.io" target="_blank" rel="noopener" class="btn-p" style="background:var(--pink);box-shadow:0 0 20px var(--pink-dim);" data-l="es">Conseguir en itch.io ↗</a>
-        <button class="btn-s" onclick="openTab('plugins')" data-l="en">View All Plugins</button>
-        <button class="btn-s" onclick="openTab('plugins')" data-l="es">Ver todos los Plugins</button>
+        <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="en">Wishlist on Steam ↗</a><a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="es">Añadir a deseados en Steam ↗</a>
+        <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-s" data-l="en">Launch news on Discord</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-s" data-l="es">Novedades en Discord</a>
+        <a href="/plugins/" class="btn-s" data-l="en">View all plugins</a><a href="/plugins/" class="btn-s" data-l="es">Ver todos los plugins</a>
       </div>
     <p class="hx-facts" data-l="en">RPG Maker MZ · Commercial use included · Windows, browser and Android / JoiPlay</p>
     <p class="hx-facts" data-l="es">RPG Maker MZ · Uso comercial incluido · Windows, navegador y Android / JoiPlay</p>
     <ul class="hx-trust" aria-label="Why buy here">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span data-l="en">Secure checkout on Steam and itch.io</span><span data-l="es">Pago seguro en Steam e itch.io</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span data-l="en">Sold through Steam and itch.io</span><span data-l="es">A la venta en Steam e itch.io</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span data-l="en">Commercial license, no royalties</span><span data-l="es">Licencia comercial, sin royalties</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span data-l="en">Updates included through the Launcher</span><span data-l="es">Actualizaciones incluidas con el Launcher</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span data-l="en">Support by email and Discord in 24–48 h</span><span data-l="es">Soporte por email y Discord en 24–48 h</span></li>
@@ -101,15 +94,16 @@
     </div>
     <div class="hero-text">
       <section class="buy" aria-label="Where to buy">
+        <p class="buy-status"><span data-l="en">Not on sale yet. Both stores open on launch day.</span><span data-l="es">Aún no está a la venta. Las dos tiendas abren el día del lanzamiento.</span></p>
         <article class="buy-c buy-steam">
           <header><span class="buy-logo"><svg viewBox="0 0 24 24" fill="currentColor" ><path d="M11.98 0C5.36 0 .02 5.06.02 11.34L6.08 14c.57-.39 1.25-.62 1.99-.62l2.97-4.3v-.06c0-2.48 2.02-4.5 4.5-4.5s4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5h-.1l-4.24 3.02c0 .05.01.1.01.15 0 1.86-1.52 3.38-3.38 3.38-1.65 0-3.03-1.2-3.32-2.77L.15 14.96C1.52 19.85 6.3 23.5 11.98 23.5c6.9 0 12.5-5.37 12.5-12S18.88 0 11.98 0z"/></svg></span><div><h3>Steam</h3><p data-l="en">Best for the full Engine Suite</p><p data-l="es">Lo mejor para el Engine Suite completo</p></div></header>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">RSK Studio Launcher + all 22 plugins</span><span data-l="es">RSK Studio Launcher + los 22 plugins</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Weapon &amp; mount assets, UI elements</span><span data-l="es">Assets de armas y monturas, elementos de UI</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">32 music tracks</span><span data-l="es">32 pistas de música</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">License activates automatically through Steam</span><span data-l="es">La licencia se activa sola con Steam</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Updates through Steam and the Launcher</span><span data-l="es">Actualizaciones por Steam y el Launcher</span></li></ul>
-          <a class="buy-btn" href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener"><span data-l="en">View on Steam ↗</span><span data-l="es">Ver en Steam ↗</span></a>
+          <a class="buy-btn" href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener"><span data-l="en">Wishlist on Steam ↗</span><span data-l="es">Añadir a deseados ↗</span></a>
         </article>
         <article class="buy-c buy-itch">
           <header><span class="buy-logo"><svg viewBox="0 0 24 24" fill="currentColor" ><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303.997 2.399 2.232 2.399 1.38 0 2.476-1.086 2.476-2.399 0 1.313 1.015 2.399 2.395 2.399 1.38 0 2.382-1.086 2.382-2.399 0 1.313 1.093 2.399 2.473 2.399h.044c1.38 0 2.473-1.086 2.473-2.399 0 1.313 1.002 2.399 2.382 2.399 1.38 0 2.395-1.086 2.395-2.399 0 1.313 1.096 2.399 2.476 2.399C22.003 8.379 23 7.283 23 5.98V4.95c-.02-.622-2.08-2.99-3.13-3.612C18.96.878 14.67.747 12 .747c-2.67 0-6.96.131-7.87.591zM2.2 10.6c-.37.27-.762.47-1.2.555v9.563c.03 1.29 1.09 2.432 2.382 2.535l2.713.09c1.705.054 3.21-.915 3.455-2.685l.37-2.583c.136-.974 1.93-.974 2.066 0l.37 2.583c.245 1.77 1.75 2.739 3.455 2.685l2.713-.09c1.292-.103 2.352-1.245 2.382-2.535V11.155c-.438-.085-.83-.285-1.2-.555-.607.464-1.32.723-2.076.723a2.86 2.86 0 0 1-2.159-.895 2.86 2.86 0 0 1-2.218.895 2.86 2.86 0 0 1-2.2-.895c-.57.567-1.348.895-2.2.895-.854 0-1.63-.328-2.2-.895a2.86 2.86 0 0 1-2.218.895A2.86 2.86 0 0 1 2.2 10.6z"/></svg></span><div><h3>itch.io</h3><p data-l="en">Best if you only need some plugins</p><p data-l="es">Lo mejor si solo necesitas algunos plugins</p></div></header>
           <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Full Suite or individual plugins</span><span data-l="es">Suite completa o plugins sueltos</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Download key, activated in the Launcher</span><span data-l="es">Download key, se activa en el Launcher</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">3 activations per key</span><span data-l="es">3 activaciones por key</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Works offline once activated</span><span data-l="es">Funciona sin conexión una vez activado</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Updates through the Launcher</span><span data-l="es">Actualizaciones con el Launcher</span></li></ul>
-          <a class="buy-btn" href="https://rsk-studio.itch.io" target="_blank" rel="noopener"><span data-l="en">View on itch.io ↗</span><span data-l="es">Ver en itch.io ↗</span></a>
+          <a class="buy-btn" href="https://rsk-studio.itch.io" target="_blank" rel="noopener"><span data-l="en">Follow on itch.io ↗</span><span data-l="es">Seguir en itch.io ↗</span></a>
         </article>
       </section>
       <div class="lx rev" id="launcher-box">
@@ -197,7 +191,7 @@
   <section class="me" id="creator" aria-labelledby="me-h">
     <h2 class="me-h" id="me-h"><span data-l="en">The person behind RSK Studio</span><span data-l="es">La persona detrás de RSK Studio</span></h2>
     <div class="me-stage">
-      <img class="me-img" src="/img/creator-cut.webp" alt="Anime portrait of Isaak Ramos (Ramsak), the developer behind RSK Studio" width="768" height="964" loading="lazy">
+      <img class="me-img" src="/img/creator-cut-v2.webp" alt="Anime portrait of Isaak Ramos (Ramsak), the developer behind RSK Studio" width="768" height="964" loading="lazy">
       <div class="me-b me-b1"><span data-l="en">Hi! I'm <b>Isaak Ramos</b>, aka <b>Ramsak</b>. Every RSK plugin is made by me.</span><span data-l="es">¡Hola! Soy <b>Isaak Ramos</b>, <b>Ramsak</b>. Cada plugin de RSK lo hago yo.</span></div>
       <div class="me-b me-b2"><span data-l="en">From <b>Barcelona, Spain</b>. Tinkering with computers since I was a kid. These days my weekdays go to polishing every RSK plugin and planning the next ones.</span><span data-l="es">Desde <b>Barcelona</b>. Trasteo con el ordenador desde pequeño. Hoy dedico la semana a pulir cada plugin de RSK y a pensar los próximos.</span></div>
       <div class="me-b me-b3"><span data-l="en">RSK comes from <b>RamSaK</b>: <b>RAM</b> from Ramos, <b>SAK</b> from Isaak.</span><span data-l="es">RSK viene de <b>RamSaK</b>: <b>RAM</b> de Ramos y <b>SAK</b> de Isaak.</span></div>
@@ -214,12 +208,12 @@
         <li><b>0</b> <span data-l="en">royalties</span><span data-l="es">royalties</span></li>
         <li><span data-l="en">PC, browser and Android</span><span data-l="es">PC, navegador y Android</span></li>
       </ul>
-      <p class="fin-price"><span class="fin-off">-25%</span> <span data-l="en">Engine Suite on Steam</span><span data-l="es">Engine Suite en Steam</span> <s>$79.99</s> <b>$59.99</b></p>
+      <p class="soon"><span data-l="en"><span class="soon-dot"></span>Coming soon on Steam</span><span data-l="es"><span class="soon-dot"></span>Próximamente en Steam</span></p>
       <div class="fin-btns">
-        <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="en">Get on Steam ↗</a><a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="es">Conseguir en Steam ↗</a>
-        <a href="https://rsk-studio.itch.io" target="_blank" rel="noopener" class="btn-p fin-itch" data-l="en">Get on itch.io ↗</a><a href="https://rsk-studio.itch.io" target="_blank" rel="noopener" class="btn-p fin-itch" data-l="es">Conseguir en itch.io ↗</a>
+        <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="en">Wishlist on Steam ↗</a><a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="es">Añadir a deseados en Steam ↗</a>
+        <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-p fin-itch" data-l="en">Join the Discord ↗</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-p fin-itch" data-l="es">Únete al Discord ↗</a>
       </div>
-      <p class="fin-help"><span data-l="en">Questions before buying?</span><span data-l="es">¿Dudas antes de comprar?</span> <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener"><span data-l="en">Ask on Discord</span><span data-l="es">Pregunta en Discord</span></a> · <a href="#" onclick="openTab('faq');return false"><span data-l="en">Read the FAQ</span><span data-l="es">Lee el FAQ</span></a></p>
+      <p class="fin-help"><span data-l="en">Questions before launch?</span><span data-l="es">¿Dudas antes del lanzamiento?</span> <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener"><span data-l="en">Ask on Discord</span><span data-l="es">Pregunta en Discord</span></a> · <a href="#" onclick="openTab('faq');return false"><span data-l="en">Read the FAQ</span><span data-l="es">Lee el FAQ</span></a></p>
     </div>
   </section>
 </div>
@@ -236,6 +230,6 @@
   </div>
   <div style="opacity:.5;"><span data-l="en">© 2026 RSK Studio · All rights reserved</span><span data-l="es">© 2026 RSK Studio · Todos los derechos reservados</span></div>
 </footer>
-<script src="/assets/site.js?v=b924078a"></script>
+<script src="/assets/site.js?v=83098989"></script>
 </body>
 </html>
