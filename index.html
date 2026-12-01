@@ -664,7 +664,7 @@ body.light .lx-feats>div{background:rgba(255,255,255,.5)}
 footer span{font-size:.8rem!important}
 
 /* shorts (home): vertical 9:16 clips, thumbnail first, the YouTube player only loads on click */
-.sh{margin:0 0 2.4rem}
+.sh{margin:0 0 1rem}
 .sh-all{font-family:var(--fh);font-weight:700;font-size:.9rem;color:var(--cyan);text-decoration:none;flex-shrink:0}
 .sh-all:hover{text-decoration:underline}
 .sh-row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3rem)/4);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem;scrollbar-width:thin}
@@ -715,6 +715,23 @@ footer span{font-size:.8rem!important}
 .vx-note{font-size:.84rem;color:var(--text2);line-height:1.45}
 @media(max-width:800px){.cx-grid,.vx-grid{grid-template-columns:1fr}.cx-sum{grid-template-columns:1fr;gap:.5rem}.cx-t{flex-direction:row;align-items:baseline;gap:.8rem;padding:.75rem 1rem}.cx-num{font-size:1.5rem}}
 @media(max-width:520px){.cx-ps{flex-wrap:nowrap}.cx-n{line-height:1.2;font-size:.95rem}.cx-p{font-size:.7rem;padding:.15rem .45rem}.vx-feat img{width:40px;height:40px}.vx-card img{width:72px}.vx-feat{padding:1rem}}
+
+/* closing call to action (home) */
+.fin{position:relative;margin:1rem 0 -2rem;border:1px solid rgba(0,229,255,.22);border-radius:16px;overflow:hidden;background:radial-gradient(120% 140% at 50% 0%,rgba(0,229,255,.12),rgba(233,30,140,.05) 55%,rgba(6,7,26,0) 80%),var(--card)}
+.fin-in{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:3rem 1.5rem 2.8rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.fin-h{font-family:var(--fh);font-weight:700;font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.15;color:var(--text-strong,#fff);margin:0}
+.fin-facts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:0;padding:0}
+.fin-facts li{font-size:.92rem;color:var(--text2);border:1px solid var(--border);border-radius:999px;padding:.3rem .85rem;background:rgba(6,7,26,.5)}
+.fin-facts b{color:var(--cyan);font-family:var(--fh);font-size:1.05rem}
+.fin-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+.fin-itch{background:var(--pink)!important;box-shadow:0 0 20px var(--pink-dim)!important}
+.fin-help{font-size:.9rem;color:var(--text3);margin:0}
+.fin-help a{color:var(--cyan);text-decoration:none}.fin-help a:hover{text-decoration:underline}
+@media(max-width:600px){.fin-facts li{font-size:.8rem;padding:.25rem .6rem}.fin-in{padding:2.2rem 1rem 2rem}.fin-btns{flex-direction:column;width:100%}.fin-btns .btn-p{width:100%;justify-content:center;text-align:center}}
+/* support: card titles in sentence case, doc links in the brand sans */
+.sup-ch-title,.sup-detail-h{text-transform:none!important;letter-spacing:.01em!important;font-size:1.02rem!important}
+.sup-ch-meta{font-family:var(--fh)!important;text-transform:none!important;letter-spacing:.02em!important;font-size:.8rem!important}
+.sup-doc-link{font-family:var(--fh)!important;font-size:.85rem!important;letter-spacing:.02em!important}
 </style>
 </head>
 <body>
@@ -877,29 +894,31 @@ footer span{font-size:.8rem!important}
         <div class="sh-row" id="sh-row"></div>
       </section>
       
-      <div class="hero-stats">
-        <div><div class="stat-n">23</div><div class="stat-l" data-l="en">Plugins</div><div class="stat-l" data-l="es">Plugins</div></div>
-        <div><div class="stat-n">11</div><div class="stat-l" data-l="en">Languages (Plugins)</div><div class="stat-l" data-l="es">Idiomas (Plugins)</div></div>
-        <div><div class="stat-n">∞</div><div class="stat-l" data-l="en">Commercial Projects</div><div class="stat-l" data-l="es">Proyectos Comerciales</div></div>
-        <div><div class="stat-n">3</div><div class="stat-l" data-l="en">Platforms</div><div class="stat-l" data-l="es">Plataformas</div></div>
-      </div>
     </div>
 
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--border);">
-    <button onclick="openTab('plugins')" class="qn-tile rev"><span class="qn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/></svg></span><span class="qn-title" data-l="en">Plugins</span><span class="qn-title" data-l="es">Plugins</span><span class="qn-sub" data-l="en">23 plugins</span><span class="qn-sub" data-l="es">23 plugins</span></button>
-    <button onclick="openTab('qs')" class="qn-tile rev"><span class="qn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><polygon points="5,3 19,12 5,21" fill="currentColor" opacity=".3"/><polygon points="5,3 19,12 5,21"/></svg></span><span class="qn-title" data-l="en">Quick Start</span><span class="qn-title" data-l="es">Inicio Rápido</span><span class="qn-sub" data-l="en">Install in 4 steps</span><span class="qn-sub" data-l="es">Instala en 4 pasos</span></button>
-    <button onclick="openTab('compat')" class="qn-tile rev"><span class="qn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></span><span class="qn-title" data-l="en">Compatibility</span><span class="qn-title" data-l="es">Compatibilidad</span><span class="qn-sub" data-l="en">Platform matrix</span><span class="qn-sub" data-l="es">Matriz de plataformas</span></button>
-    <button onclick="openTab('lic')" class="qn-tile rev"><span class="qn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg></span><span class="qn-title" data-l="en">License</span><span class="qn-title" data-l="es">Licencia</span><span class="qn-sub" data-l="en">Commercial use info</span><span class="qn-sub" data-l="es">Info uso comercial</span></button>
-    <button onclick="openTab('cl')" class="qn-tile rev"><span class="qn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><span class="qn-title">Versions</span><span class="qn-sub">Latest version of each plugin</span></button>
-    <button onclick="openTab('sup')" class="qn-tile rev"><span class="qn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span><span class="qn-title" data-l="en">Support</span><span class="qn-title" data-l="es">Soporte</span><span class="qn-sub" data-l="en">Email &amp; contact</span><span class="qn-sub" data-l="es">Email y contacto</span></button>
-  </div>
+  <section class="fin" aria-labelledby="fin-h">
+    <div class="fin-in">
+      <h2 id="fin-h" class="fin-h"><span data-l="en">Build your RPG Maker MZ game with the full suite</span><span data-l="es">Crea tu juego de RPG Maker MZ con la suite completa</span></h2>
+      <ul class="fin-facts">
+        <li><b>22</b> <span data-l="en">plugins</span><span data-l="es">plugins</span></li>
+        <li><b>11</b> <span data-l="en">languages</span><span data-l="es">idiomas</span></li>
+        <li><b>0</b> <span data-l="en">royalties</span><span data-l="es">royalties</span></li>
+        <li><span data-l="en">PC, browser and Android</span><span data-l="es">PC, navegador y Android</span></li>
+      </ul>
+      <div class="fin-btns">
+        <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="en">Get on Steam ↗</a><a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="es">Conseguir en Steam ↗</a>
+        <a href="https://rsk-studio.itch.io" target="_blank" rel="noopener" class="btn-p fin-itch" data-l="en">Get on itch.io ↗</a><a href="https://rsk-studio.itch.io" target="_blank" rel="noopener" class="btn-p fin-itch" data-l="es">Conseguir en itch.io ↗</a>
+      </div>
+      <p class="fin-help"><span data-l="en">Questions before buying?</span><span data-l="es">¿Dudas antes de comprar?</span> <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener"><span data-l="en">Ask on Discord</span><span data-l="es">Pregunta en Discord</span></a> · <a href="#" onclick="openTab('faq');return false"><span data-l="en">Read the FAQ</span><span data-l="es">Lee el FAQ</span></a></p>
+    </div>
+  </section>
 </div>
 </div>
 
 <div class="tab-panel" id="tab-plugins"><div class="container">
   <p class="sec-label">Plugins</p>
-  <h2 class="sec-title" data-l="en">All <em>RSK Studio Plugins</em></h2><h2 class="sec-title" data-l="es">Todos los <em>Plugins RSK Studio</em></h2>
+  <h2 class="sec-title" data-l="en">All plugins</h2><h2 class="sec-title" data-l="es">Todos los plugins</h2>
   <p class="sec-sub" data-l="en">Click any card to expand features and plugin commands. Filter by platform compatibility.</p><p class="sec-sub" data-l="es">Haz clic en cualquier tarjeta para ver características y comandos. Filtra por compatibilidad de plataforma.</p>
   <hr class="sec-rule">
   <div class="search-wrap">
@@ -996,7 +1015,7 @@ footer span{font-size:.8rem!important}
 
 <div class="tab-panel" id="tab-qs"><div class="container">
   <p class="sec-label" data-l="en">Quick Start</p><p class="sec-label" data-l="es">Inicio Rápido</p>
-  <h2 class="sec-title" data-l="en"><em>Quick</em> Start</h2><h2 class="sec-title" data-l="es"><em>Inicio</em> Rápido</h2>
+  <h2 class="sec-title" data-l="en">Quick start</h2><h2 class="sec-title" data-l="es">Inicio rápido</h2>
   <p class="sec-sub" data-l="en">From download to your first playtest in under 5 minutes.</p><p class="sec-sub" data-l="es">Desde la descarga hasta tu primer playtest en menos de 5 minutos.</p>
   <hr class="sec-rule">
 
@@ -1066,7 +1085,7 @@ footer span{font-size:.8rem!important}
 
 <div class="tab-panel" id="tab-lic"><div class="container">
   <p class="sec-label" data-l="en">License / EULA</p><p class="sec-label" data-l="es">Licencia / ALUF</p>
-  <h2 class="sec-title" data-l="en"><em>License</em> &amp; EULA</h2><h2 class="sec-title" data-l="es"><em>Licencia</em> y ALUF</h2>
+  <h2 class="sec-title" data-l="en">License</h2><h2 class="sec-title" data-l="es">Licencia</h2>
   <p class="sec-sub" data-l="en">One license, unlimited games, zero royalties. Everything you need to know.</p><p class="sec-sub" data-l="es">Una licencia, juegos ilimitados, cero regalías. Todo lo que necesitas saber.</p>
   <hr class="sec-rule">
 
@@ -1128,7 +1147,7 @@ footer span{font-size:.8rem!important}
 
 <div class="tab-panel" id="tab-faq"><div class="container">
   <p class="sec-label" data-l="en">Frequently Asked Questions</p><p class="sec-label" data-l="es">Preguntas Frecuentes</p>
-  <h2 class="sec-title" data-l="en">Fre<em>quently Asked</em></h2><h2 class="sec-title" data-l="es">Pre<em>guntas Frecuentes</em></h2>
+  <h2 class="sec-title" data-l="en">Frequently asked questions</h2><h2 class="sec-title" data-l="es">Preguntas frecuentes</h2>
   <hr class="sec-rule">
   <div class="faq-list">
     <div class="faq-item rev"><button class="faq-q" onclick="toggleFaq(this)"><span data-l="en">Can I use RSK plugins in commercial games?</span><span data-l="es">¿Puedo usar los plugins RSK en juegos comerciales?</span><span class="faq-arr">▶</span></button><div class="faq-a"><p data-l="en">Yes. Your license allows unlimited commercial projects with no royalties.</p><p data-l="es">Sí. Tu licencia permite proyectos comerciales ilimitados sin regalías.</p></div></div>
@@ -1145,7 +1164,7 @@ footer span{font-size:.8rem!important}
 
 <div class="tab-panel" id="tab-sup"><div class="container">
   <p class="sec-label" data-l="en">Support &amp; Contact</p><p class="sec-label" data-l="es">Soporte y Contacto</p>
-  <h2 class="sec-title" data-l="en">Support <em>&amp; Contact</em></h2><h2 class="sec-title" data-l="es">Soporte <em>&amp; Contacto</em></h2>
+  <h2 class="sec-title" data-l="en">Support</h2><h2 class="sec-title" data-l="es">Soporte</h2>
   <p class="sec-sub" data-l="en">Multiple channels to get help. We typically respond within 24–48 hours.</p><p class="sec-sub" data-l="es">Varios canales para obtener ayuda. Normalmente respondemos en 24–48 horas.</p>
   <hr class="sec-rule">
 
@@ -1208,7 +1227,7 @@ footer span{font-size:.8rem!important}
       <div class="sup-doc-row">
         <a href="https://rskstudio-dev.github.io/manual.html" target="_blank" rel="noopener" class="sup-doc-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span data-l="en">Online Manual</span><span data-l="es">Manual Online</span></a>
         <a href="RSK_EULA.pdf" download class="sup-doc-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>EULA</a>
-        <a href="RSK_Changelog.pdf" download class="sup-doc-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Changelog</a>
+        <a href="#" onclick="openTab('cl');return false" class="sup-doc-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span data-l="en">Versions</span><span data-l="es">Versiones</span></a>
       </div>
     </div>
   </div>
