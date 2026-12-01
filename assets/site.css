@@ -1051,3 +1051,11 @@ body.light .dx:not(.dx-lite) .dx-title{color:#141b33!important}
 body.light .dx:not(.dx-lite) .dx-kick{color:#b35f00}
 body.light .dx:not(.dx-lite) .dx-media{background:none}
 .dx:not(.dx-lite) .dx-body{padding-top:1rem}
+/* DLC pages: blurred gameplay frame as the page backdrop */
+#tab-race,#tab-shooter{position:relative}
+#tab-race::before,#tab-shooter::before{content:'';position:absolute;inset:0;pointer-events:none;background:center top/cover no-repeat;opacity:.5;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.75) 45%,transparent 95%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.75) 45%,transparent 95%)}
+#tab-race::before{background-image:url('/bg-race.webp')}
+#tab-shooter::before{background-image:url('/bg-shooter.webp')}
+#tab-race>.container,#tab-shooter>.container{position:relative;z-index:1}
+body.light #tab-race::before,body.light #tab-shooter::before{opacity:.45!important;filter:saturate(1.1) brightness(1.15)}
