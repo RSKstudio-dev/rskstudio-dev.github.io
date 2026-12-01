@@ -1018,9 +1018,6 @@ body.light .fin-facts b{color:#007799}
 body.light .xp-card,body.light .pc,body.light .vx-card,body.light .cx-row,body.light .cx-t,body.light .dx-facts div,body.light .vx-feat{background:#fff;box-shadow:0 6px 20px rgba(20,30,60,.05)}
 body.light .xp-desc,body.light .pc-cat{color:#3a4560}
 /* dark islands: video showcases, creator panel, launcher screenshots */
-body.light .dx{background:#0b0d26;border-color:rgba(255,160,40,.35)}
-body.light .dx .suite-featured-desc,body.light .dx-body{color:#c8d8f0}
-body.light .dx .suite-featured-desc{color:#b9c6e0!important}
 body.light .me-stage .me-b{color:#0b1020}
 body.light .lx-thumbs img,body.light .lx img{filter:none!important;opacity:1!important}
 body.light .hd-nav>a.on,body.light .hd-dd.on .hd-dd-l{color:#141b33}
@@ -1060,6 +1057,27 @@ html,body{overflow-x:clip!important;overflow-y:visible!important}
 body.light :is(.lx,.lic-hl,.lic-card-new,.lic-card,.lic-box,.lic-allowed,.lic-prohibited,.eula-card,.sup-ch,.sup-detail,.sup-box,.qs-card,.qs-steps,.qs-info,.faq-item,.suite-featured,.xp-card,.cx-t,.cx-row,.vx-card,.vx-feat){background:rgba(255,255,255,.94)!important;backdrop-filter:blur(6px)}
 body.light .lx *{opacity:1}
 div.pc:hover,div.vx-card:hover{transform:none;border-color:var(--border)}
+/* light: DLC showcase = dark footage on top, light card below */
+body.light .dx{background:#fff!important;border-color:rgba(255,160,40,.45);box-shadow:0 12px 34px rgba(20,30,60,.08)}
+body.light .dx-media{background:#05070f}
+body.light .dx-title{color:#fff!important;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+body.light .dx-over{background:radial-gradient(120% 120% at 0% 100%,rgba(6,7,26,.95) 0%,rgba(6,7,26,.75) 40%,rgba(6,7,26,0) 75%)!important}
+body.light .dx-kick{color:#ffb24d}
+body.light .dx .suite-featured-desc{color:#2c3654!important}
+body.light .dx .suite-featured-tag{color:#b35f00!important;border-color:rgba(255,140,0,.35)!important;background:rgba(255,160,40,.08)!important}
+body.light .dx-gal a{border-color:rgba(20,30,60,.12)}
+body.light .dx-facts b{color:#b35f00}
+@media(max-width:800px){body.light .dx-over{background:none!important}body.light .dx-title{color:#141b33!important;text-shadow:none}body.light .dx-kick{color:#b35f00}body.light .dx-media{background:none}}
+/* DLC showcase: nothing on top of the footage (the HUD has health, minimap and score down there); title sits under it */
+.dx:not(.dx-lite) .dx-media{display:flex;flex-direction:column;aspect-ratio:auto!important;background:none}
+.dx:not(.dx-lite) .dx-vid{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9}
+#shooter-full .dx-vid{aspect-ratio:1918/1010}
+.dx:not(.dx-lite) .dx-over{position:relative;width:auto;background:none!important;padding:1.4rem 1.8rem 0}
+.dx:not(.dx-lite) .dx-title{text-shadow:none}
+body.light .dx:not(.dx-lite) .dx-title{color:#141b33!important}
+body.light .dx:not(.dx-lite) .dx-kick{color:#b35f00}
+body.light .dx:not(.dx-lite) .dx-media{background:none}
+.dx:not(.dx-lite) .dx-body{padding-top:1rem}
 </style>
 </head>
 <body>
