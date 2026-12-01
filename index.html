@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RSK Studio — Premium Plugins & Tools for RPG Maker MZ</title>
-<meta name="description" content="22 Premium Plugins for RPG Maker MZ. Commercial use ✓ Android / JoiPlay / MalDives ✓ Browser ✓ by RSK Studio">
+<meta name="description" content="23 plugins for RPG Maker MZ (22 in the Engine Suite). Commercial use ✓ Android / JoiPlay / MalDives ✓ Browser ✓ by RSK Studio">
   <meta name="keywords" content="RPG Maker MZ plugins, RSK plugins, premium RPG Maker plugins, JoiPlay plugins, Android RPG Maker, VisuStella compatible, RSK Studio, rsk-studio">
   <meta name="author" content="RSK Studio">
   <meta name="robots" content="index, follow">
@@ -13,24 +13,16 @@
   <meta property="og:url" content="https://rskstudio-dev.github.io/">
   <meta property="og:title" content="RSK Studio — Premium Plugins & Tools for RPG Maker MZ">
   <meta property="og:description" content="23 plugins for RPG Maker MZ by RSK Studio. Commercial use ✓ Android / JoiPlay / MalDives ✓ Browser ✓">
-  <meta property="og:image" content="https://rskstudio-dev.github.io/Logo_HD.png">
+  <meta property="og:image" content="https://rskstudio-dev.github.io/logo-512.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="RSK Studio — Premium Plugins & Tools for RPG Maker MZ">
   <meta name="twitter:description" content="23 plugins for RPG Maker MZ. Commercial use ✓ Android / JoiPlay / MalDives ✓">
-  <meta name="twitter:image" content="https://rskstudio-dev.github.io/Logo_HD.png">
+  <meta name="twitter:image" content="https://rskstudio-dev.github.io/logo-512.png">
   <link rel="icon" type="image/x-icon" href="icon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="icon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="bg-home.jpg">
-<link rel="preload" as="image" href="bg-plugins.jpg">
-<link rel="preload" as="image" href="bg-quickstart.jpg">
-<link rel="preload" as="image" href="bg-compat.jpg">
-<link rel="preload" as="image" href="bg-license.jpg">
-<link rel="preload" as="image" href="bg-changelog.jpg">
-<link rel="preload" as="image" href="bg-faq.jpg">
-<link rel="preload" as="image" href="bg-support.jpg">
 <link rel="preload" as="image" href="Banner_launcher.jpg">
-<link rel="preload" as="image" href="Engine_Suite_Showcase.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -597,13 +589,45 @@ body.light .compat-row{background:transparent}body.light .compat-row:hover{backg
 .lx-btns{display:flex;gap:.6rem;flex-wrap:wrap}
 @media (max-width:700px){.lx-feats{grid-template-columns:1fr 1fr}.lx{padding:1.1rem}}
 body.light .lx-feats>div{background:rgba(255,255,255,.5)}
+
+/* ── v2 polish ─────────────────────────────────────────── */
+#topbar .tb-ic{width:34px;height:34px;padding:0!important;justify-content:center;border-radius:50%!important;background:transparent!important;border:1px solid var(--border)!important;box-shadow:none!important;color:var(--text2)!important}
+#topbar .tb-ic svg{width:16px;height:16px}
+#topbar .tb-ic .tb-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#topbar .tb-yt.tb-ic:hover{color:#ff3b3b!important;border-color:rgba(255,59,59,.5)!important}
+#topbar .tb-discord.tb-ic:hover{color:#8f98ff!important;border-color:rgba(88,101,242,.6)!important}
+#topbar .tb-manual{border-color:transparent;color:var(--text2)}#topbar .tb-manual:hover{color:var(--cyan)}
+.badge-row .badge{background:rgba(255,255,255,.03)!important;border-color:var(--border)!important;color:var(--text2)!important}
+.badge-row .badge svg{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* expansions (home) */
+.xp-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:0 0 .9rem}
+.xp-title{font-family:var(--fh);font-size:1.35rem;font-weight:700;color:#fff;letter-spacing:.02em}
+.xp-note{font-size:.82rem;color:var(--text2)}
+.xp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2.2rem}
+.xp-card{background:var(--card);border:1px solid rgba(255,160,40,.22);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;color:inherit;text-decoration:none}
+.xp-card img{width:100%;height:auto;aspect-ratio:816/648;object-fit:cover;display:block;background:#05080c}
+.xp-body{padding:.9rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.xp-kind{font-size:.72rem;font-weight:600;color:#ffa028}
+.xp-name{font-family:var(--fh);font-size:1.12rem;font-weight:700;color:#fff;line-height:1.15}
+.xp-desc{font-size:.8rem;color:var(--text2);line-height:1.55}
+.xp-req{font-size:.74rem;color:var(--text3);margin-top:auto;padding-top:.4rem}
+.xp-cta{display:inline-flex;align-self:flex-start;margin-top:1rem;background:#ffa028;color:#160b00;border-radius:6px;font-family:var(--fh);font-weight:700;font-size:.8rem;letter-spacing:.04em;padding:9px 16px;text-decoration:none}
+.xp-cta:hover{background:#ffb347}
+/* DLC screenshots (plugins tab) */
+.dlc-shots{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.2rem 0 1rem}
+.dlc-shots a{display:block;border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+.dlc-shots img{width:100%;display:block;aspect-ratio:1280/670;object-fit:cover}
+@media(max-width:900px){.xp-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.xp-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="loading-bar"></div>
 <div id="topbar">
   <a href="#" class="tb-logo" onclick="openTab('hero'); return false;">
-    <img src="Logo_HD.png" alt="" class="tb-logo-icon">
+    <img src="logo-128.png" alt="" class="tb-logo-icon" width="32" height="32">
     <span class="tb-logo-rsk">RSK<sup style="font-size:.5em;opacity:.6;letter-spacing:0;">&#8482;</sup> <span class="tb-logo-studio">STUDIO</span></span>
   </a>
   <div class="tb-spacer"></div>
@@ -615,21 +639,21 @@ body.light .lx-feats>div{background:rgba(255,255,255,.5)}
     <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
     <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
   </button>
-  <a href="https://www.youtube.com/@RSKSTUDIO-OFFICIAL" target="_blank" rel="noopener" class="tb-yt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>YouTube</a>
+  <a href="https://www.youtube.com/@RSKSTUDIO-OFFICIAL" target="_blank" rel="noopener" class="tb-yt tb-ic" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg><span class="tb-txt">YouTube</span></a>
   <a href="https://rskstudio-dev.github.io/manual.html" target="_blank" rel="noopener" class="tb-manual">Manual ↗</a>
-  <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="tb-discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C1.13 8.59.34 12.67.82 16.7a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.56-5.8-.94-10.83-3.98-15.3a.06.06 0 0 0-.03-.03zM8.02 14.09c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>Discord</a>
+  <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="tb-discord tb-ic" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C1.13 8.59.34 12.67.82 16.7a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.56-5.8-.94-10.83-3.98-15.3a.06.06 0 0 0-.03-.03zM8.02 14.09c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg><span class="tb-txt">Discord</span></a>
   <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="tb-steam"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M11.98 0C5.36 0 .02 5.06.02 11.34L6.08 14c.57-.39 1.25-.62 1.99-.62l2.97-4.3v-.06c0-2.48 2.02-4.5 4.5-4.5s4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5h-.1l-4.24 3.02c0 .05.01.1.01.15 0 1.86-1.52 3.38-3.38 3.38-1.65 0-3.03-1.2-3.32-2.77L.15 14.96C1.52 19.85 6.3 23.5 11.98 23.5c6.9 0 12.5-5.37 12.5-12S18.88 0 11.98 0z"/></svg>Steam</a>
   <a href="https://rsk-studio.itch.io" target="_blank" rel="noopener" class="tb-itch">itch.io ↗</a>
 </div>
 <div id="tabnav">
-  <button class="tab-btn on" onclick="openTab('hero')" id="tnav-hero"><span class="tab-num">00</span><span class="tab-lbl">Home</span></button>
-  <button class="tab-btn" onclick="openTab('plugins')" id="tnav-plugins"><span class="tab-num">01</span><span class="tab-lbl">Plugins</span></button>
-  <button class="tab-btn" onclick="openTab('qs')" id="tnav-qs"><span class="tab-num">02</span><span class="tab-lbl">Quick Start</span></button>
-  <button class="tab-btn" onclick="openTab('compat')" id="tnav-compat"><span class="tab-num">03</span><span class="tab-lbl">Compatibility</span></button>
-  <button class="tab-btn" onclick="openTab('lic')" id="tnav-lic"><span class="tab-num">04</span><span class="tab-lbl">License</span></button>
-  <button class="tab-btn" onclick="openTab('cl')" id="tnav-cl"><span class="tab-num">05</span><span class="tab-lbl">Changelog</span></button>
-  <button class="tab-btn" onclick="openTab('faq')" id="tnav-faq"><span class="tab-num">06</span><span class="tab-lbl">FAQ</span></button>
-  <button class="tab-btn" onclick="openTab('sup')" id="tnav-sup"><span class="tab-num">07</span><span class="tab-lbl">Support</span></button>
+  <button class="tab-btn on" onclick="openTab('hero')" id="tnav-hero"><span class="tab-lbl">Home</span></button>
+  <button class="tab-btn" onclick="openTab('plugins')" id="tnav-plugins"><span class="tab-lbl">Plugins</span></button>
+  <button class="tab-btn" onclick="openTab('qs')" id="tnav-qs"><span class="tab-lbl">Quick Start</span></button>
+  <button class="tab-btn" onclick="openTab('compat')" id="tnav-compat"><span class="tab-lbl">Compatibility</span></button>
+  <button class="tab-btn" onclick="openTab('lic')" id="tnav-lic"><span class="tab-lbl">License</span></button>
+  <button class="tab-btn" onclick="openTab('cl')" id="tnav-cl"><span class="tab-lbl">Changelog</span></button>
+  <button class="tab-btn" onclick="openTab('faq')" id="tnav-faq"><span class="tab-lbl">FAQ</span></button>
+  <button class="tab-btn" onclick="openTab('sup')" id="tnav-sup"><span class="tab-lbl">Support</span></button>
 </div>
 <div class="tab-panel on" id="tab-hero">
 <canvas id="hero-canvas"></canvas>
@@ -717,18 +741,42 @@ body.light .lx-feats>div{background:rgba(255,255,255,.5)}
           <a href="https://rskstudio-dev.github.io/manual.html" target="_blank" rel="noopener" class="btn-s" data-l="es">Manual de instalación</a>
         </div>
       </div>
-      <div style="background:linear-gradient(135deg,rgba(255,160,40,.06),rgba(124,58,237,.04));border:1px solid rgba(255,160,40,.22);border-radius:10px;padding:1.2rem 1.5rem;margin-bottom:2rem;position:relative;overflow:hidden">
-        <div style="position:absolute;top:8px;right:12px;font-family:var(--fm);font-size:.65rem;color:rgba(255,160,40,.7);letter-spacing:.15em" data-l="en">COMING SOON</div><div style="position:absolute;top:8px;right:12px;font-family:var(--fm);font-size:.65rem;color:rgba(255,160,40,.7);letter-spacing:.15em" data-l="es">PRÓXIMAMENTE</div>
-        <div style="font-family:var(--fh);font-weight:700;font-size:1rem;letter-spacing:.08em;margin-bottom:.5rem"><span style="color:#ffa028" data-l="en">⚔ TBS COMBAT PACK</span><span style="color:#ffa028" data-l="es">⚔ TBS COMBAT PACK</span></div>
-        <p style="font-size:.82rem;color:var(--text2);line-height:1.6;margin-bottom:.6rem" data-l="en">The first expansion for <strong style="color:var(--text-strong,#fff)">TBS Studio</strong>: battle HUD, online mode, arena battles and title screen integration. In development.</p>
-        <p style="font-size:.82rem;color:var(--text2);line-height:1.6;margin-bottom:.6rem" data-l="es">La primera expansión para <strong style="color:var(--text-strong,#fff)">TBS Studio</strong>: HUD de batalla, modo online, combates de arena e integración con la pantalla de título. En desarrollo.</p>
-        <div style="font-size:.72rem;color:var(--text3);font-family:var(--fm);line-height:1.7" data-l="en">Will include: RSK_TBS_HUD (already yours with the Engine Suite) · RSK_TBSMultiplayer · RSK_TBSArena · RSK_TBSTitleNewGame · Requires TBS Studio</div>
-        <div style="font-size:.72rem;color:var(--text3);font-family:var(--fm);line-height:1.7" data-l="es">Incluirá: RSK_TBS_HUD (ya incluido en la Engine Suite) · RSK_TBSMultiplayer · RSK_TBSArena · RSK_TBSTitleNewGame · Requiere TBS Studio</div>
-        <div style="margin-top:.8rem;display:flex;gap:.6rem;flex-wrap:wrap">
-          <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;background:#ffa028;color:#000;border:none;border-radius:6px;font-family:var(--fh);font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;text-decoration:none" data-l="en">Notify me on Discord ↗</a>
-          <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;background:#ffa028;color:#000;border:none;border-radius:6px;font-family:var(--fh);font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;text-decoration:none" data-l="es">Avísame en Discord ↗</a>
+      <section class="xp rev" id="expansions" aria-labelledby="xp-title">
+        <div class="xp-head">
+          <h2 class="xp-title" id="xp-title"><span data-l="en">Expansions on the way</span><span data-l="es">Expansiones en camino</span></h2>
+          <span class="xp-note" data-l="en">In development. Prices and dates will be announced on Discord.</span><span class="xp-note" data-l="es">En desarrollo. Precios y fechas se anunciarán en Discord.</span>
         </div>
-      </div>
+        <div class="xp-grid">
+          <div class="xp-card">
+            <img src="thumbnails/rsk_tbs_combat_pack.jpg" alt="TBS Combat Pack" loading="lazy" width="816" height="648">
+            <div class="xp-body">
+              <div class="xp-kind" data-l="en">Expansion · TBS Studio</div><div class="xp-kind" data-l="es">Expansión · TBS Studio</div>
+              <div class="xp-name">TBS Combat Pack</div>
+              <p class="xp-desc" data-l="en">Battle HUD, online PvP, arena survival battles and a faction title screen for TBS Studio.</p><p class="xp-desc" data-l="es">HUD de batalla, PvP online, combates de supervivencia en arena y pantalla de título con facciones para TBS Studio.</p>
+              <div class="xp-req" data-l="en">Requires TBS Studio</div><div class="xp-req" data-l="es">Requiere TBS Studio</div>
+            </div>
+          </div>
+          <div class="xp-card">
+            <img src="thumbnails/rsk_race_drift_dlc.jpg" alt="Race &amp; Drift: Underground" loading="lazy" width="816" height="648">
+            <div class="xp-body">
+              <div class="xp-kind" data-l="en">DLC · Model Studio 3D</div><div class="xp-kind" data-l="es">DLC · Model Studio 3D</div>
+              <div class="xp-name">Race &amp; Drift: Underground</div>
+              <p class="xp-desc" data-l="en">Street racing in 3D inside your RPG Maker MZ game: an open Tokyo with traffic that stops at lights, pedestrians, drifting, nitro, rain and night.</p><p class="xp-desc" data-l="es">Carreras callejeras en 3D dentro de tu juego de RPG Maker MZ: un Tokio abierto con tráfico que para en los semáforos, peatones, derrapes, nitro, lluvia y noche.</p>
+              <div class="xp-req" data-l="en">Runs on Model Studio 3D</div><div class="xp-req" data-l="es">Funciona con Model Studio 3D</div>
+            </div>
+          </div>
+          <div class="xp-card">
+            <img src="thumbnails/rsk_shooter_dlc.jpg" alt="Shooter Mode" loading="lazy" width="816" height="648">
+            <div class="xp-body">
+              <div class="xp-kind" data-l="en">DLC · Model Studio 3D</div><div class="xp-kind" data-l="es">DLC · Model Studio 3D</div>
+              <div class="xp-name">Shooter Mode</div>
+              <p class="xp-desc" data-l="en">A first-person and over-the-shoulder shooter mode for your RPG Maker MZ maps, built on Model Studio 3D.</p><p class="xp-desc" data-l="es">Un modo shooter en primera persona y sobre el hombro para tus mapas de RPG Maker MZ, hecho sobre Model Studio 3D.</p>
+              <div class="xp-req" data-l="en">Runs on Model Studio 3D</div><div class="xp-req" data-l="es">Funciona con Model Studio 3D</div>
+            </div>
+          </div>
+        </div>
+        <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="xp-cta" data-l="en">Get notified on Discord</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="xp-cta" data-l="es">Avísame en Discord</a>
+      </section>
       <div style="background:linear-gradient(135deg,rgba(0,229,255,.04),rgba(0,255,136,.03));border:1px solid rgba(0,229,255,.15);border-radius:10px;padding:1.2rem 1.5rem;margin-bottom:2rem;position:relative;overflow:hidden" id="content-packs-box">
         <div style="position:absolute;top:8px;right:12px;font-family:var(--fm);font-size:.65rem;color:rgba(0,229,255,.5);letter-spacing:.15em" data-l="en">FREE WITH SUITE</div>
         <div style="position:absolute;top:8px;right:12px;font-family:var(--fm);font-size:.65rem;color:rgba(0,229,255,.5);letter-spacing:.15em" data-l="es">GRATIS CON LA SUITE</div>
@@ -746,10 +794,10 @@ body.light .lx-feats>div{background:rgba(255,255,255,.5)}
         </div>
       </div>
       <div class="hero-stats">
-        <div><div class="stat-n" data-target="23">0</div><div class="stat-l" data-l="en">Plugins</div><div class="stat-l" data-l="es">Plugins</div></div>
-        <div><div class="stat-n" data-target="11">0</div><div class="stat-l" data-l="en">Languages (Plugins)</div><div class="stat-l" data-l="es">Idiomas (Plugins)</div></div>
+        <div><div class="stat-n">23</div><div class="stat-l" data-l="en">Plugins</div><div class="stat-l" data-l="es">Plugins</div></div>
+        <div><div class="stat-n">11</div><div class="stat-l" data-l="en">Languages (Plugins)</div><div class="stat-l" data-l="es">Idiomas (Plugins)</div></div>
         <div><div class="stat-n">∞</div><div class="stat-l" data-l="en">Commercial Projects</div><div class="stat-l" data-l="es">Proyectos Comerciales</div></div>
-        <div><div class="stat-n" data-target="3">0</div><div class="stat-l" data-l="en">Platforms</div><div class="stat-l" data-l="es">Plataformas</div></div>
+        <div><div class="stat-n">3</div><div class="stat-l" data-l="en">Platforms</div><div class="stat-l" data-l="es">Plataformas</div></div>
       </div>
     </div>
 
@@ -766,7 +814,7 @@ body.light .lx-feats>div{background:rgba(255,255,255,.5)}
 </div>
 
 <div class="tab-panel" id="tab-plugins"><div class="container">
-  <p class="sec-label">01 — Plugins</p>
+  <p class="sec-label">Plugins</p>
   <h2 class="sec-title" data-l="en">All <em>RSK Studio Plugins</em></h2><h2 class="sec-title" data-l="es">Todos los <em>Plugins RSK Studio</em></h2>
   <p class="sec-sub" data-l="en">Click any card to expand features and plugin commands. Filter by platform compatibility.</p><p class="sec-sub" data-l="es">Haz clic en cualquier tarjeta para ver características y comandos. Filtra por compatibilidad de plataforma.</p>
   <hr class="sec-rule">
@@ -790,7 +838,7 @@ body.light .lx-feats>div{background:rgba(255,255,255,.5)}
   <hr class="sec-rule" style="margin-top:3rem;margin-bottom:1rem">
   <p class="sec-label" data-l="en">Available Packs</p><p class="sec-label" data-l="es">Packs Disponibles</p>
   <h2 class="sec-title" style="font-size:1.5rem;margin-bottom:.5rem" data-l="en">Get the <em>Complete Packs</em></h2><h2 class="sec-title" style="font-size:1.5rem;margin-bottom:.5rem" data-l="es">Consigue los <em>Packs Completos</em></h2>
-  <p class="sec-sub" style="margin-bottom:1.5rem" data-l="en">All plugins above are included in the Engine Suite. The TBS Combat Pack is an upcoming expansion.</p><p class="sec-sub" style="margin-bottom:1.5rem" data-l="es">Todos los plugins de arriba están incluidos en la Engine Suite. El TBS Pack es una expansión separada.</p>
+  <p class="sec-sub" style="margin-bottom:1.5rem" data-l="en">All plugins above are included in the Engine Suite. The TBS Combat Pack and the two 3D DLCs are upcoming expansions.</p><p class="sec-sub" style="margin-bottom:1.5rem" data-l="es">Todos los plugins de arriba están incluidos en la Engine Suite. El TBS Combat Pack y los dos DLC 3D son expansiones que llegarán pronto.</p>
 
   <div class="suite-featured rev" id="suite-card">
     <div class="suite-featured-img"><img src="Engine_Suite_Showcase.png" alt="RSK Studio Engine Suite" loading="lazy" style="object-fit:contain;background:#080a1a"></div>
@@ -832,10 +880,38 @@ body.light .lx-feats>div{background:rgba(255,255,255,.5)}
       </div>
     </div>
   </div>
+
+  <div class="suite-featured rev" style="border-color:rgba(255,160,40,.2)" id="race-card">
+    <div class="suite-featured-img"><img src="thumbnails/rsk_race_drift_dlc.jpg" alt="Race &amp; Drift: Underground" loading="lazy" style="object-fit:contain;background:#080a1a"></div>
+    <div class="suite-featured-info">
+      <div class="suite-featured-label" style="color:#ffa028" data-l="en">DLC · Coming soon</div><div class="suite-featured-label" style="color:#ffa028" data-l="es">DLC · Próximamente</div>
+      <div class="suite-featured-name">Race &amp; Drift: Underground</div>
+      <p class="suite-featured-desc" data-l="en">Street racing in 3D inside your RPG Maker MZ game. Drive free through Shinjuku and Shibuya, joined as one open world, with traffic that stops at red lights, honks and signals, pedestrians on the sidewalks, drifting, nitro, rain and night. Circuits for races are included.</p><p class="suite-featured-desc" data-l="es">Carreras callejeras en 3D dentro de tu juego de RPG Maker MZ. Conduce libre por Shinjuku y Shibuya, unidos en un mundo abierto, con tráfico que para en rojo, pita y pone intermitentes, peatones en las aceras, derrapes, nitro, lluvia y noche. Incluye circuitos para carreras.</p>
+      <div class="dlc-shots"><a href="dlc/racing_1.webp" target="_blank" rel="noopener"><img src="dlc/racing_1.webp" alt="Race &amp; Drift: night street in Shinjuku with traffic" loading="lazy"></a><a href="dlc/racing_2.webp" target="_blank" rel="noopener"><img src="dlc/racing_2.webp" alt="Race &amp; Drift: convenience store street in the rain" loading="lazy"></a></div>
+      <div class="suite-featured-meta"><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Open world</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Mundo abierto</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Traffic AI</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Tráfico con IA</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Drift &amp; nitro</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Derrape y nitro</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Runs on Model Studio 3D</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Funciona con Model Studio 3D</span></div>
+      <div style="display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap">
+        <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="xp-cta" style="margin-top:0" data-l="en">Get notified on Discord</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="xp-cta" style="margin-top:0" data-l="es">Avísame en Discord</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="suite-featured rev" style="border-color:rgba(255,160,40,.2)" id="shooter-card">
+    <div class="suite-featured-img"><img src="thumbnails/rsk_shooter_dlc.jpg" alt="Shooter Mode" loading="lazy" style="object-fit:contain;background:#080a1a"></div>
+    <div class="suite-featured-info">
+      <div class="suite-featured-label" style="color:#ffa028" data-l="en">DLC · Coming soon</div><div class="suite-featured-label" style="color:#ffa028" data-l="es">DLC · Próximamente</div>
+      <div class="suite-featured-name">Shooter Mode</div>
+      <p class="suite-featured-desc" data-l="en">A shooter mode for your RPG Maker MZ maps, in first person or over the shoulder, built on Model Studio 3D.</p><p class="suite-featured-desc" data-l="es">Un modo shooter para tus mapas de RPG Maker MZ, en primera persona o sobre el hombro, hecho sobre Model Studio 3D.</p>
+      
+      <div class="suite-featured-meta"><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">First person</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Primera persona</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Over the shoulder</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Sobre el hombro</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Runs on Model Studio 3D</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Funciona con Model Studio 3D</span></div>
+      <div style="display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap">
+        <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="xp-cta" style="margin-top:0" data-l="en">Get notified on Discord</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="xp-cta" style="margin-top:0" data-l="es">Avísame en Discord</a>
+      </div>
+    </div>
+  </div>
 </div></div>
 
 <div class="tab-panel" id="tab-qs"><div class="container">
-  <p class="sec-label" data-l="en">02 — Quick Start</p><p class="sec-label" data-l="es">02 — Inicio Rápido</p>
+  <p class="sec-label" data-l="en">Quick Start</p><p class="sec-label" data-l="es">Inicio Rápido</p>
   <h2 class="sec-title" data-l="en"><em>Quick</em> Start</h2><h2 class="sec-title" data-l="es"><em>Inicio</em> Rápido</h2>
   <p class="sec-sub" data-l="en">From download to your first playtest in under 5 minutes.</p><p class="sec-sub" data-l="es">Desde la descarga hasta tu primer playtest en menos de 5 minutos.</p>
   <hr class="sec-rule">
@@ -890,7 +966,7 @@ body.light .lx-feats>div{background:rgba(255,255,255,.5)}
   </div>
 </div></div>
 <div class="tab-panel" id="tab-compat"><div class="container">
-  <p class="sec-label" data-l="en">03 — Platform Compatibility</p><p class="sec-label" data-l="es">03 — Compatibilidad de Plataformas</p>
+  <p class="sec-label" data-l="en">Platform Compatibility</p><p class="sec-label" data-l="es">Compatibilidad de Plataformas</p>
   <h2 class="sec-title" data-l="en"><em>Platform</em> Compatibility</h2><h2 class="sec-title" data-l="es"><em>Compatibilidad</em> de Plataformas</h2>
   <p class="sec-sub" data-l="en">Auto-generated from plugin data. Always in sync with the latest version.</p><p class="sec-sub" data-l="es">Generado automáticamente desde los datos de plugins. Siempre sincronizado con la última versión.</p>
   <hr class="sec-rule">
@@ -898,7 +974,7 @@ body.light .lx-feats>div{background:rgba(255,255,255,.5)}
 </div></div>
 
 <div class="tab-panel" id="tab-lic"><div class="container">
-  <p class="sec-label" data-l="en">04 — License / EULA</p><p class="sec-label" data-l="es">04 — Licencia / ALUF</p>
+  <p class="sec-label" data-l="en">License / EULA</p><p class="sec-label" data-l="es">Licencia / ALUF</p>
   <h2 class="sec-title" data-l="en"><em>License</em> &amp; EULA</h2><h2 class="sec-title" data-l="es"><em>Licencia</em> y ALUF</h2>
   <p class="sec-sub" data-l="en">One license, unlimited games, zero royalties. Everything you need to know.</p><p class="sec-sub" data-l="es">Una licencia, juegos ilimitados, cero regalías. Todo lo que necesitas saber.</p>
   <hr class="sec-rule">
@@ -953,13 +1029,13 @@ body.light .lx-feats>div{background:rgba(255,255,255,.5)}
 </div></div>
 
 <div class="tab-panel" id="tab-cl"><div class="container">
-  <p class="sec-label">05 — Changelog</p><h2 class="sec-title">Change<em>log</em></h2>
+  <p class="sec-label">Changelog</p><h2 class="sec-title">Change<em>log</em></h2>
   <p class="sec-sub" data-l="en">Version history of RSK Studio products.</p><p class="sec-sub" data-l="es">Historial de versiones de los productos RSK Studio.</p>
   <hr class="sec-rule"><div class="cl-ver-badge">2026 — Latest Versions</div><div class="cl-list" id="cl-list"></div>
 </div></div>
 
 <div class="tab-panel" id="tab-faq"><div class="container">
-  <p class="sec-label" data-l="en">06 — Frequently Asked Questions</p><p class="sec-label" data-l="es">06 — Preguntas Frecuentes</p>
+  <p class="sec-label" data-l="en">Frequently Asked Questions</p><p class="sec-label" data-l="es">Preguntas Frecuentes</p>
   <h2 class="sec-title" data-l="en">Fre<em>quently Asked</em></h2><h2 class="sec-title" data-l="es">Pre<em>guntas Frecuentes</em></h2>
   <hr class="sec-rule">
   <div class="faq-list">
@@ -976,7 +1052,7 @@ body.light .lx-feats>div{background:rgba(255,255,255,.5)}
 </div></div>
 
 <div class="tab-panel" id="tab-sup"><div class="container">
-  <p class="sec-label" data-l="en">07 — Support &amp; Contact</p><p class="sec-label" data-l="es">07 — Soporte y Contacto</p>
+  <p class="sec-label" data-l="en">Support &amp; Contact</p><p class="sec-label" data-l="es">Soporte y Contacto</p>
   <h2 class="sec-title" data-l="en">Support <em>&amp; Contact</em></h2><h2 class="sec-title" data-l="es">Soporte <em>&amp; Contacto</em></h2>
   <p class="sec-sub" data-l="en">Multiple channels to get help. We typically respond within 24–48 hours.</p><p class="sec-sub" data-l="es">Varios canales para obtener ayuda. Normalmente respondemos en 24–48 horas.</p>
   <hr class="sec-rule">
