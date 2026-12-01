@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="bg-home.jpg">
-<link rel="preload" as="image" href="hero-banner.webp">
+<link rel="preload" as="image" href="hero-web.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -625,7 +625,7 @@ body.light .lx-feats>div{background:rgba(255,255,255,.5)}
 
 /* hero: the RSK key art (same as the YouTube channel) edge to edge; its own wordmark is the headline */
 .hx{position:relative;overflow:hidden;border-bottom:1px solid var(--border);width:100%;height:max(560px,min(56.25vw,calc(100vh - 102px)));display:flex;align-items:flex-end;justify-content:center}
-.hx-art{position:absolute;inset:0;background:url('hero-banner.webp') center 42%/cover no-repeat}
+.hx-art{position:absolute;inset:0;background:url('hero-web.webp') center 42%/cover no-repeat}
 .hx-art::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,rgba(6,7,26,.88) 22%,rgba(6,7,26,0) 46%)}
 .hx-in{position:relative;z-index:2;width:100%;max-width:760px;margin:0 auto;padding:0 1.5rem 2.6rem;text-align:center;display:flex;flex-direction:column;align-items:center}
 .hx-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -833,7 +833,7 @@ a.tab-btn{text-decoration:none;display:inline-flex;align-items:center}
 /* hero v3: the key art carries the name, so nothing sits on top of it; the offer sits in a bar below */
 @media(min-width:701px){
   .hx{height:auto;display:block}
-  .hx-art{position:relative;inset:auto;height:clamp(340px,calc(100vh - 330px),56.25vw);background-position:center 33%}
+  .hx-art{position:relative;inset:auto;height:min(35.16vw,max(340px,calc(100vh - 330px)));background-position:center 50%}
   .hx-art::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(6,7,26,.35) 12%,rgba(6,7,26,0) 26%)}
   .hx-in{max-width:1180px;padding:1.3rem 2rem 2.2rem;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"suite price" "facts btns";text-align:left;align-items:center;gap:.9rem 2.5rem}
   .hx-suite{grid-area:suite;margin:0;font-size:1.08rem;max-width:34rem}
@@ -841,7 +841,9 @@ a.tab-btn{text-decoration:none;display:inline-flex;align-items:center}
   .hx .hero-btns{grid-area:btns;margin:0!important;justify-self:end;justify-content:flex-end}
   .hx-facts{grid-area:facts;margin:0;align-self:start}
 }
-@media(max-width:700px){.hx-art{aspect-ratio:16/10!important;background-size:165% auto!important;background-position:center 40%!important}}
+@media(max-width:700px){.hx-art{aspect-ratio:16/9!important;background-size:cover!important;background-position:center!important}}
+#shooter-full .dx-media,#shooter-full .dx-gal a{aspect-ratio:1918/1010}
+@media(max-width:800px){#shooter-full .dx-media{aspect-ratio:auto}#shooter-full .dx-vid{aspect-ratio:1918/1010}}
 </style>
 </head>
 <body>
@@ -1157,7 +1159,7 @@ a.tab-btn{text-decoration:none;display:inline-flex;align-items:center}
   <p class="dx-back"><a href="plugins/" data-l="en">← All plugins and packs</a><a href="plugins/" data-l="es">← Todos los plugins y packs</a></p>
   <article class="dx rev" id="shooter-full" aria-labelledby="dx-shooter-h">
     <div class="dx-media">
-      <video class="dx-vid" muted loop playsinline preload="none" poster="dlc/shooter-poster.webp" aria-label="Shooter Mode gameplay: firefight in the Factory District"><source src="dlc/shooter-720p60.mp4" type="video/mp4" media="(max-width: 800px)"><source src="dlc/shooter-1080p60.mp4" type="video/mp4"></video>
+      <video class="dx-vid" muted loop playsinline preload="none" poster="dlc/shooter-poster.webp" aria-label="Shooter Mode gameplay: firefight in the Factory District"><source src="dlc/shooter-720p60-v2.mp4" type="video/mp4" media="(max-width: 800px)"><source src="dlc/shooter-1080p60-v2.mp4" type="video/mp4"></video>
       <div class="dx-over">
         <span class="dx-kick" data-l="en">DLC · Coming soon</span><span class="dx-kick" data-l="es">DLC · Próximamente</span>
         <h3 class="dx-title" id="dx-shooter-h">Shooter Mode</h3>
@@ -1172,10 +1174,10 @@ a.tab-btn{text-decoration:none;display:inline-flex;align-items:center}
       </div>
       </div>
       <div class="dx-gal">
-        <a href="dlc/shooter-still-1.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-1.webp" alt="Headshot for +150 in the Factory District" loading="lazy" width="1600" height="900"></a>
-        <a href="dlc/shooter-still-2.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-2.webp" alt="Tactical nuke ready in Warsaw's Old Town" loading="lazy" width="1600" height="900"></a>
-        <a href="dlc/shooter-still-3.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-3.webp" alt="Match over: your team wins, full scoreboard" loading="lazy" width="1600" height="900"></a>
-        <a href="dlc/shooter-still-4.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-4.webp" alt="Match menu: 17 maps, mode, players per team, view and killcam" loading="lazy" width="1600" height="900"></a>
+        <a href="dlc/shooter-still-1.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-1.webp" alt="Headshot for +150 in the Factory District" loading="lazy" width="1600" height="843"></a>
+        <a href="dlc/shooter-still-2.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-2.webp" alt="Tactical nuke ready in Warsaw's Old Town" loading="lazy" width="1600" height="843"></a>
+        <a href="dlc/shooter-still-3.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-3.webp" alt="Match over: your team wins, full scoreboard" loading="lazy" width="1600" height="843"></a>
+        <a href="dlc/shooter-still-4.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-4.webp" alt="Match menu: 17 maps, mode, players per team, view and killcam" loading="lazy" width="1600" height="843"></a>
       </div>
     </div>
   </article>
