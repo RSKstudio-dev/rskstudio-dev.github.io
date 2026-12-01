@@ -914,3 +914,52 @@ body.light .buy-c h3{color:#1a2040}
 .fin-help{margin-top:.2rem}
 .fin-facts li{display:inline-flex;align-items:center;gap:.3rem;min-height:2.3rem}
 .lx-soon{margin:0}
+
+/* header v2: one bar, sentence-case nav with dropdowns, one primary action */
+#hdr{position:sticky;top:0;z-index:300;background:rgba(6,7,26,.86);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.07)}
+#hdr::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,.45) 30%,rgba(155,123,255,.45) 70%,transparent);opacity:.6}
+.hd-in{max-width:1320px;margin:0 auto;height:68px;padding:0 1.5rem;display:flex;align-items:center;gap:1.6rem}
+.hd-logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex-shrink:0}
+.hd-logo img{width:34px;height:34px;border-radius:50%;filter:drop-shadow(0 0 8px rgba(0,229,255,.35))}
+.hd-word{font-family:var(--fh);font-weight:700;font-size:1.3rem;letter-spacing:.04em;color:var(--cyan);white-space:nowrap}
+.hd-word sup{font-size:.45em;opacity:.6;margin-left:1px}.hd-word b{color:#fff;font-weight:700}
+.hd-nav{display:flex;align-items:center;gap:.2rem;flex:1}
+.hd-nav>a,.hd-dd-l{position:relative;display:inline-flex;align-items:center;gap:.25rem;height:40px;padding:0 .8rem;border-radius:8px;font-family:var(--fh);font-weight:600;font-size:1rem;letter-spacing:.01em;color:var(--text2);text-decoration:none;background:none;border:0;cursor:pointer;transition:color .15s,background .15s}
+.hd-nav>a:hover,.hd-dd:hover .hd-dd-l,.hd-dd:focus-within .hd-dd-l{color:#fff;background:rgba(255,255,255,.05)}
+.hd-nav>a.on,.hd-dd.on .hd-dd-l{color:#fff}
+.hd-nav>a.on::after,.hd-dd.on .hd-dd-l::after{content:'';position:absolute;left:.8rem;right:.8rem;bottom:-14px;height:2px;border-radius:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.hd-car{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.hd-dd{position:relative}
+.hd-dd:hover .hd-car,.hd-dd:focus-within .hd-car{transform:rotate(180deg)}
+.hd-menu{position:absolute;left:0;top:calc(100% + 10px);min-width:240px;padding:.45rem;border-radius:12px;background:rgba(12,14,38,.98);border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .15s,transform .15s,visibility .15s}
+.hd-menu::before{content:'';position:absolute;left:0;right:0;top:-12px;height:12px}
+.hd-dd:hover .hd-menu,.hd-dd:focus-within .hd-menu{opacity:1;visibility:visible;transform:none}
+.hd-menu a{padding:.6rem .8rem;border-radius:8px;font-family:var(--fh);font-weight:600;font-size:.98rem;color:var(--text);text-decoration:none}
+.hd-menu a:hover,.hd-menu a.on{background:rgba(0,229,255,.08);color:#fff}
+.hd-menu a.on{box-shadow:inset 2px 0 0 var(--cyan)}
+.hd-act{display:flex;align-items:center;gap:.55rem;flex-shrink:0}
+#hdr .lang-wrap{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+#hdr .lang-btn{width:34px;height:26px;border-radius:999px;display:grid;place-items:center;padding:0;border:0;background:none;opacity:.55;cursor:pointer;transition:opacity .15s,background .15s}
+#hdr .lang-btn svg{width:20px;height:auto;border-radius:2px}
+#hdr .lang-btn.on{opacity:1;background:rgba(0,229,255,.14);box-shadow:none}
+#hdr .tb-theme,.hd-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.08);background:none;color:var(--text2);text-decoration:none;font-family:var(--fh);font-weight:700;font-size:.72rem;transition:color .15s,border-color .15s}
+.hd-ic svg{width:16px;height:16px}
+.hd-ic:hover,#hdr .tb-theme:hover{color:#fff;border-color:rgba(0,229,255,.45)}
+.hd-cta{display:inline-flex;align-items:center;gap:.5rem;height:40px;padding:0 1.05rem;border-radius:10px;background:var(--cyan);color:#00141a;font-family:var(--fh);font-weight:700;font-size:.98rem;text-decoration:none;box-shadow:0 0 22px rgba(0,229,255,.35);transition:filter .15s,transform .15s;white-space:nowrap}
+.hd-cta svg{width:17px;height:17px}
+.hd-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.hd-burger{display:none;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.hd-burger span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+#hdr.open .hd-burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}#hdr.open .hd-burger span:nth-child(2){opacity:0}#hdr.open .hd-burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.hd-mob{border-top:1px solid rgba(255,255,255,.07);padding:.6rem 1rem 1.2rem;max-height:calc(100vh - 64px);overflow-y:auto;display:flex;flex-direction:column}
+.hd-mob[hidden]{display:none}
+.hd-mob a{padding:.7rem .6rem;border-radius:8px;font-family:var(--fh);font-weight:600;font-size:1.05rem;color:var(--text);text-decoration:none}
+.hd-mob a.on{color:#fff;background:rgba(0,229,255,.08);box-shadow:inset 3px 0 0 var(--cyan)}
+.hd-mob-h{margin:.8rem .6rem .2rem;font-family:var(--fh);font-weight:700;font-size:.82rem;color:var(--text3)}
+.hd-mob-row{display:flex;gap:.5rem;margin-top:.9rem;padding:0 .6rem}
+.hd-mob-row a{padding:0}
+@media(max-width:1180px){.hd-act .hd-ic{display:none}.hd-in{gap:1rem}.hd-nav>a,.hd-dd-l{padding:0 .6rem}}
+@media(max-width:980px){.hd-nav{display:none}.hd-burger{display:flex}.hd-in{justify-content:space-between;height:64px;padding:0 1rem}.hd-act{margin-left:auto}#hdr .tb-theme{display:none}}
+@media(max-width:560px){.hd-cta-t{display:none}.hd-cta{padding:0;width:40px;justify-content:center}.hd-word{font-size:1.15rem}#hdr .lang-btn{width:30px}}
+body.light #hdr{background:rgba(245,246,250,.9)}body.light .hd-word b{color:#1a2040}body.light .hd-nav>a.on,body.light .hd-dd.on .hd-dd-l,body.light .hd-nav>a:hover{color:#1a2040}
+body.light .hd-menu{background:#fff;border-color:rgba(0,0,0,.08)}body.light .hd-menu a{color:#1a2040}body.light .hd-burger span{background:#1a2040}

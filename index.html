@@ -26,40 +26,48 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/assets/site.css?v=c4a09520">
+<link rel="stylesheet" href="/assets/site.css?v=f12e3f17">
 </head>
 <body>
 <div id="loading-bar"></div>
-<div id="topbar">
-  <a href="/" class="tb-logo">
-    <img src="/logo-128.png" alt="" class="tb-logo-icon" width="32" height="32">
-    <span class="tb-logo-rsk">RSK<sup style="font-size:.5em;opacity:.6;letter-spacing:0;">&#8482;</sup> <span class="tb-logo-studio">STUDIO</span></span>
-  </a>
-  <div class="tb-spacer"></div>
-  <div class="lang-wrap">
+<header id="hdr">
+  <div class="hd-in">
+    <a href="/" class="hd-logo" aria-label="RSK Studio home"><img src="/logo-128.png" alt="" width="34" height="34"><span class="hd-word">RSK<sup>™</sup> <b>STUDIO</b></span></a>
+    <nav class="hd-nav" aria-label="Main">
+      <a class="on" aria-current="page" data-nav="hero" href="/"><span data-l="en">Home</span><span data-l="es">Inicio</span></a>
+      <div class="hd-dd" data-group="plugins qs compat cl"><a class="hd-dd-l" href="/plugins/"><span data-l="en">Plugins</span><span data-l="es">Plugins</span><svg class="hd-car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="hd-menu"><a data-nav="plugins" href="/plugins/"><span data-l="en">All plugins</span><span data-l="es">Todos los plugins</span></a><a data-nav="qs" href="/plugins/quick-start/"><span data-l="en">Quick start</span><span data-l="es">Inicio rápido</span></a><a data-nav="compat" href="/plugins/compatibility/"><span data-l="en">Compatibility</span><span data-l="es">Compatibilidad</span></a><a data-nav="cl" href="/plugins/versions/"><span data-l="en">Versions</span><span data-l="es">Versiones</span></a><a href="https://rskstudio-dev.github.io/manual.html" target="_blank" rel="noopener"><span data-l="en">Installation manual ↗</span><span data-l="es">Manual de instalación ↗</span></a></div></div>
+      <div class="hd-dd" data-group="race shooter"><button type="button" class="hd-dd-l"><span data-l="en">DLC</span><span data-l="es">DLC</span><svg class="hd-car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="hd-menu"><a data-nav="race" href="/race-drift/"><span data-l="en">Race &amp; Drift: Underground</span><span data-l="es">Race &amp; Drift: Underground</span></a><a data-nav="shooter" href="/shooter/"><span data-l="en">Shooter Mode</span><span data-l="es">Shooter Mode</span></a></div></div>
+      <a data-nav="lic" href="/license/"><span data-l="en">License</span><span data-l="es">Licencia</span></a>
+      <a data-nav="faq" href="/faq/">FAQ</a>
+      <a data-nav="sup" href="/support/"><span data-l="en">Support</span><span data-l="es">Soporte</span></a>
+    </nav>
+    <div class="hd-act">
+      <div class="lang-wrap">
     <button class="lang-btn on" id="lbtn-en" onclick="setLang('en')" title="English"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="24" height="12"><clipPath id="a"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="b"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#a)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#b)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></button>
     <button class="lang-btn" id="lbtn-es" onclick="setLang('es')" title="Español"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="24" height="16"><rect width="3" height="2" fill="#c60b1e"/><rect y=".5" width="3" height="1" fill="#ffc400"/></svg></button>
   </div>
-  <button class="tb-theme" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle theme">
+      <button class="tb-theme" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle theme">
     <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
     <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
   </button>
-  <a href="https://www.youtube.com/@RSKSTUDIO-OFFICIAL" target="_blank" rel="noopener" class="tb-yt tb-ic" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg><span class="tb-txt">YouTube</span></a>
-  <a href="https://rskstudio-dev.github.io/manual.html" target="_blank" rel="noopener" class="tb-manual">Manual ↗</a>
-  <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="tb-discord tb-ic" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C1.13 8.59.34 12.67.82 16.7a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.56-5.8-.94-10.83-3.98-15.3a.06.06 0 0 0-.03-.03zM8.02 14.09c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg><span class="tb-txt">Discord</span></a>
-  <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="tb-steam"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M11.98 0C5.36 0 .02 5.06.02 11.34L6.08 14c.57-.39 1.25-.62 1.99-.62l2.97-4.3v-.06c0-2.48 2.02-4.5 4.5-4.5s4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5h-.1l-4.24 3.02c0 .05.01.1.01.15 0 1.86-1.52 3.38-3.38 3.38-1.65 0-3.03-1.2-3.32-2.77L.15 14.96C1.52 19.85 6.3 23.5 11.98 23.5c6.9 0 12.5-5.37 12.5-12S18.88 0 11.98 0z"/></svg>Steam</a>
-  <a href="https://rsk-studio.itch.io" target="_blank" rel="noopener" class="tb-itch">itch.io ↗</a>
-</div>
-<div id="tabnav">
-  <a class="tab-btn on" href="/" id="tnav-hero" aria-current="page"><span class="tab-lbl">Home</span></a>
-  <a class="tab-btn" href="/plugins/" id="tnav-plugins"><span class="tab-lbl">Plugins</span></a>
-  <a class="tab-btn" href="/plugins/quick-start/" id="tnav-qs"><span class="tab-lbl">Quick Start</span></a>
-  <a class="tab-btn" href="/plugins/compatibility/" id="tnav-compat"><span class="tab-lbl">Compatibility</span></a>
-  <a class="tab-btn" href="/license/" id="tnav-lic"><span class="tab-lbl">License</span></a>
-  <a class="tab-btn" href="/plugins/versions/" id="tnav-cl"><span class="tab-lbl">Versions</span></a>
-  <a class="tab-btn" href="/faq/" id="tnav-faq"><span class="tab-lbl">FAQ</span></a>
-  <a class="tab-btn" href="/support/" id="tnav-sup"><span class="tab-lbl">Support</span></a>
-</div>
+      <a class="hd-ic" href="https://www.youtube.com/@RSKSTUDIO-OFFICIAL" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg></a>
+      <a class="hd-ic" href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C1.13 8.59.34 12.67.82 16.7a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.56-5.8-.94-10.83-3.98-15.3a.06.06 0 0 0-.03-.03zM8.02 14.09c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg></a>
+      <a class="hd-cta" href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" ><path d="M11.98 0C5.36 0 .02 5.06.02 11.34L6.08 14c.57-.39 1.25-.62 1.99-.62l2.97-4.3v-.06c0-2.48 2.02-4.5 4.5-4.5s4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5h-.1l-4.24 3.02c0 .05.01.1.01.15 0 1.86-1.52 3.38-3.38 3.38-1.65 0-3.03-1.2-3.32-2.77L.15 14.96C1.52 19.85 6.3 23.5 11.98 23.5c6.9 0 12.5-5.37 12.5-12S18.88 0 11.98 0z"/></svg><span class="hd-cta-t"><span data-l="en">Wishlist on Steam</span><span data-l="es">Añadir a deseados</span></span></a>
+      <button type="button" class="hd-burger" aria-label="Menu" aria-expanded="false" aria-controls="hd-mob"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="hd-mob" id="hd-mob" hidden>
+    <a class="on" aria-current="page" data-nav="hero" href="/"><span data-l="en">Home</span><span data-l="es">Inicio</span></a>
+    <p class="hd-mob-h">Plugins</p><a data-nav="plugins" href="/plugins/"><span data-l="en">All plugins</span><span data-l="es">Todos los plugins</span></a><a data-nav="qs" href="/plugins/quick-start/"><span data-l="en">Quick start</span><span data-l="es">Inicio rápido</span></a><a data-nav="compat" href="/plugins/compatibility/"><span data-l="en">Compatibility</span><span data-l="es">Compatibilidad</span></a><a data-nav="cl" href="/plugins/versions/"><span data-l="en">Versions</span><span data-l="es">Versiones</span></a>
+    <p class="hd-mob-h">DLC</p><a data-nav="race" href="/race-drift/"><span data-l="en">Race &amp; Drift: Underground</span><span data-l="es">Race &amp; Drift: Underground</span></a><a data-nav="shooter" href="/shooter/"><span data-l="en">Shooter Mode</span><span data-l="es">Shooter Mode</span></a>
+    <p class="hd-mob-h"><span data-l="en">Help</span><span data-l="es">Ayuda</span></p>
+    <a data-nav="lic" href="/license/"><span data-l="en">License</span><span data-l="es">Licencia</span></a><a data-nav="faq" href="/faq/">FAQ</a><a data-nav="sup" href="/support/"><span data-l="en">Support</span><span data-l="es">Soporte</span></a>
+    <a href="https://rskstudio-dev.github.io/manual.html" target="_blank" rel="noopener"><span data-l="en">Installation manual ↗</span><span data-l="es">Manual de instalación ↗</span></a>
+    <div class="hd-mob-row"><a class="hd-ic" href="https://www.youtube.com/@RSKSTUDIO-OFFICIAL" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg></a><a class="hd-ic" href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C1.13 8.59.34 12.67.82 16.7a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.56-5.8-.94-10.83-3.98-15.3a.06.06 0 0 0-.03-.03zM8.02 14.09c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg></a><a class="hd-ic" href="https://rsk-studio.itch.io" target="_blank" rel="noopener" aria-label="itch.io">itch</a></div>
+  </div>
+</header>
 <main class="tab-panel on" id="tab-hero">
 <canvas id="hero-canvas"></canvas>
 <section class="hx" aria-labelledby="hx-h1">
@@ -230,6 +238,6 @@
   </div>
   <div style="opacity:.5;"><span data-l="en">© 2026 RSK Studio · All rights reserved</span><span data-l="es">© 2026 RSK Studio · Todos los derechos reservados</span></div>
 </footer>
-<script src="/assets/site.js?v=c4a09520"></script>
+<script src="/assets/site.js?v=f12e3f17"></script>
 </body>
 </html>

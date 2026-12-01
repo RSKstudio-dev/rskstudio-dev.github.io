@@ -20,9 +20,9 @@ PAGES = {
                 '22 premium plugins for RPG Maker MZ in the Engine Suite: UI editor, true perspective, lights and weather, battle systems, seamless maps. Commercial use, Android / JoiPlay and browser.'),
     'plugins': ('plugins/',               'plugins', 'Plugins — RSK Studio Engine Suite for RPG Maker MZ',
                 'All RSK Studio plugins for RPG Maker MZ with versions and platform support, plus the Engine Suite, TBS Combat Pack and the 3D DLCs.'),
-    'race':    ('race-drift/',            'plugins', 'Race & Drift: Underground — 3D street racing DLC for RPG Maker MZ',
+    'race':    ('race-drift/',            'race',    'Race & Drift: Underground — 3D street racing DLC for RPG Maker MZ',
                 'Street racing in 3D inside your RPG Maker MZ game: AI rivals, drifting that fills your nitro, traffic, pedestrians, rain and night in an open Tokyo. Runs on Model Studio 3D.'),
-    'shooter': ('shooter/',               'plugins', 'Shooter Mode — WWII first-person shooter DLC for RPG Maker MZ',
+    'shooter': ('shooter/',               'shooter', 'Shooter Mode — WWII first-person shooter DLC for RPG Maker MZ',
                 'A World War II first-person shooter for your RPG Maker MZ game: Team Deathmatch and Conquest against bots on 17 maps, killstreaks, headshots and a killcam. Runs on Model Studio 3D.'),
     'qs':      ('plugins/quick-start/',   'qs',     'Quick start — install RSK plugins in RPG Maker MZ',
                 'Download, install, activate and play: set up RSK Studio plugins in RPG Maker MZ in under five minutes, with load order and platform notes.'),
@@ -102,15 +102,11 @@ V = hashlib.md5((css + js).encode()).hexdigest()[:8]
 
 # ── nav: buttons become links
 def nav_for(active):
+    """Light up the current page in the header: its own link (desktop menu and mobile list) and its dropdown group."""
     t = chrome_top
-    def link(m):
-        tid = m.group(1)
-        on = ' on' if tid == active else ''
-        cur = ' aria-current="page"' if tid == active else ''
-        return '<a class="tab-btn%s" href="%s" id="tnav-%s"%s>' % (on, ROUTES[tid], tid, cur)
-    t = re.sub(r'<button class="tab-btn(?: on)?" onclick="openTab\(\'([a-z]+)\'\)" id="tnav-\1">', link, t)
-    t = re.sub(r'(<a class="tab-btn[^>]*>.*?)</button>', r'\1</a>', t)
-    t = t.replace('<a href="#" class="tb-logo" onclick="openTab(\'hero\'); return false;">', '<a href="/" class="tb-logo">')
+    t = re.sub(r'(<a) (data-nav="%s")' % active, r'\1 class="on" aria-current="page" \2', t)
+    t = re.sub(r'<div class="hd-dd" data-group="([a-z ]+)">',
+               lambda m: '<div class="hd-dd on" data-group="%s">' % m.group(1) if active in m.group(1).split() else m.group(0), t)
     return t
 
 

@@ -87,6 +87,12 @@ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting
 if(!('IntersectionObserver' in window)){m.classList.add('in');return;}
 new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){m.classList.add('in');o.disconnect();}});},{threshold:.3}).observe(m);})();
 
+;
+
+(function(){var h=document.getElementById('hdr');if(!h)return;var b=h.querySelector('.hd-burger'),m=document.getElementById('hd-mob');
+b.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){m.hidden=true;h.classList.remove('open');b.setAttribute('aria-expanded',false);b.focus();}});})();
+
 ;/* multipage: tabs are real pages now */
 var RSK_ROUTES = {"hero": "/", "plugins": "/plugins/", "race": "/race-drift/", "shooter": "/shooter/", "qs": "/plugins/quick-start/", "compat": "/plugins/compatibility/", "cl": "/plugins/versions/", "lic": "/license/", "faq": "/faq/", "sup": "/support/"};
 openTab = function (id) {
