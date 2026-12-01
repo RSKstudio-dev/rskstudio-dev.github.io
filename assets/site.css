@@ -43,7 +43,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .sec-sub{color:var(--text2);max-width:640px;font-size:.92rem;margin-bottom:2.5rem}
 .sec-rule{border:none;border-top:1px solid var(--border);margin-bottom:2.5rem}
 #tab-hero{background:var(--bg);position:relative}
-#tab-hero::before{content:'';position:absolute;inset:0;background:url('/bg-home-v2.webp') center/cover no-repeat;opacity:.15;pointer-events:none}
+#tab-hero::before{content:'';position:absolute;inset:0;background:url('/bg-home-v3.webp') center/cover no-repeat;opacity:.15;pointer-events:none}
 .hero-banner{width:100%;max-width:100%;height:auto;border-radius:0;margin-bottom:0;transition:transform .5s ease,filter .5s ease;cursor:pointer;display:block}
 .hero-banner:hover{transform:scale(1.015);filter:brightness(1.08)}
 .hero-banner-wrap{position:relative;margin-bottom:1.5rem;overflow:hidden;border-radius:8px}
@@ -1078,3 +1078,8 @@ body.light #tab-race::before,body.light #tab-shooter::before{opacity:.45!importa
 /* new painted backdrops: visible but calm in dark mode */
 body:not(.light) .tab-panel:not(#tab-race):not(#tab-shooter)::before{opacity:.3!important}
 body:not(.light) #tab-hero::before{opacity:.22!important}
+body.light #tab-hero::before{opacity:.2!important;filter:saturate(.9) brightness(1.1) blur(2px)}
+body:not(.light) #tab-hero::before{opacity:.26!important}
+/* light: keep only the neon lines of the backdrops, drop their dark parts (no grey wash) */
+body.light .tab-panel:not(#tab-race):not(#tab-shooter)::before{mix-blend-mode:multiply!important;filter:invert(1) hue-rotate(180deg) saturate(1.3) brightness(1.05) contrast(1.05)!important;opacity:.38!important}
+body.light #tab-hero::before{opacity:.34!important}
