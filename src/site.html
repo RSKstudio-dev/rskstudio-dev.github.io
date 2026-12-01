@@ -892,6 +892,26 @@ body.es .me-b4 em[data-l="es"],body:not(.es) .me-b4 em[data-l="en"]{display:bloc
 .me.in .me-b4:hover{transform:translateY(-4px) rotate(-.6deg)!important;box-shadow:10px 10px 0 rgba(233,30,140,.9)}
 @media(max-width:900px){.me-stage::after{display:none}.me-stage .me-img{-webkit-mask-image:none;mask-image:none}}
 @media(hover:none){.me.in .me-b:hover{transform:none}}
+
+/* where to buy: two store cards */
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0 0 2rem}
+.buy-c{--acc:var(--cyan);--accA:rgba(0,229,255,.35);position:relative;display:flex;flex-direction:column;gap:1rem;padding:1.4rem 1.5rem 1.5rem;border-radius:16px;border:1px solid var(--border);background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0) 45%),var(--card);overflow:hidden;transition:border-color .25s,transform .25s}
+.buy-c::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--acc);opacity:.85}
+.buy-c::after{content:'';position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(var(--accA),transparent 70%);opacity:.5;pointer-events:none}
+.buy-itch{--acc:var(--pink);--accA:rgba(233,30,140,.35)}
+.buy-c:hover{border-color:var(--accA);transform:translateY(-2px)}
+.buy-c header{display:flex;align-items:center;gap:.9rem}
+.buy-logo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid var(--accA);color:var(--acc);flex-shrink:0}
+.buy-logo svg{width:28px;height:28px}
+.buy-c h3{font-family:var(--fh);font-weight:700;font-size:1.35rem;color:#fff;margin:0;line-height:1.1}
+.buy-c header p{margin:.15rem 0 0;font-size:.9rem;color:var(--text2)}
+.buy-c ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.buy-c li{display:flex;gap:.55rem;align-items:flex-start;font-size:.92rem;color:var(--text);line-height:1.4}
+.buy-c li svg{width:18px;height:18px;flex-shrink:0;margin-top:.1rem;fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.buy-btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:42px;padding:0 1.2rem;border-radius:9px;font-family:var(--fh);font-weight:700;font-size:.95rem;text-decoration:none;color:var(--acc);border:1px solid var(--accA);background:color-mix(in srgb,var(--acc) 8%,transparent);transition:background .2s}
+.buy-btn:hover{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+body.light .buy-c h3{color:#1a2040}
+@media(max-width:760px){.buy{grid-template-columns:1fr}.buy-btn{align-self:stretch;justify-content:center}}
 </style>
 </head>
 <body>
@@ -966,22 +986,18 @@ body.es .me-b4 em[data-l="es"],body:not(.es) .me-b4 em[data-l="en"]{display:bloc
       </div>
     </div>
     <div class="hero-text">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:2rem;" class="purchase-info">
-        <div style="background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.18);border-radius:8px;padding:1rem 1.2rem;">
-          <div style="font-family:var(--fh);font-weight:700;font-size:.85rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><span data-l="en">Buy on Steam</span><span data-l="es">Comprar en Steam</span></div>
-          <p style="font-size:.82rem;color:var(--text2);line-height:1.6;" data-l="en">Get the <strong style="color:var(--text-strong,#fff);">RSK Studio Launcher</strong> + all <strong style="color:var(--cyan);">22 plugins</strong> + weapon &amp; mount assets + UI elements + <strong style="color:var(--gold);">32 music tracks</strong>. License activates automatically via Steam.</p>
-          <p style="font-size:.82rem;color:var(--text2);line-height:1.6;" data-l="es">Obtén el <strong style="color:var(--text-strong,#fff);">RSK Studio Launcher</strong> + los <strong style="color:var(--cyan);">22 plugins</strong> + assets de armas y monturas + elementos UI + <strong style="color:var(--gold);">32 pistas de música</strong>. Licencia automática vía Steam.</p>
-          <div style="margin-top:.6rem;font-size:.8rem;color:var(--text2);line-height:1.7;" data-l="en">✓ 22 plugins · ✓ Assets &amp; Music · ✓ Auto license · ✓ Auto updates</div>
-          <div style="margin-top:.6rem;font-size:.8rem;color:var(--text2);line-height:1.7;" data-l="es">✓ 22 plugins · ✓ Assets y Música · ✓ Licencia auto · ✓ Updates auto</div>
-        </div>
-        <div style="background:rgba(233,30,140,.04);border:1px solid rgba(233,30,140,.18);border-radius:8px;padding:1rem 1.2rem;">
-          <div style="font-family:var(--fh);font-weight:700;font-size:.85rem;color:var(--pink);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span data-l="en">Buy on itch.io</span><span data-l="es">Comprar en itch.io</span></div>
-          <p style="font-size:.82rem;color:var(--text2);line-height:1.6;" data-l="en">Buy the full Suite or <strong style="color:var(--pink);">individual plugins</strong>. Download the Launcher, paste your download key, and activate. Perfect if you only need specific plugins.</p>
-          <p style="font-size:.82rem;color:var(--text2);line-height:1.6;" data-l="es">Compra la Suite completa o <strong style="color:var(--pink);">plugins individuales</strong>. Descarga el Launcher, pega tu download key y activa. Perfecto si solo necesitas plugins específicos.</p>
-          <div style="margin-top:.6rem;font-size:.8rem;color:var(--text2);line-height:1.7;" data-l="en">✓ Suite or individual · ✓ 3 activations/key · ✓ Offline forever · ✓ Download key</div>
-          <div style="margin-top:.6rem;font-size:.8rem;color:var(--text2);line-height:1.7;" data-l="es">✓ Suite o individual · ✓ 3 activaciones/key · ✓ Offline para siempre · ✓ Download key</div>
-        </div>
-      </div>
+      <section class="buy" aria-label="Where to buy">
+        <article class="buy-c buy-steam">
+          <header><span class="buy-logo"><svg viewBox="0 0 24 24" fill="currentColor" ><path d="M11.98 0C5.36 0 .02 5.06.02 11.34L6.08 14c.57-.39 1.25-.62 1.99-.62l2.97-4.3v-.06c0-2.48 2.02-4.5 4.5-4.5s4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5h-.1l-4.24 3.02c0 .05.01.1.01.15 0 1.86-1.52 3.38-3.38 3.38-1.65 0-3.03-1.2-3.32-2.77L.15 14.96C1.52 19.85 6.3 23.5 11.98 23.5c6.9 0 12.5-5.37 12.5-12S18.88 0 11.98 0z"/></svg></span><div><h3>Steam</h3><p data-l="en">Best for the full Engine Suite</p><p data-l="es">Lo mejor para el Engine Suite completo</p></div></header>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">RSK Studio Launcher + all 22 plugins</span><span data-l="es">RSK Studio Launcher + los 22 plugins</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Weapon &amp; mount assets, UI elements</span><span data-l="es">Assets de armas y monturas, elementos de UI</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">32 music tracks</span><span data-l="es">32 pistas de música</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">License activates automatically through Steam</span><span data-l="es">La licencia se activa sola con Steam</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Updates through Steam and the Launcher</span><span data-l="es">Actualizaciones por Steam y el Launcher</span></li></ul>
+          <a class="buy-btn" href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener"><span data-l="en">View on Steam ↗</span><span data-l="es">Ver en Steam ↗</span></a>
+        </article>
+        <article class="buy-c buy-itch">
+          <header><span class="buy-logo"><svg viewBox="0 0 24 24" fill="currentColor" ><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303.997 2.399 2.232 2.399 1.38 0 2.476-1.086 2.476-2.399 0 1.313 1.015 2.399 2.395 2.399 1.38 0 2.382-1.086 2.382-2.399 0 1.313 1.093 2.399 2.473 2.399h.044c1.38 0 2.473-1.086 2.473-2.399 0 1.313 1.002 2.399 2.382 2.399 1.38 0 2.395-1.086 2.395-2.399 0 1.313 1.096 2.399 2.476 2.399C22.003 8.379 23 7.283 23 5.98V4.95c-.02-.622-2.08-2.99-3.13-3.612C18.96.878 14.67.747 12 .747c-2.67 0-6.96.131-7.87.591zM2.2 10.6c-.37.27-.762.47-1.2.555v9.563c.03 1.29 1.09 2.432 2.382 2.535l2.713.09c1.705.054 3.21-.915 3.455-2.685l.37-2.583c.136-.974 1.93-.974 2.066 0l.37 2.583c.245 1.77 1.75 2.739 3.455 2.685l2.713-.09c1.292-.103 2.352-1.245 2.382-2.535V11.155c-.438-.085-.83-.285-1.2-.555-.607.464-1.32.723-2.076.723a2.86 2.86 0 0 1-2.159-.895 2.86 2.86 0 0 1-2.218.895 2.86 2.86 0 0 1-2.2-.895c-.57.567-1.348.895-2.2.895-.854 0-1.63-.328-2.2-.895a2.86 2.86 0 0 1-2.218.895A2.86 2.86 0 0 1 2.2 10.6z"/></svg></span><div><h3>itch.io</h3><p data-l="en">Best if you only need some plugins</p><p data-l="es">Lo mejor si solo necesitas algunos plugins</p></div></header>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Full Suite or individual plugins</span><span data-l="es">Suite completa o plugins sueltos</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Download key, activated in the Launcher</span><span data-l="es">Download key, se activa en el Launcher</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">3 activations per key</span><span data-l="es">3 activaciones por key</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Works offline once activated</span><span data-l="es">Funciona sin conexión una vez activado</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Updates through the Launcher</span><span data-l="es">Actualizaciones con el Launcher</span></li></ul>
+          <a class="buy-btn" href="https://rsk-studio.itch.io" target="_blank" rel="noopener"><span data-l="en">View on itch.io ↗</span><span data-l="es">Ver en itch.io ↗</span></a>
+        </article>
+      </section>
       <div class="lx rev" id="launcher-box">
         <div class="lx-head">
           <div>

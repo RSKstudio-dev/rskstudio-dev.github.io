@@ -865,3 +865,23 @@ body.es .me-b4 em[data-l="es"],body:not(.es) .me-b4 em[data-l="en"]{display:bloc
 .me.in .me-b4:hover{transform:translateY(-4px) rotate(-.6deg)!important;box-shadow:10px 10px 0 rgba(233,30,140,.9)}
 @media(max-width:900px){.me-stage::after{display:none}.me-stage .me-img{-webkit-mask-image:none;mask-image:none}}
 @media(hover:none){.me.in .me-b:hover{transform:none}}
+
+/* where to buy: two store cards */
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0 0 2rem}
+.buy-c{--acc:var(--cyan);--accA:rgba(0,229,255,.35);position:relative;display:flex;flex-direction:column;gap:1rem;padding:1.4rem 1.5rem 1.5rem;border-radius:16px;border:1px solid var(--border);background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0) 45%),var(--card);overflow:hidden;transition:border-color .25s,transform .25s}
+.buy-c::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--acc);opacity:.85}
+.buy-c::after{content:'';position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(var(--accA),transparent 70%);opacity:.5;pointer-events:none}
+.buy-itch{--acc:var(--pink);--accA:rgba(233,30,140,.35)}
+.buy-c:hover{border-color:var(--accA);transform:translateY(-2px)}
+.buy-c header{display:flex;align-items:center;gap:.9rem}
+.buy-logo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid var(--accA);color:var(--acc);flex-shrink:0}
+.buy-logo svg{width:28px;height:28px}
+.buy-c h3{font-family:var(--fh);font-weight:700;font-size:1.35rem;color:#fff;margin:0;line-height:1.1}
+.buy-c header p{margin:.15rem 0 0;font-size:.9rem;color:var(--text2)}
+.buy-c ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.buy-c li{display:flex;gap:.55rem;align-items:flex-start;font-size:.92rem;color:var(--text);line-height:1.4}
+.buy-c li svg{width:18px;height:18px;flex-shrink:0;margin-top:.1rem;fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.buy-btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:42px;padding:0 1.2rem;border-radius:9px;font-family:var(--fh);font-weight:700;font-size:.95rem;text-decoration:none;color:var(--acc);border:1px solid var(--accA);background:color-mix(in srgb,var(--acc) 8%,transparent);transition:background .2s}
+.buy-btn:hover{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+body.light .buy-c h3{color:#1a2040}
+@media(max-width:760px){.buy{grid-template-columns:1fr}.buy-btn{align-self:stretch;justify-content:center}}
