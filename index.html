@@ -681,7 +681,7 @@ footer span{font-size:.8rem!important}
 @media(max-width:700px){#tab-hero .container .hero-wrap{padding-top:.4rem!important}}
 
 /* compatibility */
-.cx-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.6rem 0 1.4rem}
+.cx-sum{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.6rem 0 1.4rem}
 .cx-t{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;display:flex;flex-direction:column;gap:.2rem}
 .cx-num{font-family:var(--fh);font-weight:700;font-size:2rem;line-height:1;color:var(--cyan)}
 .cx-num small{font-size:1rem;color:var(--text3);margin-left:.15rem}
@@ -1059,7 +1059,7 @@ footer span{font-size:.8rem!important}
       <button type="button" class="cx-f" data-f="android">Android / JoiPlay</button>
       <button type="button" class="cx-f" data-f="vs">VisuStella</button>
     </div>
-    <p class="cx-legend" data-l="en">Every plugin runs on PC (NW.js) and in the browser. VisuStella ✓ means tested together; place RSK plugins after VisuStella Core Engine.</p><p class="cx-legend" data-l="es">Todos los plugins funcionan en PC (NW.js) y en navegador. VisuStella ✓ significa probado en conjunto; coloca los plugins RSK después de VisuStella Core Engine.</p>
+    <p class="cx-legend" data-l="en">Every plugin runs on PC (NW.js) and in the browser. Plugins marked VisuStella have been tested alongside it; load RSK plugins after VisuStella Core Engine.</p><p class="cx-legend" data-l="es">Todos los plugins funcionan en PC (NW.js) y en navegador. Los marcados con VisuStella están probados junto a ella; carga los plugins RSK después de VisuStella Core Engine.</p>
   </div>
   <div class="cx-grid" id="compat-grid"></div>
 </div></div>
@@ -1255,10 +1255,10 @@ var CX_F='all';
 function buildCompatTable(){var grid=document.getElementById('compat-grid');if(!grid)return;var es=lang==='es',N=PLUGINS.length;
 var and=function(p){return p.compat.includes('joiplay')||p.compat.includes('maldives')},vs=function(p){return p.compat.includes('vistella')};
 var nA=PLUGINS.filter(and).length,nV=PLUGINS.filter(vs).length,nB=PLUGINS.filter(function(p){return p.compat.includes('browser')}).length;
-var sum=document.getElementById('cx-sum');if(sum)sum.innerHTML=[[nB,es?'PC (NW.js) y navegador':'PC (NW.js) and browser'],[nA,'Android · JoiPlay · MalDives'],[nV,es?'Probados con VisuStella':'Tested with VisuStella']].map(function(t){return '<div class="cx-t"><span class="cx-num">'+t[0]+'<small>/'+N+'</small></span><span class="cx-lab">'+t[1]+'</span></div>'}).join('');
+var sum=document.getElementById('cx-sum');if(sum)sum.innerHTML=[[nB,es?'PC (NW.js) y navegador':'PC (NW.js) and browser'],[nA,'Android · JoiPlay · MalDives']].map(function(t){return '<div class="cx-t"><span class="cx-num">'+t[0]+'<small>/'+N+'</small></span><span class="cx-lab">'+t[1]+'</span></div>'}).join('');
 var pill=function(ok,txt){return '<span class="cx-p'+(ok?' ok':'')+'">'+(ok?'✓ ':'')+txt+'</span>'};
 grid.innerHTML=PLUGINS.filter(function(p){return CX_F==='all'||(CX_F==='android'?and(p):vs(p))}).map(function(p){
-return '<div class="cx-row"><div class="cx-name"><span class="cx-n">'+rskPretty(p.name)+'</span><code>'+p.name+'</code></div><div class="cx-ps">'+pill(and(p),'Android')+pill(vs(p),'VisuStella')+'</div></div>';}).join('');}
+return '<div class="cx-row"><div class="cx-name"><span class="cx-n">'+rskPretty(p.name)+'</span><code>'+p.name+'</code></div><div class="cx-ps">'+pill(and(p),'Android')+(vs(p)?pill(true,'VisuStella'):'')+'</div></div>';}).join('');}
 document.addEventListener('click',function(e){var b=e.target.closest('.cx-f');if(!b)return;CX_F=b.dataset.f;document.querySelectorAll('.cx-f').forEach(function(x){x.classList.toggle('on',x===b)});buildCompatTable();});
 const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target);}});},{threshold:0.08});
 document.querySelectorAll('.rev').forEach(el=>observer.observe(el));
