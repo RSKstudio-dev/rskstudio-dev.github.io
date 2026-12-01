@@ -802,3 +802,16 @@ body:not(.es) .sf-btn[data-l="en"],body.es .sf-btn[data-l="es"]{display:inline-f
 .dx-facts b{font-family:var(--fh);color:#ffa028;font-size:.9rem}.dx-facts span{color:var(--text2);font-size:.92rem;line-height:1.5}
 @media(max-width:800px){.dx-facts{grid-template-columns:1fr}.dx-lite .dx-media img{position:relative;aspect-ratio:16/9;height:auto}}
 a.tab-btn{text-decoration:none;display:inline-flex;align-items:center}
+
+/* hero v3: the key art carries the name, so nothing sits on top of it; the offer sits in a bar below */
+@media(min-width:701px){
+  .hx{height:auto;display:block}
+  .hx-art{position:relative;inset:auto;height:clamp(340px,calc(100vh - 330px),56.25vw);background-position:center 33%}
+  .hx-art::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(6,7,26,.35) 12%,rgba(6,7,26,0) 26%)}
+  .hx-in{max-width:1180px;padding:1.3rem 2rem 2.2rem;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"suite price" "facts btns";text-align:left;align-items:center;gap:.9rem 2.5rem}
+  .hx-suite{grid-area:suite;margin:0;font-size:1.08rem;max-width:34rem}
+  .hx .price-strip{grid-area:price;margin:0;justify-self:end}
+  .hx .hero-btns{grid-area:btns;margin:0!important;justify-self:end;justify-content:flex-end}
+  .hx-facts{grid-area:facts;margin:0;align-self:start}
+}
+@media(max-width:700px){.hx-art{aspect-ratio:16/10!important;background-size:165% auto!important;background-position:center 40%!important}}

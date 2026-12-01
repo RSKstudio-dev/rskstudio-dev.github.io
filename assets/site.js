@@ -76,13 +76,13 @@ const RSK_SHORTS=[
 ;
 
 /* play the race loop only while it is on screen; respect reduced motion */
-(function(){var v=document.querySelector('.dx-vid');if(!v)return;
+document.querySelectorAll('.dx-vid').forEach(function(v){
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 if(!('IntersectionObserver' in window)){v.preload='auto';v.play().catch(function(){});return;}
-new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(v.preload!=='auto')v.preload='auto';v.play().catch(function(){});}else v.pause();});},{threshold:.35}).observe(v);})();
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(v.preload!=='auto')v.preload='auto';v.play().catch(function(){});}else v.pause();});},{threshold:.35}).observe(v);});
 
 ;/* multipage: tabs are real pages now */
-var RSK_ROUTES = {"hero": "/", "plugins": "/plugins/", "race": "/race-drift/", "qs": "/plugins/quick-start/", "compat": "/plugins/compatibility/", "cl": "/plugins/versions/", "lic": "/license/", "faq": "/faq/", "sup": "/support/"};
+var RSK_ROUTES = {"hero": "/", "plugins": "/plugins/", "race": "/race-drift/", "shooter": "/shooter/", "qs": "/plugins/quick-start/", "compat": "/plugins/compatibility/", "cl": "/plugins/versions/", "lic": "/license/", "faq": "/faq/", "sup": "/support/"};
 openTab = function (id) {
   var p = document.getElementById('tab-' + id);
   if (p && p.classList.contains('on')) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }

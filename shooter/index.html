@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shooter Mode — WWII first-person shooter DLC for RPG Maker MZ</title>
+<meta name="description" content="A World War II first-person shooter for your RPG Maker MZ game: Team Deathmatch and Conquest against bots on 17 maps, killstreaks, headshots and a killcam. Runs on Model Studio 3D.">
+  <meta name="keywords" content="RPG Maker MZ plugins, RSK plugins, premium RPG Maker plugins, JoiPlay plugins, Android RPG Maker, VisuStella compatible, RSK Studio, rsk-studio">
+  <meta name="author" content="RSK Studio">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://rskstudio-dev.github.io/shooter/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rskstudio-dev.github.io/shooter/">
+  <meta property="og:title" content="Shooter Mode — WWII first-person shooter DLC for RPG Maker MZ">
+  <meta property="og:description" content="A World War II first-person shooter for your RPG Maker MZ game: Team Deathmatch and Conquest against bots on 17 maps, killstreaks, headshots and a killcam. Runs on Model Studio 3D.">
+  <meta property="og:image" content="https://rskstudio-dev.github.io/dlc/shooter-poster.webp">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shooter Mode — WWII first-person shooter DLC for RPG Maker MZ">
+  <meta name="twitter:description" content="A World War II first-person shooter for your RPG Maker MZ game: Team Deathmatch and Conquest against bots on 17 maps, killstreaks, headshots and a killcam. Runs on Model Studio 3D.">
+  <meta name="twitter:image" content="https://rskstudio-dev.github.io/dlc/shooter-poster.webp">
+  <link rel="icon" type="image/x-icon" href="/icon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/site.css?v=7adfd1db">
+</head>
+<body>
+<div id="loading-bar"></div>
+<div id="topbar">
+  <a href="/" class="tb-logo">
+    <img src="/logo-128.png" alt="" class="tb-logo-icon" width="32" height="32">
+    <span class="tb-logo-rsk">RSK<sup style="font-size:.5em;opacity:.6;letter-spacing:0;">&#8482;</sup> <span class="tb-logo-studio">STUDIO</span></span>
+  </a>
+  <div class="tb-spacer"></div>
+  <div class="lang-wrap">
+    <button class="lang-btn on" id="lbtn-en" onclick="setLang('en')" title="English"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="24" height="12"><clipPath id="a"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="b"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#a)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#b)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></button>
+    <button class="lang-btn" id="lbtn-es" onclick="setLang('es')" title="Español"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="24" height="16"><rect width="3" height="2" fill="#c60b1e"/><rect y=".5" width="3" height="1" fill="#ffc400"/></svg></button>
+  </div>
+  <button class="tb-theme" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle theme">
+    <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+  <a href="https://www.youtube.com/@RSKSTUDIO-OFFICIAL" target="_blank" rel="noopener" class="tb-yt tb-ic" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg><span class="tb-txt">YouTube</span></a>
+  <a href="https://rskstudio-dev.github.io/manual.html" target="_blank" rel="noopener" class="tb-manual">Manual ↗</a>
+  <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="tb-discord tb-ic" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C1.13 8.59.34 12.67.82 16.7a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.56-5.8-.94-10.83-3.98-15.3a.06.06 0 0 0-.03-.03zM8.02 14.09c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg><span class="tb-txt">Discord</span></a>
+  <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="tb-steam"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M11.98 0C5.36 0 .02 5.06.02 11.34L6.08 14c.57-.39 1.25-.62 1.99-.62l2.97-4.3v-.06c0-2.48 2.02-4.5 4.5-4.5s4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5h-.1l-4.24 3.02c0 .05.01.1.01.15 0 1.86-1.52 3.38-3.38 3.38-1.65 0-3.03-1.2-3.32-2.77L.15 14.96C1.52 19.85 6.3 23.5 11.98 23.5c6.9 0 12.5-5.37 12.5-12S18.88 0 11.98 0z"/></svg>Steam</a>
+  <a href="https://rsk-studio.itch.io" target="_blank" rel="noopener" class="tb-itch">itch.io ↗</a>
+</div>
+<div id="tabnav">
+  <a class="tab-btn" href="/" id="tnav-hero"><span class="tab-lbl">Home</span></a>
+  <a class="tab-btn on" href="/plugins/" id="tnav-plugins" aria-current="page"><span class="tab-lbl">Plugins</span></a>
+  <a class="tab-btn" href="/plugins/quick-start/" id="tnav-qs"><span class="tab-lbl">Quick Start</span></a>
+  <a class="tab-btn" href="/plugins/compatibility/" id="tnav-compat"><span class="tab-lbl">Compatibility</span></a>
+  <a class="tab-btn" href="/license/" id="tnav-lic"><span class="tab-lbl">License</span></a>
+  <a class="tab-btn" href="/plugins/versions/" id="tnav-cl"><span class="tab-lbl">Versions</span></a>
+  <a class="tab-btn" href="/faq/" id="tnav-faq"><span class="tab-lbl">FAQ</span></a>
+  <a class="tab-btn" href="/support/" id="tnav-sup"><span class="tab-lbl">Support</span></a>
+</div>
+<main class="tab-panel on" id="tab-shooter"><div class="container">
+  <p class="dx-back"><a href="/plugins/" data-l="en">← All plugins and packs</a><a href="/plugins/" data-l="es">← Todos los plugins y packs</a></p>
+  <article class="dx rev" id="shooter-full" aria-labelledby="dx-shooter-h">
+    <div class="dx-media">
+      <video class="dx-vid" muted loop playsinline preload="none" poster="/dlc/shooter-poster.webp" aria-label="Shooter Mode gameplay: firefight in the Factory District"><source src="/dlc/shooter-720p60.mp4" type="video/mp4" media="(max-width: 800px)"><source src="/dlc/shooter-1080p60.mp4" type="video/mp4"></video>
+      <div class="dx-over">
+        <span class="dx-kick" data-l="en">DLC · Coming soon</span><span class="dx-kick" data-l="es">DLC · Próximamente</span>
+        <h3 class="dx-title" id="dx-shooter-h">Shooter Mode</h3>
+      </div>
+    </div>
+    <div class="dx-body">
+      <div class="dx-main">
+        <p class="suite-featured-desc" data-l="en">A World War II first-person shooter mode for your RPG Maker MZ game. Team Deathmatch and Conquest against bots, up to 12 vs 12, on 17 maps from Berlin's Kreuzberg to Warsaw's Old Town and the snowy Ardennes, with killstreaks (UAV, turret, tactical nuke), headshots, a killcam and a full match menu.</p><p class="suite-featured-desc" data-l="es">Un modo shooter en primera persona de la Segunda Guerra Mundial para tu juego de RPG Maker MZ. Duelo por equipos y Conquista contra bots, hasta 12 contra 12, en 17 mapas, del Kreuzberg de Berlín al casco antiguo de Varsovia y las Ardenas nevadas, con rachas de bajas (UAV, torreta, bomba táctica), disparos a la cabeza, killcam y un menú de partida completo.</p>
+        <div class="suite-featured-meta"><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">17 maps</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">17 mapas</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Team Deathmatch · Conquest</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Duelo por equipos · Conquista</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Killstreaks</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Rachas de bajas</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Runs on Model Studio 3D</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Funciona con Model Studio 3D</span></div>
+        <div class="sf-btns">
+        <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="sf-btn sf-soon" data-l="en">Get notified on Discord</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="sf-btn sf-soon" data-l="es">Avísame en Discord</a>
+      </div>
+      </div>
+      <div class="dx-gal">
+        <a href="/dlc/shooter-still-1.webp" target="_blank" rel="noopener"><img src="/dlc/shooter-still-1.webp" alt="Headshot for +150 in the Factory District" loading="lazy" width="1600" height="900"></a>
+        <a href="/dlc/shooter-still-2.webp" target="_blank" rel="noopener"><img src="/dlc/shooter-still-2.webp" alt="Tactical nuke ready in Warsaw's Old Town" loading="lazy" width="1600" height="900"></a>
+        <a href="/dlc/shooter-still-3.webp" target="_blank" rel="noopener"><img src="/dlc/shooter-still-3.webp" alt="Match over: your team wins, full scoreboard" loading="lazy" width="1600" height="900"></a>
+        <a href="/dlc/shooter-still-4.webp" target="_blank" rel="noopener"><img src="/dlc/shooter-still-4.webp" alt="Match menu: 17 maps, mode, players per team, view and killcam" loading="lazy" width="1600" height="900"></a>
+      </div>
+    </div>
+  </article>
+  <section class="dx-facts" aria-label="Requirements">
+    <div><b data-l="en">Requires</b><b data-l="es">Requiere</b><span>RPG Maker MZ · Model Studio 3D</span></div>
+    <div><b data-l="en">Status</b><b data-l="es">Estado</b><span data-l="en">In development — price and date first on Discord</span><span data-l="es">En desarrollo — precio y fecha primero en Discord</span></div>
+    <div><b data-l="en">Includes</b><b data-l="es">Incluye</b><span data-l="en">17 maps, bot matches up to 12 vs 12, killstreaks, killcam and a match editor</span><span data-l="es">17 mapas, partidas con bots de hasta 12 contra 12, rachas de bajas, killcam y editor de partidas</span></div>
+  </section>
+</div></main>
+
+<footer>
+  <div style="display:flex;justify-content:center;gap:1.2rem;margin-bottom:.8rem;flex-wrap:wrap;align-items:center;">
+    <a href="https://rsk-studio.itch.io" target="_blank" rel="noopener" title="itch.io" style="color:var(--text2);transition:color .2s;display:flex;align-items:center"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303.997 2.399 2.232 2.399 1.38 0 2.476-1.086 2.476-2.399 0 1.313 1.015 2.399 2.395 2.399 1.38 0 2.382-1.086 2.382-2.399 0 1.313 1.093 2.399 2.473 2.399h.044c1.38 0 2.473-1.086 2.473-2.399 0 1.313 1.002 2.399 2.382 2.399 1.38 0 2.395-1.086 2.395-2.399 0 1.313 1.096 2.399 2.476 2.399C22.003 8.379 23 7.283 23 5.98V4.95c-.02-.622-2.08-2.99-3.13-3.612C18.96.878 14.67.747 12 .747c-2.67 0-6.96.131-7.87.591zM2.2 10.6c-.37.27-.762.47-1.2.555v9.563c.03 1.29 1.09 2.432 2.382 2.535l2.713.09c1.705.054 3.21-.915 3.455-2.685l.37-2.583c.136-.974 1.93-.974 2.066 0l.37 2.583c.245 1.77 1.75 2.739 3.455 2.685l2.713-.09c1.292-.103 2.352-1.245 2.382-2.535V11.155c-.438-.085-.83-.285-1.2-.555-.607.464-1.32.723-2.076.723a2.86 2.86 0 0 1-2.159-.895 2.86 2.86 0 0 1-2.218.895 2.86 2.86 0 0 1-2.2-.895c-.57.567-1.348.895-2.2.895-.854 0-1.63-.328-2.2-.895a2.86 2.86 0 0 1-2.218.895A2.86 2.86 0 0 1 2.2 10.6z"/></svg></a>
+    <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" title="Steam" style="color:var(--text2);transition:color .2s;display:flex;align-items:center"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M11.98 0C5.36 0 .02 5.06.02 11.34L6.08 14c.57-.39 1.25-.62 1.99-.62l2.97-4.3v-.06c0-2.48 2.02-4.5 4.5-4.5s4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5h-.1l-4.24 3.02c0 .05.01.1.01.15 0 1.86-1.52 3.38-3.38 3.38-1.65 0-3.03-1.2-3.32-2.77L.15 14.96C1.52 19.85 6.3 23.5 11.98 23.5c6.9 0 12.5-5.37 12.5-12S18.88 0 11.98 0z"/></svg></a>
+    <a href="https://www.youtube.com/@RSKSTUDIO-OFFICIAL" target="_blank" rel="noopener" title="YouTube" style="color:var(--text2);transition:color .2s;display:flex;align-items:center"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg></a>
+    <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" title="Discord" style="color:var(--text2);transition:color .2s;display:flex;align-items:center"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C1.13 8.59.34 12.67.82 16.7a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.56-5.8-.94-10.83-3.98-15.3a.06.06 0 0 0-.03-.03zM8.02 14.09c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg></a>
+    <a href="https://rskstudio-dev.github.io/manual.html" target="_blank" rel="noopener" title="Manual" style="color:var(--text2);transition:color .2s;display:flex;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></a>
+    <a href="mailto:rskstudio.support@gmail.com" title="Email" style="color:var(--text2);transition:color .2s;display:flex;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+  </div>
+  <div style="opacity:.5;"><span data-l="en">© 2026 RSK Studio · All rights reserved</span><span data-l="es">© 2026 RSK Studio · Todos los derechos reservados</span></div>
+</footer>
+<script src="/assets/site.js?v=7adfd1db"></script>
+</body>
+</html>

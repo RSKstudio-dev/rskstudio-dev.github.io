@@ -22,7 +22,9 @@ PAGES = {
                 'All RSK Studio plugins for RPG Maker MZ with versions and platform support, plus the Engine Suite, TBS Combat Pack and the 3D DLCs.'),
     'race':    ('race-drift/',            'plugins', 'Race & Drift: Underground — 3D street racing DLC for RPG Maker MZ',
                 'Street racing in 3D inside your RPG Maker MZ game: AI rivals, drifting that fills your nitro, traffic, pedestrians, rain and night in an open Tokyo. Runs on Model Studio 3D.'),
-    'qs':      ('plugins/quick-start/',   'qs',      'Quick start — install RSK plugins in RPG Maker MZ',
+    'shooter': ('shooter/',               'plugins', 'Shooter Mode — WWII first-person shooter DLC for RPG Maker MZ',
+                'A World War II first-person shooter for your RPG Maker MZ game: Team Deathmatch and Conquest against bots on 17 maps, killstreaks, headshots and a killcam. Runs on Model Studio 3D.'),
+    'qs':      ('plugins/quick-start/',   'qs',     'Quick start — install RSK plugins in RPG Maker MZ',
                 'Download, install, activate and play: set up RSK Studio plugins in RPG Maker MZ in under five minutes, with load order and platform notes.'),
     'compat':  ('plugins/compatibility/', 'compat',  'Compatibility — RSK plugins on PC, browser, Android and VisuStella',
                 'Which RSK Studio plugins run on PC (NW.js), in the browser, on Android / JoiPlay / MalDives, and which are tested alongside VisuStella.'),
@@ -124,8 +126,8 @@ def head_for(pid):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % desc, h)
     h = re.sub(r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="%s">' % title, h)
     h = re.sub(r'<meta name="twitter:description" content="[^"]*">', '<meta name="twitter:description" content="%s">' % desc, h)
-    if pid == 'race':
-        h = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"', r'\1%s/dlc/race-poster.webp"' % SITE, h)
+    if pid in ('race', 'shooter'):
+        h = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"', r'\1%s/dlc/%s-poster.webp"' % (SITE, pid), h)
     if pid != 'hero':   # the hero art is only needed on the home page
         h = re.sub(r'<link rel="preload" as="image" href="[^"]*">\n?', '', h)
     h = absolutize_html(h)

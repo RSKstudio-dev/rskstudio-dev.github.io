@@ -829,6 +829,19 @@ body:not(.es) .sf-btn[data-l="en"],body.es .sf-btn[data-l="es"]{display:inline-f
 .dx-facts b{font-family:var(--fh);color:#ffa028;font-size:.9rem}.dx-facts span{color:var(--text2);font-size:.92rem;line-height:1.5}
 @media(max-width:800px){.dx-facts{grid-template-columns:1fr}.dx-lite .dx-media img{position:relative;aspect-ratio:16/9;height:auto}}
 a.tab-btn{text-decoration:none;display:inline-flex;align-items:center}
+
+/* hero v3: the key art carries the name, so nothing sits on top of it; the offer sits in a bar below */
+@media(min-width:701px){
+  .hx{height:auto;display:block}
+  .hx-art{position:relative;inset:auto;height:clamp(340px,calc(100vh - 330px),56.25vw);background-position:center 33%}
+  .hx-art::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(6,7,26,.35) 12%,rgba(6,7,26,0) 26%)}
+  .hx-in{max-width:1180px;padding:1.3rem 2rem 2.2rem;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"suite price" "facts btns";text-align:left;align-items:center;gap:.9rem 2.5rem}
+  .hx-suite{grid-area:suite;margin:0;font-size:1.08rem;max-width:34rem}
+  .hx .price-strip{grid-area:price;margin:0;justify-self:end}
+  .hx .hero-btns{grid-area:btns;margin:0!important;justify-self:end;justify-content:flex-end}
+  .hx-facts{grid-area:facts;margin:0;align-self:start}
+}
+@media(max-width:700px){.hx-art{aspect-ratio:16/10!important;background-size:165% auto!important;background-position:center 40%!important}}
 </style>
 </head>
 <body>
@@ -968,15 +981,15 @@ a.tab-btn{text-decoration:none;display:inline-flex;align-items:center}
               <div class="xp-req" data-l="en">See the DLC →</div><div class="xp-req" data-l="es">Ver el DLC →</div>
             </div>
           </a>
-          <div class="xp-card">
+          <a class="xp-card xp-link" href="shooter/">
             <img src="thumbnails/rsk_shooter_dlc.jpg" alt="Shooter Mode" loading="lazy" width="816" height="648">
             <div class="xp-body">
               <div class="xp-kind" data-l="en">DLC · Model Studio 3D</div><div class="xp-kind" data-l="es">DLC · Model Studio 3D</div>
               <div class="xp-name">Shooter Mode</div>
               <p class="xp-desc" data-l="en">A first-person and over-the-shoulder shooter mode for your RPG Maker MZ maps, built on Model Studio 3D.</p><p class="xp-desc" data-l="es">Un modo shooter en primera persona y sobre el hombro para tus mapas de RPG Maker MZ, hecho sobre Model Studio 3D.</p>
-              <div class="xp-req" data-l="en">Runs on Model Studio 3D</div><div class="xp-req" data-l="es">Funciona con Model Studio 3D</div>
+              <div class="xp-req" data-l="en">See the DLC →</div><div class="xp-req" data-l="es">Ver el DLC →</div>
             </div>
-          </div>
+          </a>
         </div>
       </section>
 
@@ -1094,19 +1107,17 @@ a.tab-btn{text-decoration:none;display:inline-flex;align-items:center}
     </div>
   </article>
 
-  <div class="suite-featured rev" style="border-color:rgba(255,160,40,.2)" id="shooter-card">
-    <div class="suite-featured-img"><img src="thumbnails/rsk_shooter_dlc.jpg" alt="Shooter Mode" loading="lazy" style="object-fit:contain;background:#080a1a"></div>
-    <div class="suite-featured-info">
-      <div class="suite-featured-label" style="color:#ffa028" data-l="en">DLC · Coming soon</div><div class="suite-featured-label" style="color:#ffa028" data-l="es">DLC · Próximamente</div>
-      <div class="suite-featured-name">Shooter Mode</div>
-      <p class="suite-featured-desc" data-l="en">A shooter mode for your RPG Maker MZ maps, in first person or over the shoulder, built on Model Studio 3D.</p><p class="suite-featured-desc" data-l="es">Un modo shooter para tus mapas de RPG Maker MZ, en primera persona o sobre el hombro, hecho sobre Model Studio 3D.</p>
-      
-      <div class="suite-featured-meta"><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">First person</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Primera persona</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Over the shoulder</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Sobre el hombro</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Runs on Model Studio 3D</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Funciona con Model Studio 3D</span></div>
+  <article class="dx dx-lite rev" id="shooter-card" aria-labelledby="dx-shooter-lite-h">
+    <a class="dx-media" href="shooter/"><img src="dlc/shooter-poster.webp" alt="Shooter Mode: firefight in the Factory District" loading="lazy" width="1920" height="1080">
+      <div class="dx-over"><span class="dx-kick" data-l="en">DLC · Coming soon</span><span class="dx-kick" data-l="es">DLC · Próximamente</span><h3 class="dx-title" id="dx-shooter-lite-h">Shooter Mode</h3></div></a>
+    <div class="dx-body dx-body-lite">
+      <p class="suite-featured-desc" data-l="en">A World War II first-person shooter for your RPG Maker MZ game: Team Deathmatch and Conquest against bots on 17 maps, with killstreaks and a killcam.</p><p class="suite-featured-desc" data-l="es">Un shooter en primera persona de la Segunda Guerra Mundial para tu juego de RPG Maker MZ: duelo por equipos y Conquista contra bots en 17 mapas, con rachas de bajas y killcam.</p>
       <div class="sf-btns">
+        <a href="shooter/" class="sf-btn" data-l="en">See the DLC</a><a href="shooter/" class="sf-btn" data-l="es">Ver el DLC</a>
         <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="sf-btn sf-soon" data-l="en">Get notified on Discord</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="sf-btn sf-soon" data-l="es">Avísame en Discord</a>
       </div>
     </div>
-  </div>
+  </article>
 </div></div>
 
 <div class="tab-panel" id="tab-race"><div class="container">
@@ -1139,6 +1150,39 @@ a.tab-btn{text-decoration:none;display:inline-flex;align-items:center}
     <div><b data-l="en">Requires</b><b data-l="es">Requiere</b><span>RPG Maker MZ · Model Studio 3D</span></div>
     <div><b data-l="en">Status</b><b data-l="es">Estado</b><span data-l="en">In development — price and date first on Discord</span><span data-l="es">En desarrollo — precio y fecha primero en Discord</span></div>
     <div><b data-l="en">Includes</b><b data-l="es">Incluye</b><span data-l="en">Open-world Tokyo, race circuits, AI rivals and traffic, pedestrians, rain and night</span><span data-l="es">Tokio de mundo abierto, circuitos, rivales y tráfico con IA, peatones, lluvia y noche</span></div>
+  </section>
+</div></div>
+
+<div class="tab-panel" id="tab-shooter"><div class="container">
+  <p class="dx-back"><a href="plugins/" data-l="en">← All plugins and packs</a><a href="plugins/" data-l="es">← Todos los plugins y packs</a></p>
+  <article class="dx rev" id="shooter-full" aria-labelledby="dx-shooter-h">
+    <div class="dx-media">
+      <video class="dx-vid" muted loop playsinline preload="none" poster="dlc/shooter-poster.webp" aria-label="Shooter Mode gameplay: firefight in the Factory District"><source src="dlc/shooter-720p60.mp4" type="video/mp4" media="(max-width: 800px)"><source src="dlc/shooter-1080p60.mp4" type="video/mp4"></video>
+      <div class="dx-over">
+        <span class="dx-kick" data-l="en">DLC · Coming soon</span><span class="dx-kick" data-l="es">DLC · Próximamente</span>
+        <h3 class="dx-title" id="dx-shooter-h">Shooter Mode</h3>
+      </div>
+    </div>
+    <div class="dx-body">
+      <div class="dx-main">
+        <p class="suite-featured-desc" data-l="en">A World War II first-person shooter mode for your RPG Maker MZ game. Team Deathmatch and Conquest against bots, up to 12 vs 12, on 17 maps from Berlin's Kreuzberg to Warsaw's Old Town and the snowy Ardennes, with killstreaks (UAV, turret, tactical nuke), headshots, a killcam and a full match menu.</p><p class="suite-featured-desc" data-l="es">Un modo shooter en primera persona de la Segunda Guerra Mundial para tu juego de RPG Maker MZ. Duelo por equipos y Conquista contra bots, hasta 12 contra 12, en 17 mapas, del Kreuzberg de Berlín al casco antiguo de Varsovia y las Ardenas nevadas, con rachas de bajas (UAV, torreta, bomba táctica), disparos a la cabeza, killcam y un menú de partida completo.</p>
+        <div class="suite-featured-meta"><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">17 maps</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">17 mapas</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Team Deathmatch · Conquest</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Duelo por equipos · Conquista</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Killstreaks</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Rachas de bajas</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="en">Runs on Model Studio 3D</span><span class="suite-featured-tag" style="border-color:rgba(255,160,40,.25);color:#ffa028;background:rgba(255,160,40,.06)" data-l="es">Funciona con Model Studio 3D</span></div>
+        <div class="sf-btns">
+        <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="sf-btn sf-soon" data-l="en">Get notified on Discord</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="sf-btn sf-soon" data-l="es">Avísame en Discord</a>
+      </div>
+      </div>
+      <div class="dx-gal">
+        <a href="dlc/shooter-still-1.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-1.webp" alt="Headshot for +150 in the Factory District" loading="lazy" width="1600" height="900"></a>
+        <a href="dlc/shooter-still-2.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-2.webp" alt="Tactical nuke ready in Warsaw's Old Town" loading="lazy" width="1600" height="900"></a>
+        <a href="dlc/shooter-still-3.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-3.webp" alt="Match over: your team wins, full scoreboard" loading="lazy" width="1600" height="900"></a>
+        <a href="dlc/shooter-still-4.webp" target="_blank" rel="noopener"><img src="dlc/shooter-still-4.webp" alt="Match menu: 17 maps, mode, players per team, view and killcam" loading="lazy" width="1600" height="900"></a>
+      </div>
+    </div>
+  </article>
+  <section class="dx-facts" aria-label="Requirements">
+    <div><b data-l="en">Requires</b><b data-l="es">Requiere</b><span>RPG Maker MZ · Model Studio 3D</span></div>
+    <div><b data-l="en">Status</b><b data-l="es">Estado</b><span data-l="en">In development — price and date first on Discord</span><span data-l="es">En desarrollo — precio y fecha primero en Discord</span></div>
+    <div><b data-l="en">Includes</b><b data-l="es">Incluye</b><span data-l="en">17 maps, bot matches up to 12 vs 12, killstreaks, killcam and a match editor</span><span data-l="es">17 mapas, partidas con bots de hasta 12 contra 12, rachas de bajas, killcam y editor de partidas</span></div>
   </section>
 </div></div>
 
@@ -1447,10 +1491,10 @@ const RSK_SHORTS=[
 
 <script>
 /* play the race loop only while it is on screen; respect reduced motion */
-(function(){var v=document.querySelector('.dx-vid');if(!v)return;
+document.querySelectorAll('.dx-vid').forEach(function(v){
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 if(!('IntersectionObserver' in window)){v.preload='auto';v.play().catch(function(){});return;}
-new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(v.preload!=='auto')v.preload='auto';v.play().catch(function(){});}else v.pause();});},{threshold:.35}).observe(v);})();
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(v.preload!=='auto')v.preload='auto';v.play().catch(function(){});}else v.pause();});},{threshold:.35}).observe(v);});
 </script>
 </body>
 </html>
