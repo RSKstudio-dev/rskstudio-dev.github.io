@@ -1167,3 +1167,4 @@ body.light .qs2-order li::before{color:#fff}
 body.light .sp-dc{--acc:#4f5fd6;--accA:rgba(79,95,214,.4)}
 .sp-hero h3{line-height:1.25}
 @media(max-width:700px){.qs2-order{gap:.45rem}.qs2-order code{font-size:.92rem}}
+.fq-help img{width:120px;height:120px}.sp-hero img{width:128px;height:128px}
