@@ -1213,3 +1213,22 @@ body.light .fin .fin-facts b{color:#007799}
 body.light .fin .fin-help{color:#5a6785}body.light .fin .fin-help a{color:#007799}
 body.light .fin .btn-p:not(.fin-itch){background:#007799!important;color:#fff!important;box-shadow:0 8px 20px rgba(0,119,153,.25)!important}
 body.light .fin .btn-p.fin-itch{background:#d4157c!important;color:#fff!important;box-shadow:0 8px 20px rgba(212,21,124,.2)!important}
+/* teaser trailer */
+.tz{margin:3rem 0 0;text-align:center}
+.tz-h{font-family:var(--fh);font-weight:700;font-size:clamp(1.4rem,2.4vw,1.8rem);color:#fff;margin:0 0 1rem;text-wrap:balance}
+.tz-player{position:relative;max-width:1100px;margin:0 auto;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid rgba(0,229,255,.28);background:#05070f;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 40px rgba(0,229,255,.12)}
+.tz-player video{width:100%;height:100%;display:block;object-fit:cover}
+.tz-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;border:0;cursor:pointer;background:radial-gradient(40% 50% at 50% 50%,rgba(6,7,26,.15),rgba(6,7,26,.55));color:#fff;font-family:var(--fh);font-weight:700;font-size:1.05rem;transition:background .2s}
+.tz-play svg{width:84px;height:84px;padding:22px 20px 22px 26px;border-radius:50%;fill:#00141a;background:#00e5ff;box-shadow:0 0 0 10px rgba(0,229,255,.18),0 0 40px rgba(0,229,255,.6);transition:transform .2s}
+.tz-play:hover svg{transform:scale(1.07)}
+.tz-play>span{padding:.35rem .9rem;border-radius:999px;background:rgba(6,7,26,.7);border:1px solid rgba(255,255,255,.15)}
+.tz.playing .tz-play{display:none}
+body.light .tz-h{color:#141b33}
+@media(max-width:700px){.tz{margin-top:2rem}.tz-player{border-radius:12px}.tz-play svg{width:68px;height:68px;padding:18px 16px 18px 21px}}
+/* teaser: play control as a pill in the lower-left so the end card stays readable */
+.tz-play{inset:auto auto 1.2rem 1.2rem!important;flex-direction:row!important;gap:.7rem!important;padding:.45rem 1.1rem .45rem .45rem!important;border-radius:999px!important;background:rgba(6,7,26,.82)!important;border:1px solid rgba(0,229,255,.45)!important;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.tz-play svg{width:48px!important;height:48px!important;padding:13px 11px 13px 15px!important;box-shadow:0 0 18px rgba(0,229,255,.6)!important}
+.tz-play>span{padding:0!important;background:none!important;border:0!important}
+.tz-player{cursor:pointer}
+@media(max-width:700px){.tz-play{left:.7rem!important;bottom:.7rem!important;font-size:.92rem!important}.tz-play svg{width:40px!important;height:40px!important;padding:11px 9px 11px 13px!important}}
+@media(max-width:700px){.tz-play{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;left:auto!important;right:.6rem!important;bottom:.6rem!important}.tz-play>span{display:none}}

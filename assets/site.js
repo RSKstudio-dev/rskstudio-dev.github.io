@@ -116,6 +116,13 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'
 var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(k+(dx<0?1:-1));sx=null});
 })();
 
+;
+
+(function(){var w=document.querySelector('.tz');if(!w)return;var v=document.getElementById('tz-vid'),b=w.querySelector('.tz-play');
+v.removeAttribute('controls');
+function go(){if(w.classList.contains('playing'))return;w.classList.add('playing');v.controls=true;v.play().catch(function(){});}b.addEventListener('click',go);w.querySelector('.tz-player').addEventListener('click',function(e){if(e.target===v)go();});
+v.addEventListener('ended',function(){w.classList.remove('playing');v.controls=false;v.load();});})();
+
 ;/* multipage: tabs are real pages now */
 var RSK_ROUTES = {"hero": "/", "plugins": "/plugins/", "race": "/race-drift/", "shooter": "/shooter/", "qs": "/plugins/quick-start/", "compat": "/plugins/compatibility/", "cl": "/plugins/versions/", "lic": "/license/", "faq": "/faq/", "sup": "/support/"};
 openTab = function (id) {
