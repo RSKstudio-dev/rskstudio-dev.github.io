@@ -892,7 +892,7 @@ body.light .buy-c h3{color:#1a2040}
 @keyframes soonp{0%{box-shadow:0 0 0 0 rgba(0,229,255,.55)}70%{box-shadow:0 0 0 9px rgba(0,229,255,0)}100%{box-shadow:0 0 0 0 rgba(0,229,255,0)}}
 .buy-status{grid-column:1/-1;margin:0;text-align:center;font-size:.92rem;color:var(--text2)}
 .suite-featured-info .soon{margin:.2rem 0 0;align-self:flex-start}
-@media(max-width:700px){.soon{font-size:.85rem;text-align:left;border-radius:14px}}
+@media(max-width:700px){.soon{font-size:.9rem;text-align:center}.soon-more{display:none}}
 
 /* spacing: hero → offer → where to buy */
 #tab-hero > .container{padding-top:0!important}
@@ -1095,3 +1095,4 @@ a.dx-media,a.dx-media *{text-decoration:none!important}
   .dx-lite .dx-title{font-size:1.45rem}
 }
 .dx-title{text-wrap:wrap}
+@media(max-width:700px){body.light #tab-hero::before{display:none!important}}

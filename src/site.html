@@ -919,7 +919,7 @@ body.light .buy-c h3{color:#1a2040}
 @keyframes soonp{0%{box-shadow:0 0 0 0 rgba(0,229,255,.55)}70%{box-shadow:0 0 0 9px rgba(0,229,255,0)}100%{box-shadow:0 0 0 0 rgba(0,229,255,0)}}
 .buy-status{grid-column:1/-1;margin:0;text-align:center;font-size:.92rem;color:var(--text2)}
 .suite-featured-info .soon{margin:.2rem 0 0;align-self:flex-start}
-@media(max-width:700px){.soon{font-size:.85rem;text-align:left;border-radius:14px}}
+@media(max-width:700px){.soon{font-size:.9rem;text-align:center}.soon-more{display:none}}
 
 /* spacing: hero → offer → where to buy */
 #tab-hero > .container{padding-top:0!important}
@@ -1122,6 +1122,7 @@ a.dx-media,a.dx-media *{text-decoration:none!important}
   .dx-lite .dx-title{font-size:1.45rem}
 }
 .dx-title{text-wrap:wrap}
+@media(max-width:700px){body.light #tab-hero::before{display:none!important}}
 </style>
 </head>
 <body>
@@ -1173,7 +1174,7 @@ a.dx-media,a.dx-media *{text-decoration:none!important}
     <h1 class="hx-h1" id="hx-h1">RSK Studio Engine Suite</h1>
     <p class="hx-suite" data-l="en"><strong>Engine Suite</strong> — 22 plugins, weapon &amp; mount assets, UI elements, 32 music tracks and the RSK Launcher.</p>
     <p class="hx-suite" data-l="es"><strong>Engine Suite</strong> — 22 plugins, assets de armas y monturas, elementos UI, 32 pistas de música y el RSK Launcher.</p>
-    <p class="soon"><span data-l="en"><span class="soon-dot"></span>Coming soon on Steam · launch price announced on Discord first</span><span data-l="es"><span class="soon-dot"></span>Próximamente en Steam · el precio de lanzamiento se anuncia primero en Discord</span></p>
+    <p class="soon"><span data-l="en"><span class="soon-dot"></span>Coming soon on Steam<span class="soon-more"> · launch price announced on Discord first</span></span><span data-l="es"><span class="soon-dot"></span>Próximamente en Steam<span class="soon-more"> · el precio de lanzamiento se anuncia primero en Discord</span></span></p>
     <div class="hero-btns">
         <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="en">Wishlist on Steam ↗</a><a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="es">Añadir a deseados en Steam ↗</a>
         <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-s" data-l="en">Launch news on Discord</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-s" data-l="es">Novedades en Discord</a>
