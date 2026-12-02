@@ -69,9 +69,18 @@ header{border-bottom:none}
 footer{background:linear-gradient(180deg,transparent,rgba(4,6,14,.6))}
 .nav-item{background:rgba(10,14,36,.72);backdrop-filter:blur(2px)}
 @media(min-width:1300px){body{background-attachment:scroll}}
+
+/* site bar: way back to rskstudio-dev.github.io, same look as the main header */
+.site-bar{position:sticky;top:0;z-index:500;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 1.2rem;background:rgba(6,7,26,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.site-bar a{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.05rem;color:#fff}
+.site-bar img{width:28px;height:28px;border-radius:50%}
+.site-bar .sb-r{display:flex;gap:1rem}.site-bar .sb-r a{font-size:.95rem;color:#8fa3c8}.site-bar .sb-r a:hover{color:#00e5ff}
+@media(max-width:520px){.site-bar .sb-r a:not(:last-child){display:none}}
 </style>
 </head>
 <body>
+<div class="site-bar"><a href="/"><img src="/logo-128.png" alt="" width="28" height="28">← RSK Studio</a><div class="sb-r"><a href="/plugins/">Plugins</a><a href="/faq/">FAQ</a><a href="/support/">Support</a></div></div>
+
 <header>
     <div class="logo">RSK STUDIO</div>
     <div class="subtitle">Engine Suite Plugins for RPG Maker MZ</div>
