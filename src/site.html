@@ -1226,6 +1226,20 @@ body.light .fin{--cyan:#00e5ff}
 body.light .fin .btn-p:not(.fin-itch){background:#00e5ff!important;color:#00141a!important;box-shadow:0 0 22px rgba(0,229,255,.35)!important}
 body.light .fin .btn-p.fin-itch{background:#e91e8c!important;color:#fff!important}
 body.light .fin .soon-dot{background:#00e5ff}
+/* light mode: closing CTA as a bright brand card (dark mode keeps the dark band) */
+.fin{margin-top:2.2rem!important}
+body.light .fin{--cyan:#007799;background:linear-gradient(160deg,#ffffff 0%,#eefbff 55%,#f7f0ff 100%)!important;border-color:rgba(0,119,153,.22)!important;box-shadow:0 18px 40px rgba(20,30,60,.08)!important}
+body.light .fin::before{opacity:.9!important;filter:none!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16z M28 64v33' fill='none' stroke='%23007799' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E") 0 0/56px 97px!important;
+  -webkit-mask-image:radial-gradient(70% 90% at 50% 50%,#000 20%,transparent 80%)!important;mask-image:radial-gradient(70% 90% at 50% 50%,#000 20%,transparent 80%)!important}
+body.light .fin::after{background:radial-gradient(45% 70% at 50% 0%,rgba(0,229,255,.18),transparent 70%),radial-gradient(40% 60% at 90% 100%,rgba(233,30,140,.1),transparent 70%),radial-gradient(40% 60% at 10% 100%,rgba(155,123,255,.1),transparent 70%)!important}
+body.light .fin .fin-h{color:#141b33!important}
+body.light .fin .soon{color:#005a70;background:rgba(0,119,153,.08);border-color:rgba(0,119,153,.3)}
+body.light .fin .soon-dot{background:#007799}
+body.light .fin .fin-facts li{background:#fff!important;color:#3a4560;border-color:rgba(20,30,60,.1)}
+body.light .fin .fin-facts b{color:#007799}
+body.light .fin .fin-help{color:#5a6785}body.light .fin .fin-help a{color:#007799}
+body.light .fin .btn-p:not(.fin-itch){background:#007799!important;color:#fff!important;box-shadow:0 8px 20px rgba(0,119,153,.25)!important}
+body.light .fin .btn-p.fin-itch{background:#d4157c!important;color:#fff!important;box-shadow:0 8px 20px rgba(212,21,124,.2)!important}
 </style>
 </head>
 <body>
