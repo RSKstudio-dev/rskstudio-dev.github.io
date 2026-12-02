@@ -1317,6 +1317,19 @@ body.light .kf-btn .kf-ic{background:#fff1f0}
 body.light .kf-btn:hover{background:#fff5f4;border-color:#ff5e5b;box-shadow:0 10px 26px -10px rgba(255,94,91,.55)}
 @media (prefers-reduced-motion:reduce){.kf-btn,.kf-btn .kf-ar{transition:none}.kf-btn:hover{transform:none}}
 footer a[title="Ko-fi"]:hover{color:#ff5e5b!important}
+
+/* thanks page after confirming the launch email */
+.ty{max-width:620px;margin:3.5rem auto 2rem;padding:2.6rem 2rem 2rem;text-align:center;border-radius:20px;border:1px solid var(--border);background:var(--card)}
+.ty-ic{width:64px;height:64px;margin:0 auto 1.1rem;border-radius:50%;display:grid;place-items:center;color:#06071a;background:var(--cyan);box-shadow:0 0 0 8px rgba(0,229,255,.12)}
+.ty-ic svg{width:34px;height:34px}
+.ty-h{font-family:var(--fh);font-weight:700;font-size:clamp(2rem,6vw,2.6rem);line-height:1.1;color:#fff;margin:0 0 .7rem}
+.ty-p{color:var(--text);line-height:1.65;margin:0 auto .9rem;max-width:30rem;text-wrap:pretty}
+.ty-tip{font-size:.9rem;color:var(--text2);line-height:1.55;margin:0 auto 1.6rem;max-width:30rem;text-wrap:balance}
+.ty-tip b{color:var(--text)}
+.ty-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
+.ty-back{margin:1.4rem 0 0;font-size:.95rem}.ty-back a{color:var(--cyan)}
+body.light .ty-h{color:#141b33}body.light .ty-ic{color:#fff}
+@media(max-width:600px){.ty{margin-top:2rem;padding:2rem 1.2rem 1.6rem}.ty-btns .btn-p{flex:1 1 100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -1704,6 +1717,20 @@ footer a[title="Ko-fi"]:hover{color:#ff5e5b!important}
         </form></section>
 </div></div>
 
+<div class="tab-panel" id="tab-thanks"><div class="container">
+  <section class="ty" aria-labelledby="ty-h">
+    <div class="ty-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1 id="ty-h" class="ty-h"><span data-l="en">You're on the list</span><span data-l="es">Ya estás en la lista</span></h1>
+    <p class="ty-p"><span data-l="en">Your email is confirmed. You'll hear from me on launch day, plus the odd update before it. No spam, and you can unsubscribe from any email.</span><span data-l="es">Tu correo está confirmado. Te escribiré el día del lanzamiento y alguna novedad antes. Nada de spam, y puedes darte de baja desde cualquier correo.</span></p>
+    <p class="ty-tip"><span data-l="en">Tip: if my confirmation email landed in spam, mark it as <b>not spam</b> so the launch email reaches your inbox.</span><span data-l="es">Consejo: si el correo de confirmación te llegó a spam, márcalo como <b>no es spam</b> para que el del lanzamiento llegue a tu bandeja.</span></p>
+    <div class="ty-btns">
+      <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p"><span data-l="en">Wishlist on Steam ↗</span><span data-l="es">Añadir a deseados en Steam ↗</span></a>
+      <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-p fin-itch"><span data-l="en">Join the Discord ↗</span><span data-l="es">Únete al Discord ↗</span></a>
+    </div>
+    <p class="ty-back"><a href="/"><span data-l="en">Back to the home page</span><span data-l="es">Volver a la portada</span></a></p>
+  </section>
+</div></div>
+
 <div class="tab-panel" id="tab-privacy"><div class="container">
   <h2 class="sec-title" data-l="en">Privacy policy</h2><h2 class="sec-title" data-l="es">Política de privacidad</h2>
   <div class="pv">
@@ -2024,7 +2051,7 @@ document.querySelectorAll('form[data-nl]').forEach(function(f){
     if(!em.value||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){e.preventDefault();msg.className='nl-msg err';msg.textContent=T('Enter a valid email address.','Escribe un correo válido.');em.focus();return;}
     if(!ok.checked){e.preventDefault();msg.className='nl-msg err';msg.textContent=T('Tick the box to agree to the launch emails.','Marca la casilla para aceptar los correos del lanzamiento.');return;}
     btn.disabled=true;
-    setTimeout(function(){f.classList.add('done');msg.className='nl-msg ok';msg.textContent=T('Almost done! Check your inbox and confirm your email.','¡Casi listo! Revisa tu correo y confirma tu dirección.');},900);
+    setTimeout(function(){f.classList.add('done');msg.className='nl-msg ok';msg.textContent=T('Almost done! Check your inbox and confirm your email. Not there? Look in spam or promotions.','¡Casi listo! Revisa tu correo y confirma tu dirección. ¿No lo ves? Mira en spam o en promociones.');},900);
   });
 });
 </script>

@@ -1290,3 +1290,16 @@ body.light .kf-btn .kf-ic{background:#fff1f0}
 body.light .kf-btn:hover{background:#fff5f4;border-color:#ff5e5b;box-shadow:0 10px 26px -10px rgba(255,94,91,.55)}
 @media (prefers-reduced-motion:reduce){.kf-btn,.kf-btn .kf-ar{transition:none}.kf-btn:hover{transform:none}}
 footer a[title="Ko-fi"]:hover{color:#ff5e5b!important}
+
+/* thanks page after confirming the launch email */
+.ty{max-width:620px;margin:3.5rem auto 2rem;padding:2.6rem 2rem 2rem;text-align:center;border-radius:20px;border:1px solid var(--border);background:var(--card)}
+.ty-ic{width:64px;height:64px;margin:0 auto 1.1rem;border-radius:50%;display:grid;place-items:center;color:#06071a;background:var(--cyan);box-shadow:0 0 0 8px rgba(0,229,255,.12)}
+.ty-ic svg{width:34px;height:34px}
+.ty-h{font-family:var(--fh);font-weight:700;font-size:clamp(2rem,6vw,2.6rem);line-height:1.1;color:#fff;margin:0 0 .7rem}
+.ty-p{color:var(--text);line-height:1.65;margin:0 auto .9rem;max-width:30rem;text-wrap:pretty}
+.ty-tip{font-size:.9rem;color:var(--text2);line-height:1.55;margin:0 auto 1.6rem;max-width:30rem;text-wrap:balance}
+.ty-tip b{color:var(--text)}
+.ty-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
+.ty-back{margin:1.4rem 0 0;font-size:.95rem}.ty-back a{color:var(--cyan)}
+body.light .ty-h{color:#141b33}body.light .ty-ic{color:#fff}
+@media(max-width:600px){.ty{margin-top:2rem;padding:2rem 1.2rem 1.6rem}.ty-btns .btn-p{flex:1 1 100%;justify-content:center}}

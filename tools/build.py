@@ -26,6 +26,8 @@ PAGES = {
                 'A World War II first-person shooter for your RPG Maker MZ game: Team Deathmatch and Conquest against bots on 17 maps, killstreaks, headshots and a killcam. Runs on Model Studio 3D.'),
     'privacy': ('privacy/',               'privacy', 'Privacy policy — RSK Studio',
                 'How RSK Studio handles your data: launch emails with MailerLite, your rights, and what this website stores.'),
+    'thanks':  ('thanks/',                'thanks',  'Subscription confirmed — RSK Studio',
+                'Your email is confirmed. You will get the RSK Studio launch news.'),
     'qs':      ('plugins/quick-start/',   'qs',     'Quick start — install RSK plugins in RPG Maker MZ',
                 'Download, install, activate and play: set up RSK Studio plugins in RPG Maker MZ in under five minutes, with load order and platform notes.'),
     'compat':  ('plugins/compatibility/', 'compat',  'Compatibility — RSK plugins on PC, browser, Android and VisuStella',
@@ -128,6 +130,8 @@ def head_for(pid):
         h = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"', r'\1%s/dlc/%s-poster.webp"' % (SITE, pid), h)
     if pid != 'hero':   # the hero art is only needed on the home page
         h = re.sub(r'<link rel="preload" as="image" href="[^"]*">\n?', '', h)
+    if pid == 'thanks':
+        h = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex">', h)
     h = absolutize_html(h)
     return h + '<link rel="stylesheet" href="/assets/site.css?v=%s">\n' % V
 
@@ -146,6 +150,6 @@ for pid, (path, navid, title, desc) in PAGES.items():
 
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join('  <url><loc>%s/%s</loc></url>\n' % (SITE, v[0]) for v in PAGES.values()) + '</urlset>\n')
+    + ''.join('  <url><loc>%s/%s</loc></url>\n' % (SITE, v[0]) for k, v in PAGES.items() if k != 'thanks') + '</urlset>\n')
 open(os.path.join(ROOT, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /src/\nDisallow: /tools/\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
 print('assets v=%s  css %d KB  js %d KB' % (V, len(css) // 1024, len(js) // 1024))
