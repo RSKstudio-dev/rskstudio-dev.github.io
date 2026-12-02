@@ -1366,6 +1366,12 @@ body.light ::selection{background:rgba(0,119,153,.22);color:#0b1630}
 body:not(.light) .fin{background:linear-gradient(160deg,#0c1236 0%,#0a1a33 55%,#170c33 100%)!important;border-color:rgba(0,229,255,.28)!important}
 body:not(.light) .fin::before{opacity:1!important;filter:none!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16z M28 64v33' fill='none' stroke='%2300e5ff' stroke-opacity='.09' stroke-width='1'/%3E%3C/svg%3E")!important}
 body:not(.light) .fin::after{background:radial-gradient(45% 70% at 50% 0%,rgba(0,229,255,.2),transparent 70%),radial-gradient(40% 60% at 90% 100%,rgba(233,30,140,.16),transparent 70%),radial-gradient(40% 60% at 10% 100%,rgba(155,123,255,.16),transparent 70%)!important}
+
+/* footer icons: clear hover in both themes (lift + colour + glow) */
+footer a[title]{transition:color .2s,transform .2s,filter .2s!important}
+footer a[title]:hover,footer a[title]:focus-visible{transform:translateY(-3px) scale(1.12);color:#00e5ff!important;filter:drop-shadow(0 0 8px rgba(0,229,255,.55))!important}
+body.light footer a[title]:hover,body.light footer a[title]:focus-visible{color:#007799!important;filter:drop-shadow(0 2px 6px rgba(0,119,153,.35))!important}
+@media (prefers-reduced-motion:reduce){footer a[title]:hover{transform:none}}
 </style>
 </head>
 <body>
