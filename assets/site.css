@@ -1273,3 +1273,10 @@ body.light .fin .nl-lead{color:#5a6785}
 .pv a{color:var(--cyan)}
 .pv-up{color:var(--text3)!important;font-size:.88rem}
 body.light .pv{background:#fff}body.light .pv h3{color:#007799}
+
+/* ko-fi: discreet support line under the creator */
+.me-kofi{text-align:center;margin:1.6rem auto 0;font-size:.95rem;color:var(--text2)}
+@media(max-width:600px){.me-kofi a{display:table;margin:.35rem auto 0}}
+.me-kofi a{display:inline-block;white-space:nowrap;color:var(--cyan);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;transition:opacity .2s}
+.me-kofi a:hover{opacity:.75}
+footer a[title="Ko-fi"]:hover{color:#ff5e5b!important}
