@@ -139,6 +139,16 @@ document.querySelectorAll('form[data-nl]').forEach(function(f){
   });
 });
 
+;
+
+/* count-up for the closing facts (22 plugins, 11 languages) when they scroll into view */
+(function(){var els=[].slice.call(document.querySelectorAll('.fin-facts b')).filter(function(b){return +b.textContent>0});
+if(!els.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+els.forEach(function(b){b.dataset.to=b.textContent;b.textContent='0'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var b=e.target,to=+b.dataset.to,t0=null;
+function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1100),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=v;if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);});},{threshold:.6});
+els.forEach(function(b){io.observe(b)});})();
+
 ;/* multipage: tabs are real pages now */
 var RSK_ROUTES = {"hero": "/", "plugins": "/plugins/", "race": "/race-drift/", "shooter": "/shooter/", "privacy": "/privacy/", "thanks": "/thanks/", "qs": "/plugins/quick-start/", "compat": "/plugins/compatibility/", "cl": "/plugins/versions/", "lic": "/license/", "faq": "/faq/", "sup": "/support/"};
 openTab = function (id) {

@@ -1321,3 +1321,10 @@ html:has(body.light)::-webkit-scrollbar-thumb{background:#8fbccb;border-color:#e
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 ::selection{background:rgba(0,229,255,.32);color:#fff}
 body.light ::selection{background:rgba(0,119,153,.22);color:#0b1630}
+
+/* hero: very slow breathing zoom on the art */
+@keyframes hx-breathe{from{transform:scale(1)}to{transform:scale(1.05)}}
+.hx-art{transform-origin:50% 45%;animation:hx-breathe 22s ease-in-out infinite alternate;will-change:transform}
+@media (prefers-reduced-motion:reduce){.hx-art{animation:none}}
+/* closing facts: numbers count up when they come into view */
+.fin-facts b{font-variant-numeric:tabular-nums}
