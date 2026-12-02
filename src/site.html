@@ -1395,6 +1395,12 @@ body.light .lf{box-shadow:0 0 0 1px rgba(20,30,60,.15),0 2px 5px rgba(20,30,60,.
 .lf:hover::after,.lf:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 .lf:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 body.light .lf::after{background:#fff;color:#141b33;border-color:rgba(0,119,153,.35);box-shadow:0 6px 18px rgba(20,30,60,.18)}
+
+/* mobile signup: stacked input keeps its full height; balanced flag rows; FAQ link keeps its dot */
+@media(max-width:760px){.nl-row .nl input[type=email],.nl .nl-row input[type=email]{flex:none;height:50px;width:100%}.nl button{height:50px}}
+@media(max-width:560px){.fin .lf-row{max-width:205px}}
+.fin-help .nw{white-space:nowrap}
+@media(max-width:560px){.fin-help .nw{display:block;margin-top:.2rem}.fin-help .sep{display:none}}
 </style>
 </head>
 <body>
@@ -1608,7 +1614,7 @@ body.light .lf::after{background:#fff;color:#141b33;border-color:rgba(0,119,153,
           <label class="nl-ok"><input type="checkbox" required><span data-l="en">I agree to get RSK Studio launch emails (<a href="/privacy/">privacy policy</a>).</span><span data-l="es">Acepto recibir los correos del lanzamiento (<a href="/privacy/">privacidad</a>).</span></label>
           <p class="nl-msg" role="status" aria-live="polite"></p>
         </form>
-      <p class="fin-help"><span data-l="en">Questions before launch?</span><span data-l="es">¿Dudas antes del lanzamiento?</span> <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener"><span data-l="en">Ask on Discord</span><span data-l="es">Pregunta en Discord</span></a> · <a href="#" onclick="openTab('faq');return false"><span data-l="en">Read the FAQ</span><span data-l="es">Lee el FAQ</span></a></p>
+      <p class="fin-help"><span data-l="en">Questions before launch?</span><span data-l="es">¿Dudas antes del lanzamiento?</span> <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener"><span data-l="en">Ask on Discord</span><span data-l="es">Pregunta en Discord</span></a> <span class="nw"><span class="sep">· </span><a href="#" onclick="openTab('faq');return false"><span data-l="en">Read the FAQ</span><span data-l="es">Lee el FAQ</span></a></span></p>
     </div>
   </section>
 </div>

@@ -1368,3 +1368,9 @@ body.light .lf{box-shadow:0 0 0 1px rgba(20,30,60,.15),0 2px 5px rgba(20,30,60,.
 .lf:hover::after,.lf:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 .lf:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 body.light .lf::after{background:#fff;color:#141b33;border-color:rgba(0,119,153,.35);box-shadow:0 6px 18px rgba(20,30,60,.18)}
+
+/* mobile signup: stacked input keeps its full height; balanced flag rows; FAQ link keeps its dot */
+@media(max-width:760px){.nl-row .nl input[type=email],.nl .nl-row input[type=email]{flex:none;height:50px;width:100%}.nl button{height:50px}}
+@media(max-width:560px){.fin .lf-row{max-width:205px}}
+.fin-help .nw{white-space:nowrap}
+@media(max-width:560px){.fin-help .nw{display:block;margin-top:.2rem}.fin-help .sep{display:none}}
