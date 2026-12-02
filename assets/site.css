@@ -1250,7 +1250,7 @@ body.light .tz-h{color:#141b33}
 .nl input[type=email]:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:transparent}
 .nl button{height:46px;padding:0 1.2rem;border-radius:10px;border:0;background:var(--cyan);color:#00141a;font-family:var(--fh);font-weight:700;font-size:1rem;cursor:pointer;white-space:nowrap}
 .nl button:disabled{opacity:.6;cursor:wait}
-.nl-ok{display:flex;gap:.55rem;align-items:flex-start;margin-top:.6rem;font-size:.84rem;line-height:1.45;color:var(--text2);cursor:pointer}
+.nl-ok{display:flex;gap:.55rem;align-items:flex-start;justify-content:center;text-wrap:balance;margin-top:.6rem;font-size:.84rem;line-height:1.45;color:var(--text2);cursor:pointer}
 .nl-ok input{margin-top:.2rem;accent-color:var(--cyan);flex-shrink:0}
 .nl-ok a{color:var(--cyan)}
 .nl-msg{margin:.5rem 0 0;font-size:.9rem;font-weight:600;min-height:1.2em}
