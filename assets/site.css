@@ -1350,3 +1350,12 @@ body.light footer a[title]:hover,body.light footer a[title]:focus-visible{color:
 @keyframes me-breathe{0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 0 rgba(0,229,255,0))}50%{transform:translateY(-4px) scale(1.012);filter:drop-shadow(0 0 22px rgba(0,229,255,.28))}}
 @media(min-width:901px){.me-stage .me-img{transform-origin:30% 100%;animation:me-breathe 5.5s ease-in-out infinite}}
 @media (prefers-reduced-motion:reduce){.me-stage .me-img{animation:none!important}}
+
+/* 11-language flag strips */
+.lf-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:1.1rem auto 0;max-width:420px}
+.lf{display:inline-flex;line-height:0;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 2px 6px rgba(0,0,0,.35);transition:transform .2s}
+.lf svg{width:24px!important;height:16px!important;display:block}
+.lf:hover{transform:translateY(-2px) scale(1.12)}
+.lf-sm{justify-content:flex-start;gap:5px;margin:.4rem 0 0}
+.lf-sm .lf svg{width:19px!important;height:13px!important}
+body.light .lf{box-shadow:0 0 0 1px rgba(20,30,60,.15),0 2px 5px rgba(20,30,60,.15)}
