@@ -1359,3 +1359,11 @@ body.light footer a[title]:hover,body.light footer a[title]:focus-visible{color:
 .lf-sm{justify-content:flex-start;gap:5px;margin:.4rem 0 0}
 .lf-sm .lf svg{width:19px!important;height:13px!important}
 body.light .lf{box-shadow:0 0 0 1px rgba(20,30,60,.15),0 2px 5px rgba(20,30,60,.15)}
+
+/* flag tooltip: the language name in its own script */
+.lf{position:relative;overflow:visible!important}
+.lf svg{border-radius:3px}
+.lf::after{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);padding:4px 9px;border-radius:7px;background:#0b0f2e;border:1px solid rgba(0,229,255,.4);color:#fff;font-family:var(--fn);font-size:.82rem;font-weight:600;line-height:1.2;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;box-shadow:0 6px 18px rgba(0,0,0,.4);z-index:5}
+.lf:hover::after,.lf:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.lf:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+body.light .lf::after{background:#fff;color:#141b33;border-color:rgba(0,119,153,.35);box-shadow:0 6px 18px rgba(20,30,60,.18)}
