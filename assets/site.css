@@ -1241,3 +1241,35 @@ body.light .tz-h{color:#141b33}
 .tz-play>span{display:inline-block!important;padding:.4rem 1rem!important;border-radius:999px!important;background:rgba(6,7,26,.75)!important;border:1px solid rgba(0,229,255,.35)!important;font-size:1.05rem}
 @media(max-width:700px){.tz-play svg{width:58px!important;height:58px!important;padding:15px 13px 15px 19px!important}.tz-play>span{font-size:.85rem!important;padding:.25rem .7rem!important}.tz-play{gap:.55rem!important}}
 @media(prefers-reduced-motion:reduce){.tz-play svg{animation:none}}
+/* launch email form */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nl{width:100%;max-width:520px;margin:0 auto;text-align:left}
+.nl-lead{margin:.6rem 0 -.2rem;color:var(--text2);font-size:.95rem}
+.nl-row{display:flex;gap:.5rem}
+.nl input[type=email]{flex:1;min-width:0;height:46px;padding:0 1rem;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(6,7,26,.6);color:#fff;font-family:var(--fn);font-size:1rem}
+.nl input[type=email]:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:transparent}
+.nl button{height:46px;padding:0 1.2rem;border-radius:10px;border:0;background:var(--cyan);color:#00141a;font-family:var(--fh);font-weight:700;font-size:1rem;cursor:pointer;white-space:nowrap}
+.nl button:disabled{opacity:.6;cursor:wait}
+.nl-ok{display:flex;gap:.55rem;align-items:flex-start;margin-top:.6rem;font-size:.84rem;line-height:1.45;color:var(--text2);cursor:pointer}
+.nl-ok input{margin-top:.2rem;accent-color:var(--cyan);flex-shrink:0}
+.nl-ok a{color:var(--cyan)}
+.nl-msg{margin:.5rem 0 0;font-size:.9rem;font-weight:600;min-height:1.2em}
+.nl-msg.ok{color:#3ddc97}.nl-msg.err{color:#ff7a90}
+.nl.done .nl-row,.nl.done .nl-ok{display:none}
+.nl-box{display:grid;grid-template-columns:1fr 1.2fr;gap:1.5rem;align-items:center;margin:0 0 2.5rem;padding:1.4rem 1.6rem;border-radius:16px;border:1px solid rgba(255,160,40,.35);background:linear-gradient(135deg,rgba(255,160,40,.08),rgba(255,160,40,.02)),var(--card)}
+.nl-box h3{font-family:var(--fh);font-weight:700;font-size:1.25rem;color:#fff;margin:0 0 .25rem}
+.nl-box p{margin:0;color:var(--text2)}
+.nl-box .nl{max-width:none}
+body.light .nl input[type=email]{background:#fff;color:#141b33;border-color:rgba(20,30,60,.18)}
+body.light .nl button{background:#007799;color:#fff}
+body.light .nl-box{background:#fff}body.light .nl-box h3{color:#141b33}
+body.light .fin .nl-lead{color:#5a6785}
+@media(max-width:760px){.nl-box{grid-template-columns:1fr;gap:1rem}.nl-row{flex-direction:column}.nl button{width:100%}}
+/* privacy page */
+.pv{max-width:760px;margin-top:1.4rem;padding:1.6rem 1.8rem;border-radius:16px;border:1px solid var(--border);background:var(--card)}
+.pv h3{font-family:var(--fh);font-weight:700;font-size:1.15rem;color:var(--cyan);margin:1.4rem 0 .4rem}
+.pv h3:first-of-type{margin-top:.6rem}
+.pv p{color:var(--text);line-height:1.65;margin:0 0 .7rem}
+.pv a{color:var(--cyan)}
+.pv-up{color:var(--text3)!important;font-size:.88rem}
+body.light .pv{background:#fff}body.light .pv h3{color:#007799}

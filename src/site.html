@@ -1268,6 +1268,38 @@ body.light .tz-h{color:#141b33}
 .tz-play>span{display:inline-block!important;padding:.4rem 1rem!important;border-radius:999px!important;background:rgba(6,7,26,.75)!important;border:1px solid rgba(0,229,255,.35)!important;font-size:1.05rem}
 @media(max-width:700px){.tz-play svg{width:58px!important;height:58px!important;padding:15px 13px 15px 19px!important}.tz-play>span{font-size:.85rem!important;padding:.25rem .7rem!important}.tz-play{gap:.55rem!important}}
 @media(prefers-reduced-motion:reduce){.tz-play svg{animation:none}}
+/* launch email form */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nl{width:100%;max-width:520px;margin:0 auto;text-align:left}
+.nl-lead{margin:.6rem 0 -.2rem;color:var(--text2);font-size:.95rem}
+.nl-row{display:flex;gap:.5rem}
+.nl input[type=email]{flex:1;min-width:0;height:46px;padding:0 1rem;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(6,7,26,.6);color:#fff;font-family:var(--fn);font-size:1rem}
+.nl input[type=email]:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:transparent}
+.nl button{height:46px;padding:0 1.2rem;border-radius:10px;border:0;background:var(--cyan);color:#00141a;font-family:var(--fh);font-weight:700;font-size:1rem;cursor:pointer;white-space:nowrap}
+.nl button:disabled{opacity:.6;cursor:wait}
+.nl-ok{display:flex;gap:.55rem;align-items:flex-start;margin-top:.6rem;font-size:.84rem;line-height:1.45;color:var(--text2);cursor:pointer}
+.nl-ok input{margin-top:.2rem;accent-color:var(--cyan);flex-shrink:0}
+.nl-ok a{color:var(--cyan)}
+.nl-msg{margin:.5rem 0 0;font-size:.9rem;font-weight:600;min-height:1.2em}
+.nl-msg.ok{color:#3ddc97}.nl-msg.err{color:#ff7a90}
+.nl.done .nl-row,.nl.done .nl-ok{display:none}
+.nl-box{display:grid;grid-template-columns:1fr 1.2fr;gap:1.5rem;align-items:center;margin:0 0 2.5rem;padding:1.4rem 1.6rem;border-radius:16px;border:1px solid rgba(255,160,40,.35);background:linear-gradient(135deg,rgba(255,160,40,.08),rgba(255,160,40,.02)),var(--card)}
+.nl-box h3{font-family:var(--fh);font-weight:700;font-size:1.25rem;color:#fff;margin:0 0 .25rem}
+.nl-box p{margin:0;color:var(--text2)}
+.nl-box .nl{max-width:none}
+body.light .nl input[type=email]{background:#fff;color:#141b33;border-color:rgba(20,30,60,.18)}
+body.light .nl button{background:#007799;color:#fff}
+body.light .nl-box{background:#fff}body.light .nl-box h3{color:#141b33}
+body.light .fin .nl-lead{color:#5a6785}
+@media(max-width:760px){.nl-box{grid-template-columns:1fr;gap:1rem}.nl-row{flex-direction:column}.nl button{width:100%}}
+/* privacy page */
+.pv{max-width:760px;margin-top:1.4rem;padding:1.6rem 1.8rem;border-radius:16px;border:1px solid var(--border);background:var(--card)}
+.pv h3{font-family:var(--fh);font-weight:700;font-size:1.15rem;color:var(--cyan);margin:1.4rem 0 .4rem}
+.pv h3:first-of-type{margin-top:.6rem}
+.pv p{color:var(--text);line-height:1.65;margin:0 0 .7rem}
+.pv a{color:var(--cyan)}
+.pv-up{color:var(--text3)!important;font-size:.88rem}
+body.light .pv{background:#fff}body.light .pv h3{color:#007799}
 </style>
 </head>
 <body>
@@ -1471,6 +1503,14 @@ body.light .tz-h{color:#141b33}
         <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="en">Wishlist on Steam ↗</a><a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="es">Añadir a deseados en Steam ↗</a>
         <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-p fin-itch" data-l="en">Join the Discord ↗</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-p fin-itch" data-l="es">Únete al Discord ↗</a>
       </div>
+      <p class="nl-lead"><span data-l="en">Or get the launch date by email:</span><span data-l="es">O recibe la fecha de lanzamiento por email:</span></p>
+      <form class="nl" action="https://assets.mailerlite.com/jsonp/2841139/forms/205756444404877247/subscribe" method="post" target="nl-sink" novalidate data-nl>
+          <div class="nl-row"><label class="sr" for="nl-home">Email</label><input id="nl-home" type="email" name="fields[email]" required autocomplete="email" placeholder="you@example.com">
+          <button type="submit"><span data-l="en">Notify me</span><span data-l="es">Avísame</span></button></div>
+          <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+          <label class="nl-ok"><input type="checkbox" required><span data-l="en">I agree to get launch emails from RSK Studio. See the <a href="/privacy/">privacy policy</a>; unsubscribe anytime.</span><span data-l="es">Acepto recibir correos del lanzamiento de RSK Studio. Ver la <a href="/privacy/">política de privacidad</a>; puedes darte de baja cuando quieras.</span></label>
+          <p class="nl-msg" role="status" aria-live="polite"></p>
+        </form>
       <p class="fin-help"><span data-l="en">Questions before launch?</span><span data-l="es">¿Dudas antes del lanzamiento?</span> <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener"><span data-l="en">Ask on Discord</span><span data-l="es">Pregunta en Discord</span></a> · <a href="#" onclick="openTab('faq');return false"><span data-l="en">Read the FAQ</span><span data-l="es">Lee el FAQ</span></a></p>
     </div>
   </section>
@@ -1595,6 +1635,14 @@ body.light .tz-h{color:#141b33}
     <div><b data-l="en">Status</b><b data-l="es">Estado</b><span data-l="en">In development — price and date first on Discord</span><span data-l="es">En desarrollo — precio y fecha primero en Discord</span></div>
     <div><b data-l="en">Includes</b><b data-l="es">Incluye</b><span data-l="en">Open-world Tokyo, race circuits, AI rivals and traffic, pedestrians, rain and night</span><span data-l="es">Tokio de mundo abierto, circuitos, rivales y tráfico con IA, peatones, lluvia y noche</span></div>
   </section>
+  <section class="nl-box"><div><h3><span data-l="en">Hear first when it launches</span><span data-l="es">Entérate el primero cuando salga</span></h3><p><span data-l="en">One email with the date and price. No spam.</span><span data-l="es">Un correo con la fecha y el precio. Sin spam.</span></p></div>
+    <form class="nl nl-wide" action="https://assets.mailerlite.com/jsonp/2841139/forms/205756444404877247/subscribe" method="post" target="nl-sink" novalidate data-nl>
+          <div class="nl-row"><label class="sr" for="nl-race">Email</label><input id="nl-race" type="email" name="fields[email]" required autocomplete="email" placeholder="you@example.com">
+          <button type="submit"><span data-l="en">Notify me</span><span data-l="es">Avísame</span></button></div>
+          <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+          <label class="nl-ok"><input type="checkbox" required><span data-l="en">I agree to get launch emails from RSK Studio. See the <a href="/privacy/">privacy policy</a>; unsubscribe anytime.</span><span data-l="es">Acepto recibir correos del lanzamiento de RSK Studio. Ver la <a href="/privacy/">política de privacidad</a>; puedes darte de baja cuando quieras.</span></label>
+          <p class="nl-msg" role="status" aria-live="polite"></p>
+        </form></section>
 </div></div>
 
 <div class="tab-panel" id="tab-shooter"><div class="container">
@@ -1628,6 +1676,31 @@ body.light .tz-h{color:#141b33}
     <div><b data-l="en">Status</b><b data-l="es">Estado</b><span data-l="en">In development — price and date first on Discord</span><span data-l="es">En desarrollo — precio y fecha primero en Discord</span></div>
     <div><b data-l="en">Includes</b><b data-l="es">Incluye</b><span data-l="en">17 maps, bot matches up to 12 vs 12, killstreaks, killcam and a match editor</span><span data-l="es">17 mapas, partidas con bots de hasta 12 contra 12, rachas de bajas, killcam y editor de partidas</span></div>
   </section>
+  <section class="nl-box"><div><h3><span data-l="en">Hear first when it launches</span><span data-l="es">Entérate el primero cuando salga</span></h3><p><span data-l="en">One email with the date and price. No spam.</span><span data-l="es">Un correo con la fecha y el precio. Sin spam.</span></p></div>
+    <form class="nl nl-wide" action="https://assets.mailerlite.com/jsonp/2841139/forms/205756444404877247/subscribe" method="post" target="nl-sink" novalidate data-nl>
+          <div class="nl-row"><label class="sr" for="nl-shooter">Email</label><input id="nl-shooter" type="email" name="fields[email]" required autocomplete="email" placeholder="you@example.com">
+          <button type="submit"><span data-l="en">Notify me</span><span data-l="es">Avísame</span></button></div>
+          <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+          <label class="nl-ok"><input type="checkbox" required><span data-l="en">I agree to get launch emails from RSK Studio. See the <a href="/privacy/">privacy policy</a>; unsubscribe anytime.</span><span data-l="es">Acepto recibir correos del lanzamiento de RSK Studio. Ver la <a href="/privacy/">política de privacidad</a>; puedes darte de baja cuando quieras.</span></label>
+          <p class="nl-msg" role="status" aria-live="polite"></p>
+        </form></section>
+</div></div>
+
+<div class="tab-panel" id="tab-privacy"><div class="container">
+  <h2 class="sec-title" data-l="en">Privacy policy</h2><h2 class="sec-title" data-l="es">Política de privacidad</h2>
+  <div class="pv">
+    <p class="pv-up"><span data-l="en">Last updated: 2 December 2026</span><span data-l="es">Última actualización: 2 de diciembre de 2026</span></p>
+    <h3><span data-l="en">Who is responsible</span><span data-l="es">Responsable</span></h3>
+    <p><span data-l="en">Isaak Ramos (RSK Studio), Barcelona, Spain. Contact: <a href="mailto:rskstudio.support@gmail.com">rskstudio.support@gmail.com</a>.</span><span data-l="es">Isaak Ramos (RSK Studio), Barcelona, España. Contacto: <a href="mailto:rskstudio.support@gmail.com">rskstudio.support@gmail.com</a>.</span></p>
+    <h3><span data-l="en">Launch emails</span><span data-l="es">Correos del lanzamiento</span></h3>
+    <p><span data-l="en">If you sign up, I keep your email address to tell you when RSK Studio products launch and to share related news. The legal basis is your consent, which you give with the checkbox and confirm through the email you receive (double opt-in).</span><span data-l="es">Si te suscribes, guardo tu dirección de correo para avisarte cuando salgan los productos de RSK Studio y contarte novedades relacionadas. La base legal es tu consentimiento, que das con la casilla y confirmas con el correo que recibes (doble confirmación).</span></p>
+    <p><span data-l="en">The list is managed with MailerLite (UAB MailerLite, Lithuania, EU), which stores the data on my behalf. Your email is never sold or shared with anyone else.</span><span data-l="es">La lista se gestiona con MailerLite (UAB MailerLite, Lituania, UE), que guarda los datos por encargo mío. Tu correo nunca se vende ni se comparte con nadie más.</span></p>
+    <p><span data-l="en">You can unsubscribe at any time with the link at the bottom of every email, or by writing to me. Your data is kept until you unsubscribe.</span><span data-l="es">Puedes darte de baja en cualquier momento con el enlace al pie de cada correo o escribiéndome. Tus datos se guardan hasta que te des de baja.</span></p>
+    <h3><span data-l="en">Your rights</span><span data-l="es">Tus derechos</span></h3>
+    <p><span data-l="en">You can ask to access, correct or delete your data, or to limit or object to its use, by writing to the address above. You can also complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</span><span data-l="es">Puedes pedir acceder a tus datos, corregirlos o borrarlos, o limitar u oponerte a su uso, escribiendo a la dirección de arriba. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</span></p>
+    <h3><span data-l="en">This website</span><span data-l="es">Esta web</span></h3>
+    <p><span data-l="en">The site has no analytics or advertising cookies. Your browser remembers your language and light or dark mode locally. Fonts load from Google Fonts, and videos from YouTube (privacy-enhanced mode) only when you press play; those services may receive your IP address.</span><span data-l="es">La web no usa cookies de analítica ni de publicidad. Tu navegador recuerda localmente tu idioma y el modo claro u oscuro. Las fuentes se cargan desde Google Fonts y los vídeos de YouTube (modo de privacidad mejorada) solo al pulsar play; esos servicios pueden recibir tu dirección IP.</span></p>
+  </div>
 </div></div>
 
 <div class="tab-panel" id="tab-qs"><div class="container">
@@ -1783,6 +1856,7 @@ body.light .tz-h{color:#141b33}
   </section>
 </div></div>
 
+<iframe name="nl-sink" title="" hidden></iframe>
 <footer>
   <div style="display:flex;justify-content:center;gap:1.2rem;margin-bottom:.8rem;flex-wrap:wrap;align-items:center;">
     <a href="https://rsk-studio.itch.io" target="_blank" rel="noopener" title="itch.io" style="color:var(--text2);transition:color .2s;display:flex;align-items:center"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303.997 2.399 2.232 2.399 1.38 0 2.476-1.086 2.476-2.399 0 1.313 1.015 2.399 2.395 2.399 1.38 0 2.382-1.086 2.382-2.399 0 1.313 1.093 2.399 2.473 2.399h.044c1.38 0 2.473-1.086 2.473-2.399 0 1.313 1.002 2.399 2.382 2.399 1.38 0 2.395-1.086 2.395-2.399 0 1.313 1.096 2.399 2.476 2.399C22.003 8.379 23 7.283 23 5.98V4.95c-.02-.622-2.08-2.99-3.13-3.612C18.96.878 14.67.747 12 .747c-2.67 0-6.96.131-7.87.591zM2.2 10.6c-.37.27-.762.47-1.2.555v9.563c.03 1.29 1.09 2.432 2.382 2.535l2.713.09c1.705.054 3.21-.915 3.455-2.685l.37-2.583c.136-.974 1.93-.974 2.066 0l.37 2.583c.245 1.77 1.75 2.739 3.455 2.685l2.713-.09c1.292-.103 2.352-1.245 2.382-2.535V11.155c-.438-.085-.83-.285-1.2-.555-.607.464-1.32.723-2.076.723a2.86 2.86 0 0 1-2.159-.895 2.86 2.86 0 0 1-2.218.895 2.86 2.86 0 0 1-2.2-.895c-.57.567-1.348.895-2.2.895-.854 0-1.63-.328-2.2-.895a2.86 2.86 0 0 1-2.218.895A2.86 2.86 0 0 1 2.2 10.6z"/></svg></a>
@@ -1792,7 +1866,7 @@ body.light .tz-h{color:#141b33}
     <a href="https://rskstudio-dev.github.io/manual.html" target="_blank" rel="noopener" title="Manual" style="color:var(--text2);transition:color .2s;display:flex;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></a>
     <a href="mailto:rskstudio.support@gmail.com" title="Email" style="color:var(--text2);transition:color .2s;display:flex;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
   </div>
-  <div style="opacity:.5;"><span data-l="en">© 2026 RSK Studio · All rights reserved</span><span data-l="es">© 2026 RSK Studio · Todos los derechos reservados</span></div>
+  <div style="opacity:.6;"><span data-l="en">© 2026 RSK Studio · All rights reserved</span><span data-l="es">© 2026 RSK Studio · Todos los derechos reservados</span> · <a href="/privacy/" style="color:inherit"><span data-l="en">Privacy</span><span data-l="es">Privacidad</span></a></div>
 </footer>
 <script>
 /* LAUNCH: set to true when the itch.io plugin pages are public */
@@ -1918,6 +1992,22 @@ var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX
 v.removeAttribute('controls');
 function go(){if(w.classList.contains('playing'))return;w.classList.add('playing');v.controls=true;v.play().catch(function(){});}b.addEventListener('click',go);w.querySelector('.tz-player').addEventListener('click',function(e){if(e.target===v)go();});
 v.addEventListener('ended',function(){w.classList.remove('playing');v.controls=false;v.load();});})();
+</script>
+
+<script>
+/* launch email form: posts to MailerLite through a hidden frame (no page change), MailerLite sends the confirmation email */
+(function(){function ph(){var es=document.body.classList.contains('es');document.querySelectorAll('form[data-nl] input[type=email]').forEach(function(i){i.placeholder=es?'tu@correo.com':'you@example.com'})}ph();new MutationObserver(ph).observe(document.body,{attributes:true,attributeFilter:['class']});})();
+document.querySelectorAll('form[data-nl]').forEach(function(f){
+  var msg=f.querySelector('.nl-msg'),btn=f.querySelector('button'),em=f.querySelector('input[type=email]'),ok=f.querySelector('.nl-ok input');
+  var T=function(en,es){return document.body.classList.contains('es')?es:en};
+  f.addEventListener('submit',function(e){
+    msg.className='nl-msg';
+    if(!em.value||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){e.preventDefault();msg.className='nl-msg err';msg.textContent=T('Enter a valid email address.','Escribe un correo válido.');em.focus();return;}
+    if(!ok.checked){e.preventDefault();msg.className='nl-msg err';msg.textContent=T('Tick the box to agree to the launch emails.','Marca la casilla para aceptar los correos del lanzamiento.');return;}
+    btn.disabled=true;
+    setTimeout(function(){f.classList.add('done');msg.className='nl-msg ok';msg.textContent=T('Almost done! Check your inbox and confirm your email.','¡Casi listo! Revisa tu correo y confirma tu dirección.');},900);
+  });
+});
 </script>
 </body>
 </html>

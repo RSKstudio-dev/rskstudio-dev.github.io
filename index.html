@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/assets/site.css?v=f319092c">
+<link rel="stylesheet" href="/assets/site.css?v=153c1b54">
 </head>
 <body>
 <div id="loading-bar"></div>
@@ -229,6 +229,14 @@
         <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="en">Wishlist on Steam ↗</a><a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="btn-p" data-l="es">Añadir a deseados en Steam ↗</a>
         <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-p fin-itch" data-l="en">Join the Discord ↗</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="btn-p fin-itch" data-l="es">Únete al Discord ↗</a>
       </div>
+      <p class="nl-lead"><span data-l="en">Or get the launch date by email:</span><span data-l="es">O recibe la fecha de lanzamiento por email:</span></p>
+      <form class="nl" action="https://assets.mailerlite.com/jsonp/2841139/forms/205756444404877247/subscribe" method="post" target="nl-sink" novalidate data-nl>
+          <div class="nl-row"><label class="sr" for="nl-home">Email</label><input id="nl-home" type="email" name="fields[email]" required autocomplete="email" placeholder="you@example.com">
+          <button type="submit"><span data-l="en">Notify me</span><span data-l="es">Avísame</span></button></div>
+          <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+          <label class="nl-ok"><input type="checkbox" required><span data-l="en">I agree to get launch emails from RSK Studio. See the <a href="/privacy/">privacy policy</a>; unsubscribe anytime.</span><span data-l="es">Acepto recibir correos del lanzamiento de RSK Studio. Ver la <a href="/privacy/">política de privacidad</a>; puedes darte de baja cuando quieras.</span></label>
+          <p class="nl-msg" role="status" aria-live="polite"></p>
+        </form>
       <p class="fin-help"><span data-l="en">Questions before launch?</span><span data-l="es">¿Dudas antes del lanzamiento?</span> <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener"><span data-l="en">Ask on Discord</span><span data-l="es">Pregunta en Discord</span></a> · <a href="#" onclick="openTab('faq');return false"><span data-l="en">Read the FAQ</span><span data-l="es">Lee el FAQ</span></a></p>
     </div>
   </section>
@@ -244,8 +252,8 @@
     <a href="https://rskstudio-dev.github.io/manual.html" target="_blank" rel="noopener" title="Manual" style="color:var(--text2);transition:color .2s;display:flex;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></a>
     <a href="mailto:rskstudio.support@gmail.com" title="Email" style="color:var(--text2);transition:color .2s;display:flex;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
   </div>
-  <div style="opacity:.5;"><span data-l="en">© 2026 RSK Studio · All rights reserved</span><span data-l="es">© 2026 RSK Studio · Todos los derechos reservados</span></div>
+  <div style="opacity:.6;"><span data-l="en">© 2026 RSK Studio · All rights reserved</span><span data-l="es">© 2026 RSK Studio · Todos los derechos reservados</span> · <a href="/privacy/" style="color:inherit"><span data-l="en">Privacy</span><span data-l="es">Privacidad</span></a></div>
 </footer>
-<script src="/assets/site.js?v=f319092c"></script>
+<script src="/assets/site.js?v=153c1b54"></script>
 </body>
 </html>

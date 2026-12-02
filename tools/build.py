@@ -24,6 +24,8 @@ PAGES = {
                 'Street racing in 3D inside your RPG Maker MZ game: AI rivals, drifting that fills your nitro, traffic, pedestrians, rain and night in an open Tokyo. Runs on Model Studio 3D.'),
     'shooter': ('shooter/',               'shooter', 'Shooter Mode — WWII first-person shooter DLC for RPG Maker MZ',
                 'A World War II first-person shooter for your RPG Maker MZ game: Team Deathmatch and Conquest against bots on 17 maps, killstreaks, headshots and a killcam. Runs on Model Studio 3D.'),
+    'privacy': ('privacy/',               'privacy', 'Privacy policy — RSK Studio',
+                'How RSK Studio handles your data: launch emails with MailerLite, your rights, and what this website stores.'),
     'qs':      ('plugins/quick-start/',   'qs',     'Quick start — install RSK plugins in RPG Maker MZ',
                 'Download, install, activate and play: set up RSK Studio plugins in RPG Maker MZ in under five minutes, with load order and platform notes.'),
     'compat':  ('plugins/compatibility/', 'compat',  'Compatibility — RSK plugins on PC, browser, Android and VisuStella',

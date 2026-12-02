@@ -123,8 +123,24 @@ v.removeAttribute('controls');
 function go(){if(w.classList.contains('playing'))return;w.classList.add('playing');v.controls=true;v.play().catch(function(){});}b.addEventListener('click',go);w.querySelector('.tz-player').addEventListener('click',function(e){if(e.target===v)go();});
 v.addEventListener('ended',function(){w.classList.remove('playing');v.controls=false;v.load();});})();
 
+;
+
+/* launch email form: posts to MailerLite through a hidden frame (no page change), MailerLite sends the confirmation email */
+(function(){function ph(){var es=document.body.classList.contains('es');document.querySelectorAll('form[data-nl] input[type=email]').forEach(function(i){i.placeholder=es?'tu@correo.com':'you@example.com'})}ph();new MutationObserver(ph).observe(document.body,{attributes:true,attributeFilter:['class']});})();
+document.querySelectorAll('form[data-nl]').forEach(function(f){
+  var msg=f.querySelector('.nl-msg'),btn=f.querySelector('button'),em=f.querySelector('input[type=email]'),ok=f.querySelector('.nl-ok input');
+  var T=function(en,es){return document.body.classList.contains('es')?es:en};
+  f.addEventListener('submit',function(e){
+    msg.className='nl-msg';
+    if(!em.value||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){e.preventDefault();msg.className='nl-msg err';msg.textContent=T('Enter a valid email address.','Escribe un correo válido.');em.focus();return;}
+    if(!ok.checked){e.preventDefault();msg.className='nl-msg err';msg.textContent=T('Tick the box to agree to the launch emails.','Marca la casilla para aceptar los correos del lanzamiento.');return;}
+    btn.disabled=true;
+    setTimeout(function(){f.classList.add('done');msg.className='nl-msg ok';msg.textContent=T('Almost done! Check your inbox and confirm your email.','¡Casi listo! Revisa tu correo y confirma tu dirección.');},900);
+  });
+});
+
 ;/* multipage: tabs are real pages now */
-var RSK_ROUTES = {"hero": "/", "plugins": "/plugins/", "race": "/race-drift/", "shooter": "/shooter/", "qs": "/plugins/quick-start/", "compat": "/plugins/compatibility/", "cl": "/plugins/versions/", "lic": "/license/", "faq": "/faq/", "sup": "/support/"};
+var RSK_ROUTES = {"hero": "/", "plugins": "/plugins/", "race": "/race-drift/", "shooter": "/shooter/", "privacy": "/privacy/", "qs": "/plugins/quick-start/", "compat": "/plugins/compatibility/", "cl": "/plugins/versions/", "lic": "/license/", "faq": "/faq/", "sup": "/support/"};
 openTab = function (id) {
   var p = document.getElementById('tab-' + id);
   if (p && p.classList.contains('on')) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
