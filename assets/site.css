@@ -1345,3 +1345,8 @@ footer a[title]{transition:color .2s,transform .2s,filter .2s!important}
 footer a[title]:hover,footer a[title]:focus-visible{transform:translateY(-3px) scale(1.12);color:#00e5ff!important;filter:drop-shadow(0 0 8px rgba(0,229,255,.55))!important}
 body.light footer a[title]:hover,body.light footer a[title]:focus-visible{color:#007799!important;filter:drop-shadow(0 2px 6px rgba(0,119,153,.35))!important}
 @media (prefers-reduced-motion:reduce){footer a[title]:hover{transform:none}}
+
+/* creator portrait: slow breathing + a soft cyan glow that pulses around the cut-out */
+@keyframes me-breathe{0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 0 rgba(0,229,255,0))}50%{transform:translateY(-4px) scale(1.012);filter:drop-shadow(0 0 22px rgba(0,229,255,.28))}}
+@media(min-width:901px){.me-stage .me-img{transform-origin:30% 100%;animation:me-breathe 5.5s ease-in-out infinite}}
+@media (prefers-reduced-motion:reduce){.me-stage .me-img{animation:none!important}}
