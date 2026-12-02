@@ -1255,6 +1255,8 @@ body.light .tz-h{color:#141b33}
 .nl-ok a{color:var(--cyan)}
 .nl-msg{margin:.5rem 0 0;font-size:.9rem;font-weight:600;min-height:1.2em}
 .nl-msg.ok{color:#3ddc97}.nl-msg.err{color:#ff7a90}
+.fin .nl-msg{text-align:center;text-wrap:balance}
+body.light .nl-msg.ok{color:#0a8257}body.light .nl-msg.err{color:#c42746}
 .nl.done .nl-row,.nl.done .nl-ok{display:none}
 .nl-box{display:grid;grid-template-columns:1fr 1.2fr;gap:1.5rem;align-items:center;margin:0 0 2.5rem;padding:1.4rem 1.6rem;border-radius:16px;border:1px solid rgba(255,160,40,.35);background:linear-gradient(135deg,rgba(255,160,40,.08),rgba(255,160,40,.02)),var(--card)}
 .nl-box h3{font-family:var(--fh);font-weight:700;font-size:1.25rem;color:#fff;margin:0 0 .25rem}
