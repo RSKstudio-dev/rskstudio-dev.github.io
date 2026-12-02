@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RSK Studio — Manual</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Installation manual — RSK Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="icon" href="/logo-128.png">
+<meta name="description" content="Install the RSK Launcher, activate your license and set up the RSK Studio plugins in RPG Maker MZ. Step-by-step guide in 11 languages.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#060810;--bg2:#0a0e1e;--c:#00e5ff;--g:#00ff88;--r:#e94560;--t1:#d0ddf2;--t2:#7a90b8;--t3:#4a5f82;--border:rgba(25,35,75,.5)}
@@ -76,19 +79,94 @@ footer{background:linear-gradient(180deg,transparent,rgba(4,6,14,.6))}
 .site-bar img{width:28px;height:28px;border-radius:50%}
 .site-bar .sb-r{display:flex;gap:1rem}.site-bar .sb-r a{font-size:.95rem;color:#8fa3c8}.site-bar .sb-r a:hover{color:#00e5ff}
 @media(max-width:520px){.site-bar .sb-r a:not(:last-child){display:none}}
+
+/* ===== manual v2: same look as rskstudio.dev ===== */
+:root{--fn:'Exo 2',sans-serif;--fh:'Rajdhani',sans-serif;--fm:'Share Tech Mono',monospace;--card:rgba(13,16,48,.72)}
+html{scroll-padding-top:84px;scroll-behavior:smooth;scrollbar-color:#1f8fa8 #070818}
+body{font-family:var(--fn);font-size:15.5px}
+.site-bar{height:62px;padding:0 max(1.2rem,calc((100% - 1180px)/2))}
+.site-bar .sb-brand{gap:.6rem;font-family:var(--fh);font-size:1.3rem;letter-spacing:.06em;color:#fff}
+.site-bar .sb-brand b{color:#00e5ff}
+.site-bar img{width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(0,229,255,.35))}
+.site-bar .sb-r{align-items:center;gap:1.4rem}
+.site-bar .sb-r a{font-family:var(--fh);font-weight:600;font-size:1.02rem}
+.site-bar .sb-cta{height:38px;padding:0 1rem;border-radius:10px;background:#00e5ff;color:#00141a!important;box-shadow:0 0 20px rgba(0,229,255,.3)}
+.site-bar .sb-cta:hover{filter:brightness(1.08)}
+.site-bar nav.sb-r{max-width:none;margin:0;padding:0}
+.sb-prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#00e5ff,#9b7bff,#e91e8c)}
+@media(max-width:700px){.site-bar .sb-r a:not(.sb-cta){display:none}.site-bar .sb-cta{font-size:.9rem;padding:0 .8rem}}
+.mh{padding:64px 20px 36px;text-align:center}
+.mh-eyebrow{font-family:var(--fh);font-weight:600;font-size:1rem;color:#7fd8ea;letter-spacing:.04em;margin-bottom:.6rem}
+#manualTitle{font-family:var(--fh);font-weight:700;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.05;color:#fff;margin:0;letter-spacing:0;text-wrap:balance;background:linear-gradient(180deg,#fff 30%,#9fdcff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lang-bar{margin-top:26px;gap:6px}
+.lang-bar button{padding:5px;border-radius:8px}
+.doc{max-width:860px;margin:0 auto;padding:0 20px}
+nav.toc{max-width:none;margin:0 0 10px;padding:0}
+.nav-item{font-family:var(--fh);font-size:1.02rem;font-weight:600;border-radius:12px;transition:border-color .2s,color .2s,background .2s,transform .2s}
+.nav-item:hover{transform:translateY(-2px)}
+.nav-item span{font-family:var(--fm);color:#4f86a3}
+main{max-width:none;padding:30px 0 80px}
+.section{margin-bottom:28px;padding:30px 32px 10px;border:1px solid rgba(255,255,255,.07);border-radius:18px;background:linear-gradient(180deg,rgba(14,18,52,.78),rgba(9,11,34,.72));backdrop-filter:blur(3px);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.section-tag{display:inline-block;font-family:var(--fm);font-size:12px;letter-spacing:.12em;opacity:1;color:#00e5ff;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.22);border-radius:999px;padding:1px 10px;margin-bottom:12px}
+.section h2{font-family:var(--fh);font-size:clamp(1.6rem,3vw,2.05rem);letter-spacing:0;color:#fff;text-wrap:balance}
+.section-line{margin:14px 0 26px;background:linear-gradient(90deg,rgba(0,229,255,.35),rgba(155,123,255,.15) 40%,transparent 70%)}
+.step{position:relative;padding-left:46px;margin-bottom:30px}
+.step-num{position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:10px;font-family:var(--fh);font-size:15px;font-weight:700;color:#00e5ff;background:linear-gradient(180deg,rgba(0,229,255,.16),rgba(0,229,255,.05));border:1px solid rgba(0,229,255,.35);box-shadow:0 0 14px rgba(0,229,255,.12);margin:0}
+.step-title{font-family:var(--fh);font-size:1.22rem;color:#fff;display:block;line-height:1.3}
+.step p{font-size:15px;color:#a9bbd8;line-height:1.75}
+.step p b,.step p strong{color:#e6f1ff}
+.code{position:relative;font-size:13px;padding:14px 92px 14px 18px;border-color:rgba(0,229,255,.18);background:#050616}
+.code-copy{position:absolute;top:8px;right:8px;height:28px;padding:0 10px;border-radius:7px;border:1px solid rgba(0,229,255,.3);background:rgba(0,229,255,.08);color:#00e5ff;font-family:var(--fh);font-weight:700;font-size:.85rem;cursor:pointer}
+.code-copy:hover{background:rgba(0,229,255,.18)}
+.tip{border-radius:12px;font-size:14px;padding:16px 18px 16px 20px;border-left-width:3px!important}
+.tip-info{border-left-color:#00e5ff!important}.tip-warn{border-left-color:#f1c40f!important}.tip-ok{border-left-color:#00ff88!important}
+.tip-label{font-family:var(--fh);font-size:13px;letter-spacing:.06em}
+.status-table{font-size:14px}
+.status-table th{font-family:var(--fh);font-size:12px;letter-spacing:.08em}
+.status-table tr:hover td{background:rgba(0,229,255,.03)}
+.shot img{cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+.shot img:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(0,229,255,.16),0 16px 36px rgba(0,0,0,.55)}
+.mlb{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:3vmin;background:rgba(3,4,14,.9);backdrop-filter:blur(6px);cursor:zoom-out}
+.mlb[hidden]{display:none}
+.mlb img{max-width:100%;max-height:100%;border-radius:12px;border:1px solid rgba(0,229,255,.3);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:400;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(0,229,255,.35);background:rgba(8,10,32,.85);color:#00e5ff;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s;backdrop-filter:blur(8px)}
+.totop.on{opacity:1;pointer-events:auto;transform:none}.totop:hover{background:rgba(0,229,255,.12)}
+footer{font-family:var(--fn);letter-spacing:0;font-size:13px}
+/* desktop: sticky contents on the left, content on the right */
+@media(min-width:1120px){
+  .doc{display:grid;grid-template-columns:230px minmax(0,800px);gap:48px;max-width:1110px}
+  nav.toc{position:sticky;top:86px;align-self:start;margin:30px 0 0;max-height:calc(100vh - 110px);overflow:auto;scrollbar-width:none}
+  #navGrid{display:flex;flex-direction:column;gap:2px}
+  .nav-item{display:flex;align-items:baseline;gap:10px;padding:7px 12px;background:none!important;border:0;border-left:2px solid rgba(255,255,255,.07);border-radius:0 10px 10px 0;backdrop-filter:none;font-size:1rem;line-height:1.3}
+  .nav-item span{display:inline;margin:0;font-size:11px}
+  .nav-item:hover{transform:none;color:#fff;background:rgba(255,255,255,.03)!important}
+  .nav-item.on{color:#fff;border-left-color:#00e5ff;background:linear-gradient(90deg,rgba(0,229,255,.1),transparent)!important}
+}
+@media(max-width:600px){.section{padding:22px 16px 6px;border-radius:14px}.step{padding-left:42px}.mh{padding-top:44px}.code{padding-right:18px;padding-top:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.site-bar,.site-bar a{line-height:1;white-space:nowrap}
+.site-bar a.sb-cta{display:inline-flex;align-items:center;gap:0}
+.nav-item{text-align:left}
+@media(max-width:700px){.site-bar{height:56px;padding:0 14px}.site-bar .sb-brand{font-size:1.12rem}.sb-long{display:none}
+  #navGrid{grid-template-columns:1fr 1fr;gap:6px}.nav-item{padding:9px 10px;line-height:1.25;font-size:.95rem;display:flex;gap:8px;align-items:baseline}.nav-item span{display:inline;margin:0}
+  .mh-eyebrow{font-size:.9rem;text-wrap:balance}}
 </style>
 </head>
 <body>
-<div class="site-bar"><a href="/"><img src="/logo-128.png" alt="" width="28" height="28">← RSK Studio</a><div class="sb-r"><a href="/plugins/">Plugins</a><a href="/faq/">FAQ</a><a href="/support/">Support</a></div></div>
+<div class="site-bar"><a class="sb-brand" href="/"><img src="/logo-128.png" alt="" width="30" height="30"><span><b>RSK</b> STUDIO</span></a><nav class="sb-r" aria-label="Site"><a href="/plugins/">Plugins</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a class="sb-cta" href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener">Wishlist<span class="sb-long"> on Steam</span></a></nav><i class="sb-prog" id="sbProg"></i></div>
 
-<header>
-    <div class="logo">RSK STUDIO</div>
-    <div class="subtitle">Engine Suite Plugins for RPG Maker MZ</div>
-    <div id="manualTitle"></div>
+<header class="mh">
+    <p class="mh-eyebrow">RSK Studio · Engine Suite for RPG Maker MZ</p>
+    <h1 id="manualTitle"></h1>
     <div class="lang-bar" id="langBar"></div>
 </header>
-<nav><div id="navGrid" class="nav-item-grid"></div></nav>
+<div class="doc">
+<nav class="toc" aria-label="Contents"><div id="navGrid" class="nav-item-grid"></div></nav>
 <main id="content"></main>
+</div>
+<button class="totop" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+<div class="mlb" id="mlb" hidden><img alt=""></div>
 <footer>
     <p>RSK Studio · by Ramsak · <a href="https://rsk-studio.itch.io/">itch.io</a> · <a href="https://store.steampowered.com/app/4580900">Steam</a> · <a href="https://www.youtube.com/@RSKSTUDIO-OFFICIAL">YouTube</a></p>
     <p style="margin-top:8px;opacity:.5">support@rskstudio.dev</p>
@@ -191,7 +269,32 @@ Object.entries(LANGS).forEach(([code, info]) => {
     btn.onclick = () => setLang(code);
     bar.appendChild(btn);
 });
-(function(){ let l = null; try { l = localStorage.getItem('rskManualLang'); } catch (e) {} if (!T.title[l]) { const n = (navigator.language || 'en').slice(0,2).toLowerCase(); l = T.title[n] ? n : 'en'; } setLang(l); })();
+(function(){ let l = null; try { l = localStorage.getItem('rskManualLang') || localStorage.getItem('rsk-lang'); } catch (e) {} if (!T.title[l]) { const n = (navigator.language || 'en').slice(0,2).toLowerCase(); l = T.title[n] ? n : 'en'; } setLang(l); })();
+</script>
+<script>
+/* manual v2: copy buttons, image zoom, contents highlight, progress bar, back to top */
+(function(){
+  var main=document.getElementById('content'),lb=document.getElementById('mlb'),io;
+  function enhance(){
+    main.querySelectorAll('.code').forEach(function(c){ if(c.querySelector('.code-copy'))return;
+      var b=document.createElement('button');b.className='code-copy';b.type='button';b.textContent='Copy';
+      b.onclick=function(){var t=c.cloneNode(true);t.querySelector('.code-copy').remove();t.querySelectorAll('br').forEach(function(br){br.replaceWith('\n')});
+        navigator.clipboard&&navigator.clipboard.writeText(t.textContent.trim()).then(function(){b.textContent='✓';setTimeout(function(){b.textContent='Copy'},1400)});};
+      c.appendChild(b);});
+    if(io)io.disconnect();
+    var links={};document.querySelectorAll('#navGrid .nav-item').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.toggle('on',k===e.target.id)}})},{rootMargin:'-30% 0px -60% 0px'});
+    main.querySelectorAll('.section').forEach(function(s){io.observe(s)});
+  }
+  new MutationObserver(enhance).observe(main,{childList:true});enhance();
+  main.addEventListener('click',function(e){var im=e.target.closest('.shot img');if(!im)return;lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.hidden=false;});
+  lb.addEventListener('click',function(){lb.hidden=true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true});
+  var prog=document.getElementById('sbProg'),top=document.getElementById('toTop');
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;prog.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';top.classList.toggle('on',h.scrollTop>900);}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  top.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+})();
 </script>
 </body>
 </html>
