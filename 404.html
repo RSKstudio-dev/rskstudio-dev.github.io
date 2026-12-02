@@ -3,50 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>404 — RSK Plugin Suite</title>
+<title>Page not found — RSK Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo-128.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;}
-:root{--bg:#06071a;--cyan:#00e5ff;--cyan-glow:rgba(0,229,255,.5);--pink:#e91e8c;--text:#c8d8f0;--text2:#7a90b8;--grid:rgba(0,229,255,.03);}
-body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
-body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;}
-canvas{position:fixed;inset:0;pointer-events:none;opacity:.4;}
-.wrap{position:relative;z-index:1;text-align:center;padding:2rem;}
-.code{font-family:'Rajdhani',sans-serif;font-size:clamp(6rem,20vw,12rem);font-weight:900;line-height:1;color:var(--cyan);text-shadow:0 0 60px var(--cyan-glow),0 0 120px rgba(0,229,255,.2);animation:flicker 4s ease-in-out infinite;}
-@keyframes flicker{0%,100%{opacity:1;}92%{opacity:1;}93%{opacity:.4;}94%{opacity:1;}96%{opacity:.5;}97%{opacity:1;}}
-.label{font-family:'Share Tech Mono',monospace;font-size:.8rem;color:var(--cyan);letter-spacing:.3em;text-transform:uppercase;opacity:.7;margin-bottom:1rem;}
-.msg{font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:.5rem;}
-.sub{font-family:'Share Tech Mono',monospace;font-size:.78rem;color:var(--text2);margin-bottom:2.5rem;line-height:1.7;}
-.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--cyan);color:#000;border:none;border-radius:6px;padding:12px 28px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .2s;box-shadow:0 0 20px var(--cyan-glow);}
-.btn:hover{background:#fff;box-shadow:0 0 35px var(--cyan);}
-.btn-s{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--text2);border:1px solid rgba(30,42,86,.9);border-radius:6px;padding:12px 28px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;margin-left:.8rem;transition:all .2s;}
-.btn-s:hover{border-color:var(--cyan);color:var(--cyan);}
-.hex{margin:0 auto 2rem;display:block;}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#06071a;--card:#0d1030;--border:rgba(255,255,255,.08);--cyan:#00e5ff;--text:#c8d8f0;--text2:#8fa3c8;--fh:'Rajdhani',sans-serif;--fn:'Exo 2',sans-serif}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 1rem;background:var(--bg);color:var(--text);font-family:var(--fn)}
+body::before{content:'';position:fixed;inset:0;background:url('/bg-home-v4.webp') center/cover no-repeat;opacity:.28;filter:blur(5px);pointer-events:none}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(60% 60% at 50% 45%,rgba(6,7,26,.35),var(--bg) 85%);pointer-events:none}
+main{position:relative;z-index:1;width:100%;max-width:560px;text-align:center}
+.logo{width:72px;height:72px;border-radius:50%;filter:drop-shadow(0 0 16px rgba(0,229,255,.45))}
+.code{font-family:var(--fh);font-weight:700;font-size:clamp(5rem,18vw,8rem);line-height:1;margin:.6rem 0 .2rem;background:linear-gradient(90deg,#fff 0%,var(--cyan) 50%,#9b7bff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:var(--fh);font-weight:700;font-size:1.8rem;color:#fff;margin-bottom:.4rem}
+p{color:var(--text2);line-height:1.6;margin-bottom:1.6rem}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-bottom:1.6rem}
+a.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.2rem;border-radius:10px;font-family:var(--fh);font-weight:700;font-size:1rem;text-decoration:none;border:1px solid var(--border);color:#fff;background:rgba(255,255,255,.03)}
+a.b:hover{border-color:rgba(0,229,255,.5)}
+a.b.p{background:var(--cyan);border-color:var(--cyan);color:#00141a}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.2rem;font-family:var(--fh);font-weight:600}
+.links a{color:var(--text2);text-decoration:none}.links a:hover{color:var(--cyan)}
+.es{display:none}body.es .es{display:revert}body.es .en{display:none}
+@media(max-width:480px){.btns a.b{flex:1 1 100%}}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<div class="wrap">
-  <svg class="hex" width="100" height="100" viewBox="-20 -20 240 240">
-    <polygon points="100,10 185,55 185,145 100,190 15,145 15,55" fill="#0a0c24" stroke="#00e5ff" stroke-width="2.5"/>
-    <text x="100" y="108" text-anchor="middle" dominant-baseline="middle" font-family="Rajdhani,sans-serif" font-size="62" font-weight="900" fill="#00e5ff">RSK</text>
-  </svg>
-  <p class="label">Error — Page not found</p>
-  <div class="code">404</div>
-  <p class="msg">This page doesn't exist.</p>
-  <p class="sub">The URL you entered is not part of the RSK Plugin Suite.<br>Maybe you were looking for something else?</p>
-  <a href="/" class="btn">← Back to Home</a>
-  <a href="https://ramsak.itch.io" target="_blank" rel="noopener" class="btn-s">itch.io ↗</a>
-</div>
+<main>
+  <a href="/"><img class="logo" src="/logo-128.png" alt="RSK Studio" width="72" height="72"></a>
+  <div class="code" aria-hidden="true">404</div>
+  <h1><span class="en">This page doesn't exist</span><span class="es">Esta página no existe</span></h1>
+  <p><span class="en">The link may be old, or the page has moved. These will get you back on track:</span><span class="es">Puede que el enlace sea antiguo o que la página se haya movido. Desde aquí puedes seguir:</span></p>
+  <div class="btns">
+    <a class="b p" href="/"><span class="en">Go to the home page</span><span class="es">Ir a la portada</span></a>
+    <a class="b" href="/plugins/"><span class="en">All plugins</span><span class="es">Todos los plugins</span></a>
+  </div>
+  <nav class="links" aria-label="Sections">
+    <a href="/race-drift/">Race &amp; Drift</a><a href="/shooter/">Shooter Mode</a>
+    <a href="/faq/">FAQ</a><a href="/support/"><span class="en">Support</span><span class="es">Soporte</span></a>
+  </nav>
+</main>
 <script>
-var c=document.getElementById('c'),ctx=c.getContext('2d'),pts=[];
-function resize(){c.width=innerWidth;c.height=innerHeight;}
-function mk(){return{x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.5+.5,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,a:Math.random()};}
-resize();window.addEventListener('resize',resize);
-for(var i=0;i<60;i++)pts.push(mk());
-function draw(){ctx.clearRect(0,0,c.width,c.height);pts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.a+=.005;if(p.x<0)p.x=c.width;if(p.x>c.width)p.x=0;if(p.y<0)p.y=c.height;if(p.y>c.height)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(0,229,255,'+(0.2+0.3*Math.abs(Math.sin(p.a)))+')';ctx.fill();});requestAnimationFrame(draw);}
-draw();
+try{var l=localStorage.getItem('rsk-lang')||((navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en');if(l==='es'){document.body.classList.add('es');document.documentElement.lang='es'}}catch(e){}
 </script>
 </body>
 </html>
