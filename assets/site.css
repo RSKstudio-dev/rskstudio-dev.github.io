@@ -1289,7 +1289,6 @@ body.light .kf-btn{color:#1a1d2e;background:#fff;border-color:rgba(255,94,91,.5)
 body.light .kf-btn .kf-ic{background:#fff1f0}
 body.light .kf-btn:hover{background:#fff5f4;border-color:#ff5e5b;box-shadow:0 10px 26px -10px rgba(255,94,91,.55)}
 @media (prefers-reduced-motion:reduce){.kf-btn,.kf-btn .kf-ar{transition:none}.kf-btn:hover{transform:none}}
-footer a[title="Ko-fi"]:hover{color:#ff5e5b!important}
 
 /* thanks page after confirming the launch email */
 .ty{max-width:620px;margin:3.5rem auto 2rem;padding:2.6rem 2rem 2rem;text-align:center;border-radius:20px;border:1px solid var(--border);background:var(--card)}
