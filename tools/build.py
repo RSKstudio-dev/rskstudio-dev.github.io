@@ -11,7 +11,7 @@ Edit src/site.html, then run this script; never edit the generated pages.
 import hashlib, os, re, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://rskstudio-dev.github.io'
+SITE = 'https://rskstudio.dev'
 SRC = open(os.path.join(ROOT, 'src/site.html'), encoding='utf-8').read()
 
 # panel id -> (path, nav id that lights up, title, description)

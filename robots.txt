@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /src/
 Disallow: /tools/
 Allow: /
-Sitemap: https://rskstudio-dev.github.io/sitemap.xml
+Sitemap: https://rskstudio.dev/sitemap.xml

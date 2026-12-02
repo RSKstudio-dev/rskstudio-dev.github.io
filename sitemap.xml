@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rskstudio-dev.github.io/</loc></url>
-  <url><loc>https://rskstudio-dev.github.io/plugins/</loc></url>
-  <url><loc>https://rskstudio-dev.github.io/race-drift/</loc></url>
-  <url><loc>https://rskstudio-dev.github.io/shooter/</loc></url>
-  <url><loc>https://rskstudio-dev.github.io/privacy/</loc></url>
-  <url><loc>https://rskstudio-dev.github.io/plugins/quick-start/</loc></url>
-  <url><loc>https://rskstudio-dev.github.io/plugins/compatibility/</loc></url>
-  <url><loc>https://rskstudio-dev.github.io/plugins/versions/</loc></url>
-  <url><loc>https://rskstudio-dev.github.io/license/</loc></url>
-  <url><loc>https://rskstudio-dev.github.io/faq/</loc></url>
-  <url><loc>https://rskstudio-dev.github.io/support/</loc></url>
+  <url><loc>https://rskstudio.dev/</loc></url>
+  <url><loc>https://rskstudio.dev/plugins/</loc></url>
+  <url><loc>https://rskstudio.dev/race-drift/</loc></url>
+  <url><loc>https://rskstudio.dev/shooter/</loc></url>
+  <url><loc>https://rskstudio.dev/privacy/</loc></url>
+  <url><loc>https://rskstudio.dev/plugins/quick-start/</loc></url>
+  <url><loc>https://rskstudio.dev/plugins/compatibility/</loc></url>
+  <url><loc>https://rskstudio.dev/plugins/versions/</loc></url>
+  <url><loc>https://rskstudio.dev/license/</loc></url>
+  <url><loc>https://rskstudio.dev/faq/</loc></url>
+  <url><loc>https://rskstudio.dev/support/</loc></url>
 </urlset>

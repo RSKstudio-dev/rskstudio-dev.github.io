@@ -1,4 +1,4 @@
-RSK STUDIO · WEB (rskstudio-dev.github.io) · ACTUALIZACIÓN
+RSK STUDIO · WEB (rskstudio.dev) · ACTUALIZACIÓN
 
 SUBIR AL REPOSITORIO (sustituyendo los que tengas):
   index.html        la página actualizada
