@@ -1095,7 +1095,6 @@ a.dx-media,a.dx-media *{text-decoration:none!important}
   .dx-lite .dx-title{font-size:1.45rem}
 }
 .dx-title{text-wrap:wrap}
-@media(max-width:700px){body.light #tab-hero::before{display:none!important}}
 /* FAQ v2 */
 .fq{display:grid;gap:2rem;margin-top:1.6rem;max-width:860px}
 .fq-h{font-family:var(--fh);font-weight:700;font-size:1.15rem;color:var(--cyan);margin:0 0 .7rem;letter-spacing:.01em}
@@ -1160,11 +1159,17 @@ body.light .qs2-box h3{color:#141b33}body.light .qs2-order code,body.light .qs-l
   .qs-step-num{grid-row:1/3;width:52px!important;height:52px!important;margin:0!important}
   .qs-step-title{grid-column:2;font-size:1.05rem!important;margin:0!important;text-align:left!important}
   .qs-step-desc{grid-column:2;margin:0!important;text-align:left!important;max-width:none!important}
-  /* light mode on phones: no page backdrops (they cut off as a band) */
-  body.light .tab-panel:not(#tab-race):not(#tab-shooter)::before{display:none!important}
 }
 body.light .qs2-order li::before{color:#fff}
 body.light .sp-dc{--acc:#4f5fd6;--accA:rgba(79,95,214,.4)}
 .sp-hero h3{line-height:1.25}
 @media(max-width:700px){.qs2-order{gap:.45rem}.qs2-order code{font-size:.92rem}}
 .fq-help img{width:120px;height:120px}.sp-hero img{width:128px;height:128px}
+/* phones: the backdrop is a tall image block at the top of each page that fades out (it used to end in a hard band) */
+@media(max-width:700px){
+  .tab-panel:not(#tab-race):not(#tab-shooter)::before{bottom:auto!important;height:min(100%,1100px)!important;background-size:cover!important;background-position:center top!important;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)!important}
+  body:not(.light) .tab-panel:not(#tab-race):not(#tab-shooter)::before{opacity:.4!important}
+  body.light .tab-panel:not(#tab-race):not(#tab-shooter)::before{opacity:.38!important}
+  #tab-hero::before{top:0!important}
+}
