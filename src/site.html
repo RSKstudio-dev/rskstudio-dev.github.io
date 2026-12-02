@@ -1110,6 +1110,18 @@ body:not(.light) #tab-hero::before{opacity:.26!important}
 /* dark mode: backdrops softer (blurred) so the text in front stays crisp */
 body:not(.light) .tab-panel:not(#tab-race):not(#tab-shooter)::before{filter:blur(4px)}
 body:not(.light) #tab-hero::before{opacity:.34!important}
+/* mobile line breaks: balanced headings and labels, no single-word last lines */
+h1,h2,h3,.sec-title,.dx-title,.xp-title,.me-h,.fin-h,.buy-head h2,.lx-title,.pc-n,.cx-n,.vx-n,.faq-q,.soon,.buy-c header p,.xp-desc,.lx-feat b,.lx-feat strong{text-wrap:balance}
+p,li,.suite-featured-desc,.vx-note,.faq-a,.lx-feat span,.lx-feat p{text-wrap:pretty}
+a.dx-media,a.dx-media *{text-decoration:none!important}
+@media(max-width:700px){
+  .lx-title{font-size:1.45rem!important;letter-spacing:.03em!important}
+  .lx-feats{grid-template-columns:1fr!important}
+  .soon{font-size:.82rem}
+  .sf-btn,.buy-btn,.btn-p,.btn-s{white-space:nowrap}
+  .dx-lite .dx-title{font-size:1.45rem}
+}
+.dx-title{text-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1249,7 +1261,7 @@ body:not(.light) #tab-hero::before{opacity:.34!important}
             <img src="thumbnails/rsk_race_drift_dlc.jpg" alt="Race &amp; Drift: Underground" loading="lazy" width="816" height="648">
             <div class="xp-body">
               <div class="xp-kind" data-l="en">DLC · Model Studio 3D</div><div class="xp-kind" data-l="es">DLC · Model Studio 3D</div>
-              <div class="xp-name">Race &amp; Drift: Underground</div>
+              <div class="xp-name">Race&nbsp;&amp;&nbsp;Drift: Underground</div>
               <p class="xp-desc" data-l="en">Street racing in 3D inside your RPG Maker MZ game: an open Tokyo with traffic that stops at lights, pedestrians, drifting, nitro, rain and night.</p><p class="xp-desc" data-l="es">Carreras callejeras en 3D dentro de tu juego de RPG Maker MZ: un Tokio abierto con tráfico que para en los semáforos, peatones, derrapes, nitro, lluvia y noche.</p>
               <div class="xp-req" data-l="en">See the DLC →</div><div class="xp-req" data-l="es">Ver el DLC →</div>
             </div>
@@ -1378,7 +1390,7 @@ body:not(.light) #tab-hero::before{opacity:.34!important}
 
   <article class="dx dx-lite rev" id="race-card" aria-labelledby="dx-race-lite-h">
     <a class="dx-media" href="race-drift/"><img src="dlc/race-poster.webp" alt="Race &amp; Drift: race start in the rain" loading="lazy" width="1920" height="1080">
-      <div class="dx-over"><span class="dx-kick" data-l="en">DLC · Coming soon</span><span class="dx-kick" data-l="es">DLC · Próximamente</span><h3 class="dx-title" id="dx-race-lite-h">Race &amp; Drift: Underground</h3></div></a>
+      <div class="dx-over"><span class="dx-kick" data-l="en">DLC · Coming soon</span><span class="dx-kick" data-l="es">DLC · Próximamente</span><h3 class="dx-title" id="dx-race-lite-h">Race&nbsp;&amp;&nbsp;Drift: Underground</h3></div></a>
     <div class="dx-body dx-body-lite">
       <p class="suite-featured-desc" data-l="en">Street racing in 3D inside your RPG Maker MZ game: grid starts against AI rivals, drifting that fills your nitro, rain and night in an open Tokyo.</p><p class="suite-featured-desc" data-l="es">Carreras callejeras en 3D dentro de tu juego de RPG Maker MZ: salidas en parrilla contra rivales con IA, derrapes que cargan el nitro, lluvia y noche en un Tokio abierto.</p>
       <div class="sf-btns">
@@ -1408,7 +1420,7 @@ body:not(.light) #tab-hero::before{opacity:.34!important}
       <video class="dx-vid" muted loop playsinline preload="none" poster="dlc/race-poster.webp" aria-label="Race &amp; Drift gameplay: race start in the rain on Tokio Underground"><source src="dlc/race-720p60.mp4" type="video/mp4" media="(max-width: 800px)"><source src="dlc/race-1080p60.mp4" type="video/mp4"></video>
       <div class="dx-over">
         <span class="dx-kick" data-l="en">DLC · Coming soon</span><span class="dx-kick" data-l="es">DLC · Próximamente</span>
-        <h3 class="dx-title" id="dx-race-h">Race &amp; Drift: Underground</h3>
+        <h3 class="dx-title" id="dx-race-h">Race&nbsp;&amp;&nbsp;Drift: Underground</h3>
       </div>
     </div>
     <div class="dx-body">

@@ -1083,3 +1083,15 @@ body:not(.light) #tab-hero::before{opacity:.26!important}
 /* dark mode: backdrops softer (blurred) so the text in front stays crisp */
 body:not(.light) .tab-panel:not(#tab-race):not(#tab-shooter)::before{filter:blur(4px)}
 body:not(.light) #tab-hero::before{opacity:.34!important}
+/* mobile line breaks: balanced headings and labels, no single-word last lines */
+h1,h2,h3,.sec-title,.dx-title,.xp-title,.me-h,.fin-h,.buy-head h2,.lx-title,.pc-n,.cx-n,.vx-n,.faq-q,.soon,.buy-c header p,.xp-desc,.lx-feat b,.lx-feat strong{text-wrap:balance}
+p,li,.suite-featured-desc,.vx-note,.faq-a,.lx-feat span,.lx-feat p{text-wrap:pretty}
+a.dx-media,a.dx-media *{text-decoration:none!important}
+@media(max-width:700px){
+  .lx-title{font-size:1.45rem!important;letter-spacing:.03em!important}
+  .lx-feats{grid-template-columns:1fr!important}
+  .soon{font-size:.82rem}
+  .sf-btn,.buy-btn,.btn-p,.btn-s{white-space:nowrap}
+  .dx-lite .dx-title{font-size:1.45rem}
+}
+.dx-title{text-wrap:wrap}
