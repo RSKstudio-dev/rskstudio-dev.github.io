@@ -1340,6 +1340,14 @@ html:has(body.light){scrollbar-color:#7fb3c4 #e9eef5}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#00e5ff,#8b7bff)}
 body.light::-webkit-scrollbar-track,html:has(body.light)::-webkit-scrollbar-track{background:#e9eef5}
 html:has(body.light)::-webkit-scrollbar-thumb{background:#8fbccb;border-color:#e9eef5}
+
+/* premium touches: soft fade between pages (header stays put) and brand-tinted text selection */
+@view-transition{navigation:auto}
+#hdr{view-transition-name:hdr}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:ease-out}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+::selection{background:rgba(0,229,255,.32);color:#fff}
+body.light ::selection{background:rgba(0,119,153,.22);color:#0b1630}
 </style>
 </head>
 <body>
