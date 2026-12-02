@@ -1138,6 +1138,27 @@ a.dx-media,a.dx-media *{text-decoration:none!important}
 .fq-help-b .sf-btn{min-height:38px;font-size:.9rem}
 body.light .fq-help{background:#fff}body.light .fq-help h3{color:#141b33}body.light .fq-h{color:#007799}
 @media(max-width:600px){.fq-help{flex-direction:column;text-align:center}.fq-help-b{justify-content:center}.fq-help-b .sf-btn{flex:1 1 100%;white-space:normal;word-break:break-all}}
+/* support v2 */
+.sp-hero{display:flex;align-items:center;gap:1.3rem;margin:1.4rem 0 1.4rem;padding:1.2rem 1.4rem;border-radius:16px;border:1px solid rgba(0,229,255,.25);background:linear-gradient(135deg,rgba(0,229,255,.07),rgba(155,123,255,.05))}
+.sp-hero img{width:104px;height:104px;object-fit:cover;object-position:50% 12%;border-radius:50%;border:2px solid rgba(0,229,255,.4);background:#0b1030;flex-shrink:0}
+.sp-hero h3{font-family:var(--fh);font-weight:700;font-size:1.3rem;color:#fff;margin:0 0 .3rem}
+.sp-hero p{margin:0;color:var(--text2)}
+.sp-ch{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.sp-mail{--acc:var(--cyan);--accA:rgba(0,229,255,.35)}
+.sp-dc{--acc:#8c9cff;--accA:rgba(114,137,218,.45)}
+.sp-ch .buy-btn{word-break:break-all}
+.sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.sp-box{--acc:var(--cyan);--accA:rgba(0,229,255,.3)}
+.sp-box h3{font-family:var(--fh);font-weight:700;font-size:1.15rem;color:#fff;margin:0}
+.sp-link{display:inline-flex;align-items:center;gap:.5rem;color:var(--cyan);font-family:var(--fh);font-weight:700;text-decoration:none;margin-top:auto}
+.sp-link svg{width:18px;height:18px}
+.sp-row{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;border:1px solid var(--border);text-decoration:none;transition:border-color .15s,background .15s}
+.sp-row:hover{border-color:rgba(0,229,255,.4);background:rgba(0,229,255,.05)}
+.sp-row b{font-family:var(--fh);color:var(--text-strong,#fff);font-size:1rem}
+.sp-row span{color:var(--text2);font-size:.88rem}
+body.light .sp-hero{background:#fff}body.light .sp-hero h3,body.light .sp-box h3,body.light .sp-row b{color:#141b33}
+body.light .sp-row{background:#fff}
+@media(max-width:760px){.sp-ch,.sp-grid{grid-template-columns:1fr}.sp-hero{flex-direction:column;text-align:center}}
 </style>
 </head>
 <body>
@@ -1632,79 +1653,29 @@ body.light .fq-help{background:#fff}body.light .fq-help h3{color:#141b33}body.li
   </div>
 </div></div>
 <div class="tab-panel" id="tab-sup"><div class="container">
-  <p class="sec-label" data-l="en">Support &amp; Contact</p><p class="sec-label" data-l="es">Soporte y Contacto</p>
   <h2 class="sec-title" data-l="en">Support</h2><h2 class="sec-title" data-l="es">Soporte</h2>
-  <p class="sec-sub" data-l="en">Multiple channels to get help. We typically respond within 24–48 hours.</p><p class="sec-sub" data-l="es">Varios canales para obtener ayuda. Normalmente respondemos en 24–48 horas.</p>
-  <hr class="sec-rule">
-
-  <div class="sup-channels">
-    <div class="sup-ch sup-ch-email rev">
-      <div class="sup-ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-      <div class="sup-ch-title" data-l="en">Email Support</div><div class="sup-ch-title" data-l="es">Soporte por Email</div>
-      <div class="sup-ch-desc" data-l="en">Direct support for bugs, technical issues, and license questions. Use the Support Template for fastest response.</div><div class="sup-ch-desc" data-l="es">Soporte directo para bugs, problemas técnicos y preguntas de licencia. Usa la plantilla de soporte para una respuesta más rápida.</div>
-      <a href="mailto:rskstudio.support@gmail.com" class="sup-ch-btn sup-ch-btn-cyan" data-l="en">rskstudio.support@gmail.com</a><a href="mailto:rskstudio.support@gmail.com" class="sup-ch-btn sup-ch-btn-cyan" data-l="es">rskstudio.support@gmail.com</a>
-      <div class="sup-ch-meta"><span class="dot dot-cyan"></span><span data-l="en">Response: 24–48h</span><span data-l="es">Respuesta: 24–48h</span></div>
-    </div>
-    <div class="sup-ch sup-ch-discord rev">
-      <div class="sup-ch-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C1.13 8.59.34 12.67.82 16.7a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.56-5.8-.94-10.83-3.98-15.3a.06.06 0 0 0-.03-.03zM8.02 14.09c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42z"/></svg></div>
-      <div class="sup-ch-title" data-l="en">Discord Community</div><div class="sup-ch-title" data-l="es">Comunidad Discord</div>
-      <div class="sup-ch-desc" data-l="en">Join the community for quick tips, showcase your projects, share ideas, and get real-time help from other devs and RSK Studio.</div><div class="sup-ch-desc" data-l="es">Únete a la comunidad para consejos rápidos, muestra tus proyectos, comparte ideas y recibe ayuda en tiempo real de otros devs y RSK Studio.</div>
-      <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="sup-ch-btn sup-ch-btn-discord" data-l="en">Join Discord</a><a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener" class="sup-ch-btn sup-ch-btn-discord" data-l="es">Únete a Discord</a>
-      <div class="sup-ch-meta"><span class="dot dot-green"></span><span data-l="en">Community · Real-time</span><span data-l="es">Comunidad · Tiempo real</span></div>
-    </div>
-    <div class="sup-ch sup-ch-steam rev">
-      <div class="sup-ch-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M11.98 0C5.36 0 .02 5.06.02 11.34L6.08 14c.57-.39 1.25-.62 1.99-.62l2.97-4.3v-.06c0-2.48 2.02-4.5 4.5-4.5s4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5h-.1l-4.24 3.02c0 .05.01.1.01.15 0 1.86-1.52 3.38-3.38 3.38-1.65 0-3.03-1.2-3.32-2.77L.15 14.96C1.52 19.85 6.3 23.5 11.98 23.5c6.9 0 12.5-5.37 12.5-12S18.88 0 11.98 0z"/></svg></div>
-      <div class="sup-ch-title" data-l="en">Steam Discussions</div><div class="sup-ch-title" data-l="es">Foros de Steam</div>
-      <div class="sup-ch-desc" data-l="en">Post bug reports, feature requests, and questions in the Steam community. Public threads help other developers too.</div><div class="sup-ch-desc" data-l="es">Publica reportes de bugs, solicitudes de funciones y preguntas en la comunidad Steam. Los hilos públicos ayudan a otros desarrolladores.</div>
-      <a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="sup-ch-btn sup-ch-btn-steam" data-l="en">Steam Community ↗</a><a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener" class="sup-ch-btn sup-ch-btn-steam" data-l="es">Comunidad Steam ↗</a>
-      <div class="sup-ch-meta"><span class="dot dot-blue"></span><span data-l="en">Public threads</span><span data-l="es">Hilos públicos</span></div>
-    </div>
-  </div>
-
-  <div class="sup-detail-grid">
-    <div class="sup-detail rev">
-      <div class="sup-detail-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg><span data-l="en">What to Include</span><span data-l="es">Qué Incluir</span></div>
-      <p style="font-size:.8rem;color:var(--text2);margin-bottom:.8rem" data-l="en">For the fastest resolution, include the following in your support message:</p><p style="font-size:.8rem;color:var(--text2);margin-bottom:.8rem" data-l="es">Para una resolución más rápida, incluye lo siguiente en tu mensaje de soporte:</p>
-      <ul class="sup-checklist">
-        <li data-l="en">Plugin name and version (top of the .js file)</li><li data-l="es">Nombre y versión del plugin (inicio del archivo .js)</li>
-        <li data-l="en">RPG Maker MZ version (Help → About)</li><li data-l="es">Versión de RPG Maker MZ (Ayuda → Acerca de)</li>
-        <li data-l="en">Operating system (Windows / macOS / Linux)</li><li data-l="es">Sistema operativo (Windows / macOS / Linux)</li>
-        <li data-l="en">Deploy target (Desktop / Android / JoiPlay / MalDives / Browser)</li><li data-l="es">Destino (Escritorio / Android / JoiPlay / MalDives / Navegador)</li>
-        <li data-l="en">Full list of other active plugins (name + version)</li><li data-l="es">Lista de otros plugins activos (nombre + versión)</li>
-        <li data-l="en">Steps to reproduce the issue</li><li data-l="es">Pasos para reproducir el problema</li>
-        <li data-l="en">Error message or console output (F8)</li><li data-l="es">Mensaje de error o consola (F8)</li>
-        <li data-l="en">Screenshot or short video clip</li><li data-l="es">Captura de pantalla o clip de vídeo</li>
-      </ul>
-      <div class="sup-doc-row" style="margin-top:1.2rem">
-        <a href="RSK_Support_Template.pdf" download class="sup-doc-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-l="en">Download Support Template</span><span data-l="es">Descargar Plantilla Soporte</span></a>
-      </div>
-    </div>
-    <div class="sup-detail rev">
-      <div class="sup-detail-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span data-l="en">Updates &amp; Documentation</span><span data-l="es">Actualizaciones y Documentación</span></div>
-      <div class="sup-update-item">
-        <div class="sup-update-icon" style="background:rgba(27,40,56,.2);color:#c7d5e0;width:48px;height:48px"><svg viewBox="-1 -1 26 26" fill="currentColor" width="22" height="22"><path d="M11.98 0C5.36 0 .02 5.06.02 11.34L6.08 14c.57-.39 1.25-.62 1.99-.62l2.97-4.3v-.06c0-2.48 2.02-4.5 4.5-4.5s4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5h-.1l-4.24 3.02c0 .05.01.1.01.15 0 1.86-1.52 3.38-3.38 3.38-1.65 0-3.03-1.2-3.32-2.77L.15 14.96C1.52 19.85 6.3 23.5 11.98 23.5c6.9 0 12.5-5.37 12.5-12S18.88 0 11.98 0z"/></svg></div>
-        <div class="sup-update-text"><strong>Steam</strong><span data-l="en"> — Automatic updates. Always up to date without any action.</span><span data-l="es"> — Actualizaciones automáticas. Siempre al día sin hacer nada.</span></div>
-      </div>
-      <div class="sup-update-item">
-        <div class="sup-update-icon" style="background:rgba(233,30,140,.1);color:var(--pink);width:48px;height:48px"><svg viewBox="-1 -1 26 26" fill="currentColor" width="22" height="22"><path d="M3.13 1.34C2.08 1.96.02 4.33 0 4.95v1.03c0 1.3 1 2.4 2.23 2.4 1.38 0 2.48-1.09 2.48-2.4 0 1.31 1.01 2.4 2.39 2.4s2.38-1.09 2.38-2.4c0 1.31 1.1 2.4 2.48 2.4h.04c1.38 0 2.47-1.09 2.47-2.4 0 1.31 1 2.4 2.38 2.4s2.4-1.09 2.4-2.4c0 1.31 1.09 2.4 2.47 2.4C22 8.38 23 7.28 23 5.98V4.95c-.02-.62-2.08-2.99-3.13-3.61C18.96.88 14.67.75 12 .75c-2.67 0-6.96.13-7.87.59zM2.2 10.6a3.4 3.4 0 0 1-1.2.56v9.56c.03 1.29 1.09 2.43 2.38 2.54l2.71.09c1.71.05 3.21-.92 3.46-2.69l.37-2.58c.14-.97 1.93-.97 2.07 0l.37 2.58c.24 1.77 1.75 2.74 3.45 2.69l2.71-.09c1.3-.1 2.35-1.25 2.38-2.54v-9.56a3.4 3.4 0 0 1-1.2-.56 2.86 2.86 0 0 1-2.07.72 2.86 2.86 0 0 1-2.16-.9 2.86 2.86 0 0 1-2.22.9 2.86 2.86 0 0 1-2.2-.9c-.57.57-1.35.9-2.2.9-.85 0-1.63-.33-2.2-.9a2.86 2.86 0 0 1-2.22.9A2.86 2.86 0 0 1 2.2 10.6z"/></svg></div>
-        <div class="sup-update-text"><strong>itch.io</strong><span data-l="en"> — Download from your purchase page. Notifications on new versions.</span><span data-l="es"> — Descarga desde tu página de compra. Notificaciones en nuevas versiones.</span></div>
-      </div>
-      <div class="sup-update-item">
-        <div class="sup-update-icon" style="background:rgba(255,193,7,.08);color:var(--gold);width:48px;height:48px"><svg viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg></div>
-        <div class="sup-update-text"><strong data-l="en">RSK Launcher</strong><strong data-l="es">RSK Launcher</strong><span data-l="en"> — Built-in update checker: see which plugins have a new version and get it from your purchase page.</span><span data-l="es"> — Comprobador de actualizaciones integrado: ve qué plugins tienen versión nueva y descárgala desde tu página de compra.</span></div>
-      </div>
-      <div class="sup-doc-row">
-        <a href="https://rskstudio-dev.github.io/manual.html" target="_blank" rel="noopener" class="sup-doc-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span data-l="en">Online Manual</span><span data-l="es">Manual Online</span></a>
-        <a href="RSK_EULA.pdf" download class="sup-doc-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>EULA</a>
-        <a href="#" onclick="openTab('cl');return false" class="sup-doc-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span data-l="en">Versions</span><span data-l="es">Versiones</span></a>
-      </div>
-    </div>
-  </div>
-
-  <div class="sup-tip-bar rev">
-    <svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2" width="22" height="22" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-    <span data-l="en"><strong>Pro tip:</strong> Use the <a href="RSK_Support_Template.pdf" download style="color:var(--cyan)">RSK_Support_Template.pdf</a> to fill in all required info — it speeds up our response significantly.</span><span data-l="es"><strong>Pro tip:</strong> Usa la <a href="RSK_Support_Template.pdf" download style="color:var(--cyan)">RSK_Support_Template.pdf</a> para rellenar toda la info necesaria — acelera nuestra respuesta significativamente.</span>
-  </div>
+  <section class="sp-hero">
+    <img src="img/creator-cut-v2.webp" alt="Isaak Ramos (Ramsak), RSK Studio" width="768" height="964" loading="lazy">
+    <div><h3><span data-l="en">You talk to the person who wrote the plugin</span><span data-l="es">Hablas con quien ha escrito el plugin</span></h3>
+    <p><span data-l="en">I'm Isaak (Ramsak). Every message is answered by me, usually within 24–48 h.</span><span data-l="es">Soy Isaak (Ramsak). Cada mensaje lo respondo yo, normalmente en 24–48 h.</span></p></div>
+  </section>
+  <section class="sp-ch">
+    <article class="buy-c sp-mail"><header><span class="buy-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span><div><h3>Email</h3><p data-l="en">Bugs, technical issues and license questions</p><p data-l="es">Bugs, problemas técnicos y dudas de licencia</p></div></header>
+      <a class="buy-btn" href="mailto:rskstudio.support@gmail.com">rskstudio.support@gmail.com</a></article>
+    <article class="buy-c sp-dc"><header><span class="buy-logo"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C1.13 8.59.34 12.67.82 16.7a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.56-5.8-.94-10.83-3.98-15.3a.06.06 0 0 0-.03-.03zM8.02 14.09c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42z"/></svg></span><div><h3>Discord</h3><p data-l="en">Quick questions, tips and launch news</p><p data-l="es">Dudas rápidas, consejos y novedades del lanzamiento</p></div></header>
+      <a class="buy-btn" href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener"><span data-l="en">Join the Discord ↗</span><span data-l="es">Únete al Discord ↗</span></a></article>
+  </section>
+  <section class="sp-grid">
+    <div class="buy-c sp-box"><h3><span data-l="en">What to include for a fast answer</span><span data-l="es">Qué incluir para una respuesta rápida</span></h3>
+      <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Plugin name and version (top of the .js file)</span><span data-l="es">Nombre y versión del plugin (inicio del archivo .js)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">RPG Maker MZ version (Help → About)</span><span data-l="es">Versión de RPG Maker MZ (Ayuda → Acerca de)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Where it runs: PC, browser, Android, JoiPlay or MalDives</span><span data-l="es">Dónde se ejecuta: PC, navegador, Android, JoiPlay o MalDives</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Your other active plugins, in load order</span><span data-l="es">Tus otros plugins activos, en orden de carga</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Steps to reproduce the problem</span><span data-l="es">Pasos para reproducir el problema</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">The error message or console output (F8)</span><span data-l="es">El mensaje de error o la consola (F8)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">A screenshot or short clip</span><span data-l="es">Una captura o un clip corto</span></li></ul>
+      <a class="sp-link" href="RSK_Support_Template.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-l="en">Download the support template (PDF)</span><span data-l="es">Descargar la plantilla de soporte (PDF)</span></a></div>
+    <div class="buy-c sp-box"><h3><span data-l="en">Documentation</span><span data-l="es">Documentación</span></h3>
+      <a class="sp-row" href="https://rskstudio-dev.github.io/manual.html" target="_blank" rel="noopener"><b data-l="en">Installation manual ↗</b><b data-l="es">Manual de instalación ↗</b><span data-l="en">Step by step, with load order and platforms</span><span data-l="es">Paso a paso, con orden de carga y plataformas</span></a>
+      <a class="sp-row" href="/plugins/quick-start/"><b data-l="en">Quick start</b><b data-l="es">Inicio rápido</b><span data-l="en">From download to first playtest in five minutes</span><span data-l="es">De la descarga a la primera prueba en cinco minutos</span></a>
+      <a class="sp-row" href="/plugins/versions/"><b data-l="en">Versions</b><b data-l="es">Versiones</b><span data-l="en">The current version of every plugin</span><span data-l="es">La versión actual de cada plugin</span></a>
+      <a class="sp-row" href="RSK_EULA.pdf" download><b>EULA (PDF)</b><span data-l="en">The full license agreement</span><span data-l="es">El acuerdo de licencia completo</span></a>
+      <a class="sp-row" href="/faq/"><b>FAQ</b><span data-l="en">Answers to the most common questions</span><span data-l="es">Respuestas a las dudas más comunes</span></a></div>
+  </section>
 </div></div>
 
 <footer>
