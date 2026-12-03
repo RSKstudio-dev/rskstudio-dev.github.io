@@ -151,5 +151,5 @@ for pid, (path, navid, title, desc) in PAGES.items():
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('  <url><loc>%s/%s</loc></url>\n' % (SITE, v[0]) for k, v in PAGES.items() if k != 'thanks') + '</urlset>\n')
-open(os.path.join(ROOT, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /src/\nDisallow: /tools/\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
+open(os.path.join(ROOT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
 print('assets v=%s  css %d KB  js %d KB' % (V, len(css) // 1024, len(js) // 1024))
