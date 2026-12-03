@@ -1488,6 +1488,12 @@ body.light .pg-h{color:#141b33}
   .pk-row::-webkit-scrollbar{display:none}
   .pk-row>*{scroll-snap-align:center;margin:0!important;min-width:0}
   .pk-row .sf-btns{flex-direction:column}.pk-row .sf-btn{width:100%;text-align:center;justify-content:center}
+  /* every card: same media height, text grows, buttons pinned to the bottom */
+  .pk-row>*{display:flex!important;flex-direction:column}
+  .pk-row .suite-featured-img,.pk-row .dx-media{flex:none}
+  .pk-row .suite-featured-img img,.pk-row .dx-media img{width:100%;aspect-ratio:16/9;height:auto!important;object-fit:cover;display:block}
+  .pk-row .suite-featured-info,.pk-row .dx-body{flex:1;display:flex!important;flex-direction:column}
+  .pk-row .sf-btns{margin-top:auto!important;padding-top:.9rem}
 }
 </style>
 </head>
