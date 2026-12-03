@@ -52,12 +52,33 @@ function lxPick(i){var b=document.querySelectorAll('.lx-shot');b.forEach(functio
 ;
 
 /* Shorts: paste the ID from each link (youtube.com/shorts/ID) and a short title. Empty list = section hidden. */
+/* Tutorials (horizontal videos): youtube.com/watch?v=ID */
+const RSK_TUTORIALS=[
+  {id:'fXLonS2AmBw',tag:{en:'Tutorial',es:'Tutorial'},title:{en:'Atmosphere Studio, step by step',es:'Atmosphere Studio, paso a paso'}},
+];
 const RSK_SHORTS=[
   {id:'KDrk8GGU8bo',title:'Turn-based battles in 3D'},
   {id:'LQf3DGj7iN4',title:'RPG Maker MZ as a 3D FPS'},
   {id:'9bbk9nnhls0',title:'Would you play this?'},
   {id:'ZTYGDTrgy7k',title:'Building 3D maps in RPG Maker MZ'},
 ];
+(function(){
+  const box=document.getElementById('sh-tuts'), sec=document.getElementById('shorts');
+  if(!box||!RSK_TUTORIALS.length) return;
+  sec.hidden=false;
+  for(const v of RSK_TUTORIALS){
+    const b=document.createElement('button'); b.className='sh-tut'; b.type='button';
+    b.setAttribute('aria-label','Play: '+v.title.en);
+    b.innerHTML='<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v.id+'/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg\'">'+
+      '<span class="sh-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>'+
+      '<span class="sh-tcap"><em><span data-l="en">'+v.tag.en+'</span><span data-l="es">'+v.tag.es+'</span></em><b><span data-l="en">'+v.title.en+'</span><span data-l="es">'+v.title.es+'</span></b></span>';
+    b.addEventListener('click',()=>{ if(b.querySelector('iframe')) return;
+      const f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&playsinline=1&rel=0';
+      f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title=v.title.en; b.appendChild(f); });
+    box.appendChild(b);
+  }
+})();
 (function(){
   const row=document.getElementById('sh-row'), sec=document.getElementById('shorts');
   if(!row||!RSK_SHORTS.length) return;
