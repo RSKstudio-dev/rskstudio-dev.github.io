@@ -1468,3 +1468,9 @@ body.light .pg-h{color:#141b33}
   .pk-row .suite-featured-info,.pk-row .dx-body{flex:1;display:flex!important;flex-direction:column}
   .pk-row .sf-btns{margin-top:auto!important;padding-top:.9rem}
 }
+
+/* mobile versions: grouped carousels */
+#cl-list.pg-groups{display:block!important}
+#cl-list.pg-groups .vx-card{display:flex;flex-direction:column;align-items:stretch;padding:0;scroll-snap-align:center;overflow:hidden;min-width:0}
+#cl-list.pg-groups .vx-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0;flex:none}
+#cl-list.pg-groups .vx-b{padding:.85rem .9rem 1rem}
