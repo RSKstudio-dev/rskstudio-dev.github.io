@@ -2276,5 +2276,23 @@ els.forEach(function(b){io.observe(b)});})();
   img.addEventListener('click',function(){if(state==='smile'){hover=false;show('open');}else{hover=true;show('smile');setTimeout(function(){hover=false;show('open');},1800);}});
 })();
 </script>
+<script>
+/* mobile carousels open on their 2nd card, so there is a card peeking on both sides */
+function rskCenterRows(){
+  if(!window.matchMedia||!matchMedia('(max-width:700px)').matches)return;
+  document.querySelectorAll('.sh-row,.xp-grid,.pg-row').forEach(function(row){
+    if(row.dataset.centred||row.scrollWidth<=row.clientWidth+2)return;
+    if(row.querySelector('.pc-hit'))return;
+    var c=row.children[Math.min(1,row.children.length-1)];if(!c)return;
+    row.scrollLeft=c.offsetLeft-(row.clientWidth-c.offsetWidth)/2;row.dataset.centred='1';
+  });
+}
+(function(){var go=function(){requestAnimationFrame(rskCenterRows);};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  window.addEventListener('load',go);
+  var g=document.getElementById('pgrid');if(g&&window.MutationObserver)new MutationObserver(go).observe(g,{childList:true});
+  if(window.matchMedia){var mq=matchMedia('(max-width:700px)');var f=function(){document.querySelectorAll('[data-centred]').forEach(function(r){delete r.dataset.centred});go();};mq.addEventListener?mq.addEventListener('change',f):mq.addListener(f);}
+})();
+</script>
 </body>
 </html>
