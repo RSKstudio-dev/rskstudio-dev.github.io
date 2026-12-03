@@ -171,6 +171,25 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
 function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1100),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=v;if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);});},{threshold:.6});
 els.forEach(function(b){io.observe(b)});})();
 
+;
+
+/* creator portrait: random wink every 5-8 s, big wink-smile while hovered/tapped */
+(function(){
+  var img=document.getElementById('me-img'); if(!img) return;
+  var src=img.parentNode.querySelector('source'), stage=img.closest('.me-stage');
+  var mob=matchMedia('(max-width: 900px)'), F={}, state='open', hover=false;
+  function url(n){return '/img/creator-v3-'+n+(mob.matches?'-m':'')+'.webp';}
+  function pre(){['blink','smile'].forEach(function(n){var u=url(n);if(F[u])return;var i=new Image();i.src=u;F[u]=i;if(i.decode)i.decode().catch(function(){});});}
+  function show(n){state=n;var u=url(n);src.srcset='/img/creator-v3-'+n+'-m.webp';img.src='/img/creator-v3-'+n+'.webp';}
+  pre(); mob.addEventListener&&mob.addEventListener('change',pre);
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(){setTimeout(function(){ if(!hover&&!document.hidden&&!reduce){show('blink');setTimeout(function(){if(!hover)show('open');},300);} loop();},5000+Math.random()*3000);}
+  loop();
+  stage.addEventListener('mouseenter',function(){hover=true;show('smile');});
+  stage.addEventListener('mouseleave',function(){hover=false;show('open');});
+  img.addEventListener('click',function(){if(state==='smile'){hover=false;show('open');}else{hover=true;show('smile');setTimeout(function(){hover=false;show('open');},1800);}});
+})();
+
 ;/* multipage: tabs are real pages now */
 var RSK_ROUTES = {"hero": "/", "plugins": "/plugins/", "race": "/race-drift/", "shooter": "/shooter/", "privacy": "/privacy/", "thanks": "/thanks/", "qs": "/plugins/quick-start/", "compat": "/plugins/compatibility/", "cl": "/plugins/versions/", "lic": "/license/", "faq": "/faq/", "sup": "/support/"};
 openTab = function (id) {

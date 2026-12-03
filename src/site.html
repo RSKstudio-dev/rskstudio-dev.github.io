@@ -1642,7 +1642,7 @@ body.light .spot-cta{background:#007799;color:#fff}
   <section class="me" id="creator" aria-labelledby="me-h">
     <h2 class="me-h" id="me-h"><span data-l="en">The person behind RSK Studio</span><span data-l="es">La persona detrás de RSK Studio</span></h2>
     <div class="me-stage">
-      <picture><source media="(max-width: 900px)" srcset="img/creator-cut-m.webp"><img class="me-img" src="img/creator-cut-v2.webp" alt="Anime portrait of Isaak Ramos (Ramsak), the developer behind RSK Studio" width="768" height="964" loading="lazy"></picture>
+      <picture><source media="(max-width: 900px)" srcset="img/creator-v3-open-m.webp"><img class="me-img" id="me-img" src="img/creator-v3-open.webp" alt="Anime portrait of Isaak Ramos (Ramsak), the developer behind RSK Studio" width="768" height="964" loading="lazy"></picture>
       <div class="me-b me-b1"><span data-l="en">Hi! I'm <b>Isaak Ramos</b>, aka <b>Ramsak</b>. Every RSK plugin is made by me.</span><span data-l="es">¡Hola! Soy <b>Isaak Ramos</b>, <b>Ramsak</b>. Cada plugin de RSK lo hago yo.</span></div>
       <div class="me-b me-b2"><span data-l="en">From <b>Barcelona, Spain</b>. Tinkering with computers since I was a kid. These days my weekdays go to polishing every RSK plugin and planning the next ones.</span><span data-l="es">Desde <b>Barcelona</b>. Trasteo con el ordenador desde pequeño. Hoy dedico la semana a pulir cada plugin de RSK y a pensar los próximos.</span></div>
       <div class="me-b me-b3"><span data-l="en">RSK comes from <b>RamSaK</b>: <b>RAM</b> from Ramos, <b>SAK</b> from Isaak.</span><span data-l="es">RSK viene de <b>RamSaK</b>: <b>RAM</b> de Ramos y <b>SAK</b> de Isaak.</span></div>
@@ -2218,6 +2218,24 @@ els.forEach(function(b){b.dataset.to=b.textContent;b.textContent='0'});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var b=e.target,to=+b.dataset.to,t0=null;
 function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1100),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=v;if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);});},{threshold:.6});
 els.forEach(function(b){io.observe(b)});})();
+</script>
+<script>
+/* creator portrait: random wink every 5-8 s, big wink-smile while hovered/tapped */
+(function(){
+  var img=document.getElementById('me-img'); if(!img) return;
+  var src=img.parentNode.querySelector('source'), stage=img.closest('.me-stage');
+  var mob=matchMedia('(max-width: 900px)'), F={}, state='open', hover=false;
+  function url(n){return 'img/creator-v3-'+n+(mob.matches?'-m':'')+'.webp';}
+  function pre(){['blink','smile'].forEach(function(n){var u=url(n);if(F[u])return;var i=new Image();i.src=u;F[u]=i;if(i.decode)i.decode().catch(function(){});});}
+  function show(n){state=n;var u=url(n);src.srcset='img/creator-v3-'+n+'-m.webp';img.src='img/creator-v3-'+n+'.webp';}
+  pre(); mob.addEventListener&&mob.addEventListener('change',pre);
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(){setTimeout(function(){ if(!hover&&!document.hidden&&!reduce){show('blink');setTimeout(function(){if(!hover)show('open');},300);} loop();},5000+Math.random()*3000);}
+  loop();
+  stage.addEventListener('mouseenter',function(){hover=true;show('smile');});
+  stage.addEventListener('mouseleave',function(){hover=false;show('open');});
+  img.addEventListener('click',function(){if(state==='smile'){hover=false;show('open');}else{hover=true;show('smile');setTimeout(function(){hover=false;show('open');},1800);}});
+})();
 </script>
 </body>
 </html>
