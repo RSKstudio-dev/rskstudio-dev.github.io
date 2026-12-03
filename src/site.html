@@ -1419,6 +1419,22 @@ body.light .lf::after{background:#fff;color:#141b33;border-color:rgba(0,119,153,
 .sh-tut iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
 body.light .sh-tcap em{color:#fff;background:#007799}
 @media(max-width:600px){.sh-tut .sh-play{width:60px;height:60px;margin:-30px 0 0 -30px}.sh-tcap{padding:1.6rem .8rem .7rem}}
+
+/* battle spotlight on the home page */
+.spot{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);margin:0 0 1.2rem;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:linear-gradient(135deg,rgba(14,18,52,.9),rgba(23,12,51,.85))}
+.spot-media{position:relative;aspect-ratio:16/9;background:#05080c}
+.spot-b{display:flex;flex-direction:column;justify-content:center;gap:.7rem;padding:1.6rem 1.8rem}
+.spot-tag{align-self:flex-start;font-family:var(--fh);font-weight:700;font-size:.85rem;color:#e9d9ff;background:rgba(155,123,255,.18);border:1px solid rgba(155,123,255,.45);border-radius:999px;padding:2px 11px}
+.spot-h{font-family:var(--fh);font-weight:700;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.12;color:#fff;margin:0;text-wrap:balance}
+.spot-p{margin:0;color:var(--text2);line-height:1.6;text-wrap:pretty}
+.spot-cta{align-self:flex-start;margin-top:.3rem;display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:10px;font-family:var(--fh);font-weight:700;color:#00141a;background:var(--cyan);text-decoration:none;transition:filter .2s,transform .2s}
+.spot-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+body.light .spot{background:#fff;border-color:rgba(20,30,60,.12);box-shadow:0 10px 30px rgba(20,30,60,.08)}
+body.light .spot-h{color:#141b33}body.light .spot-tag{color:#5b3fd6;background:rgba(91,63,214,.08);border-color:rgba(91,63,214,.3)}
+body.light .spot-cta{background:#007799;color:#fff}
+@media(max-width:800px){.spot{grid-template-columns:1fr}.spot-media .dx-vid{position:absolute;inset:0;aspect-ratio:auto;height:100%}.spot-b{padding:1.1rem 1rem 1.3rem}.spot-cta{align-self:stretch;justify-content:center}}
+.pc{scroll-margin-top:100px}
+.pc.pc-hit{border-color:var(--cyan)!important;box-shadow:0 0 0 2px var(--cyan),0 0 30px rgba(0,229,255,.35)!important}
 </style>
 </head>
 <body>
@@ -1586,11 +1602,20 @@ body.light .sh-tcap em{color:#fff;background:#007799}
         <div class="xp-head">
           <div class="xp-lead">
             <h2 class="xp-title" id="sh-title"><span data-l="en">See it running</span><span data-l="es">Míralo en marcha</span></h2>
-            <span class="xp-note" data-l="en">Tutorials and clips recorded inside RPG Maker MZ with the plugins.</span><span class="xp-note" data-l="es">Tutoriales y clips grabados dentro de RPG Maker MZ con los plugins.</span>
+            <span class="xp-note" data-l="en">Videos recorded inside RPG Maker MZ with the plugins.</span><span class="xp-note" data-l="es">Vídeos grabados dentro de RPG Maker MZ con los plugins.</span>
           </div>
           <a href="https://www.youtube.com/@RSKSTUDIO-OFFICIAL/videos" target="_blank" rel="noopener" class="sh-all" data-l="en">All videos on YouTube ↗</a><a href="https://www.youtube.com/@RSKSTUDIO-OFFICIAL/videos" target="_blank" rel="noopener" class="sh-all" data-l="es">Todos los vídeos en YouTube ↗</a>
         </div>
         <div class="sh-tuts" id="sh-tuts"></div>
+        <article class="spot">
+          <div class="spot-media"><video class="dx-vid spot-vid" muted loop playsinline preload="none" poster="dlc/battle-summon-poster.webp" aria-label="RSK Battle Studio: two summons in battle"><source media="(max-width: 800px)" src="dlc/battle-summon-720p60.mp4" type="video/mp4"><source src="dlc/battle-summon-1080p60.mp4" type="video/mp4"></video></div>
+          <div class="spot-b">
+            <span class="spot-tag">RSK Battle Studio</span>
+            <h3 class="spot-h"><span data-l="en">Summons that take over the screen</span><span data-l="es">Invocaciones que llenan la pantalla</span></h3>
+            <p class="spot-p"><span data-l="en">Two summons in a real RPG Maker MZ battle: magic circles, a stone golem and a light beam, all running in the engine.</span><span data-l="es">Dos invocaciones en una batalla real de RPG Maker MZ: círculos mágicos, un gólem de piedra y un rayo de luz, todo dentro del motor.</span></p>
+            <a class="spot-cta" href="/plugins/#p-battlestudio"><span data-l="en">See Battle Studio →</span><span data-l="es">Ver Battle Studio →</span></a>
+          </div>
+        </article>
         <div class="sh-row" id="sh-row"></div>
       </section>
       
@@ -2021,7 +2046,7 @@ function compatBadges(compat){return compat.map(c=>{if(c==='joiplay')return'<spa
 function buildPlugins(){const grid=document.getElementById('pgrid');if(!grid)return;var filtered=getFiltered();if(searchTerm){filtered=filtered.filter(p=>p.name.toLowerCase().includes(searchTerm)||p.cat.en.toLowerCase().includes(searchTerm)||p.cat.es.toLowerCase().includes(searchTerm));}grid.innerHTML=filtered.map((p,i)=>{const tbs=p.pack==='tbs';const andr=p.compat.includes('joiplay')||p.compat.includes('maldives');const vs=p.compat.includes('vistella');
 const badge=p.badge?'<span class="pc-badge'+(p.badge==='FREE'?' free':'')+'">'+(p.badge==='FREE'?(lang==='es'?'Gratis':'Free'):(lang==='es'?'Nuevo':'New'))+'</span>':'';
 const tags=(tbs?'<span class="pc-tag tbs">'+(lang==='es'?'Requiere TBS Studio':'Needs TBS Studio')+'</span>':'')+(andr?'<span class="pc-tag ok">✓ Android</span>':'')+(vs?'<span class="pc-tag ok">✓ VisuStella</span>':'');
-const live=RSK_ITCH_LIVE&&p.url;const open=live?'<a href="'+p.url+'" target="_blank" rel="noopener" class="p-card-link pc">':'<div class="pc">',close=live?'</a>':'</div>';
+const live=RSK_ITCH_LIVE&&p.url;const open=live?'<a href="'+p.url+'" target="_blank" rel="noopener" class="p-card-link pc" id="p-'+p.id+'">':'<div class="pc" id="p-'+p.id+'">',close=live?'</a>':'</div>';
 return open+(p.thumb?'<img class="pc-img" src="'+p.thumb+'" alt="" loading="lazy" width="816" height="648">':'')+'<div class="pc-b"><div class="pc-top"><span class="pc-n">'+rskPretty(p.name)+'</span>'+badge+'<span class="pc-v">'+p.ver+'</span></div><span class="pc-cat">'+p.cat[lang]+'</span><code class="pc-code">'+p.name+'</code>'+(tags?'<div class="pc-tags">'+tags+'</div>':'')+'</div>'+close;}).join('');grid.querySelectorAll('.rev').forEach(el=>observer.observe(el));}
 function toggleCard(btn){const body=btn.nextElementSibling;const open=btn.classList.toggle('open');body.classList.toggle('vis',open);}
 function filterPlugins(btn,filter){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');curFilter=filter;buildPlugins();}
@@ -2044,6 +2069,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.cx-f');if
 const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target);}});},{threshold:0.08});
 document.querySelectorAll('.rev').forEach(el=>observer.observe(el));
 buildPlugins();buildChangelog();buildCompatTable();updateTabLabels();
+(function(){var h=location.hash&&document.getElementById(location.hash.slice(1));if(h&&h.classList.contains('pc')){h.classList.add('pc-hit');setTimeout(function(){h.scrollIntoView({block:'center'})},60);}})();
 (function(){if(window.innerWidth<=700){var d=document.getElementById('cp-detail');var a=document.querySelector('.cp-arr');if(d)d.style.display='none';if(a)a.style.transform='rotate(0)';}})();
 function updateFilterCounts(){var suiteN=PLUGINS.filter(function(p){return p.pack!=='standalone';}).length;var tbsN=PLUGINS.filter(function(p){return p.pack==='tbs';}).length;["all","joiplay","browser","maldives","vistella"].forEach(function(f){var n=f==="all"?PLUGINS.length:PLUGINS.filter(function(p){return p.compat.includes(f);}).length;["fc-"+f+"-en","fc-"+f+"-es","fc-"+f].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=n;});});var elS=document.getElementById("fc-suite");if(elS)elS.textContent=suiteN;var elT=document.getElementById("fc-tbs");if(elT)elT.textContent=tbsN;var standaloneN=PLUGINS.filter(function(p){return p.badge==='FREE';}).length;var elSt=document.getElementById("fc-standalone");if(elSt)elSt.textContent=standaloneN;}updateFilterCounts();
 (function(){var c=document.getElementById("hero-canvas");if(!c)return;var ctx=c.getContext("2d");var pts=[];function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight;}function mk(){return{x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+.5,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,a:Math.random()*Math.PI*2};}resize();window.addEventListener("resize",resize);for(var i=0;i<80;i++)pts.push(mk());function draw(){ctx.clearRect(0,0,c.width,c.height);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;p.a+=.008;if(p.x<0)p.x=c.width;if(p.x>c.width)p.x=0;if(p.y<0)p.y=c.height;if(p.y>c.height)p.y=0;var alpha=0.15+0.25*Math.abs(Math.sin(p.a));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(0,229,255,"+alpha+")";ctx.fill();}requestAnimationFrame(draw);}draw();})();
@@ -2061,7 +2087,7 @@ function lxPick(i){var b=document.querySelectorAll('.lx-shot');b.forEach(functio
 /* Shorts: paste the ID from each link (youtube.com/shorts/ID) and a short title. Empty list = section hidden. */
 /* Tutorials (horizontal videos): youtube.com/watch?v=ID */
 const RSK_TUTORIALS=[
-  {id:'fXLonS2AmBw',tag:{en:'Tutorial',es:'Tutorial'},title:{en:'Atmosphere Studio, step by step',es:'Atmosphere Studio, paso a paso'}},
+  {id:'fXLonS2AmBw',tag:{en:'Quick look',es:'Vistazo rápido'},title:{en:'Day, night and weather in RPG Maker MZ',es:'Día, noche y clima en RPG Maker MZ'}},
 ];
 const RSK_SHORTS=[
   {id:'KDrk8GGU8bo',title:'Turn-based battles in 3D'},
