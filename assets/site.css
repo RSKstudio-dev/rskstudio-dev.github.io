@@ -1430,3 +1430,11 @@ body.light .spot-cta{background:#007799;color:#fff}
   .sh-row::-webkit-scrollbar{display:none}
   .sh-card{scroll-snap-align:center}
 }
+
+/* mobile expansions: same centred carousel with faded edges as the shorts */
+@media(max-width:600px){
+  .xp-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;gap:.8rem;overflow-x:auto;margin-left:-1rem;margin-right:-1rem;padding:0 11% .4rem;scroll-padding:0 11%;scroll-snap-type:x mandatory;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%)}
+  .xp-grid::-webkit-scrollbar{display:none}
+  .xp-grid>*{scroll-snap-align:center}
+}
