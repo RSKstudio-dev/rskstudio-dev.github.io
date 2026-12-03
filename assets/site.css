@@ -1441,6 +1441,7 @@ body.light .spot-cta{background:#007799;color:#fff}
 
 /* mobile plugin carousels */
 #pgrid.pg-groups{display:block!important}
+.pg-none{color:var(--text2);text-align:center;padding:2rem 0;grid-column:1/-1}
 .pg-g{margin:0 0 1.4rem}
 .pg-h{font-family:var(--fh);font-weight:700;font-size:1.2rem;color:#fff;margin:0 0 .6rem;display:flex;align-items:center;gap:.5rem}
 .pg-h span{font-family:var(--fh);font-size:.8rem;font-weight:700;color:var(--cyan);background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);border-radius:999px;padding:0 .5rem;line-height:1.5}

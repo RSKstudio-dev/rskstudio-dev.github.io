@@ -11,7 +11,7 @@ function searchPlugins(val){searchTerm=val.toLowerCase();buildPlugins();}
 function setLang(l){lang=l;document.body.classList.toggle('es',l==='es');document.getElementById('lbtn-en').classList.toggle('on',l==='en');document.getElementById('lbtn-es').classList.toggle('on',l==='es');updateTabLabels();buildPlugins();buildChangelog();buildCompatTable();}
 function openTab(id){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));document.getElementById('tab-'+id).classList.add('on');document.getElementById('tnav-'+id).classList.add('on');curTab=id;window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{document.querySelectorAll('#tab-'+id+' .rev').forEach(el=>{observer.observe(el);});},50);}
 function compatBadges(compat){return compat.map(c=>{if(c==='joiplay')return'<span class="ct ct-j" data-tip="Compatible with Android, JoiPlay & MalDives">Android / JoiPlay / MalDives</span>';if(c==='maldives')return'';if(c==='browser')return'<span class="ct ct-b" data-tip="Works in Browser & NW.js desktop">Browser</span>';if(c==='vistella')return'<span class="ct ct-vs" data-tip="VisuStella Core Engine compatible">VisuStella</span>';return'';}).join('');}
-/* mobile: plugins grouped in swipeable rows (only with the 'All' filter and no search) */
+/* mobile: plugins grouped in swipeable rows; filters and search only hide cards/groups */
 const RSK_PGROUPS=[
  {en:'World & visuals',es:'Mundo y visuales',ids:['zoomstudio','atmosphere','nature','seamless','parallaxstudio','minimapstudio']},
  {en:'Battle',es:'Batalla',ids:['battlestudio','tbsstudio','tbshud']},
@@ -23,11 +23,12 @@ const badge=p.badge?'<span class="pc-badge'+(p.badge==='FREE'?' free':'')+'">'+(
 const tags=(tbs?'<span class="pc-tag tbs">'+(lang==='es'?'Requiere TBS Studio':'Needs TBS Studio')+'</span>':'')+(andr?'<span class="pc-tag ok">✓ Android</span>':'')+(vs?'<span class="pc-tag ok">✓ VisuStella</span>':'');
 const live=RSK_ITCH_LIVE&&p.url;const open=live?'<a href="'+p.url+'" target="_blank" rel="noopener" class="p-card-link pc" id="p-'+p.id+'">':'<div class="pc" id="p-'+p.id+'">',close=live?'</a>':'</div>';
 return open+(p.thumb?'<img class="pc-img" src="'+p.thumb+'" alt="" loading="lazy" width="816" height="648">':'')+'<div class="pc-b"><div class="pc-top"><span class="pc-n">'+rskPretty(p.name)+'</span>'+badge+'<span class="pc-v">'+p.ver+'</span></div><span class="pc-cat">'+p.cat[lang]+'</span><code class="pc-code">'+p.name+'</code>'+(tags?'<div class="pc-tags">'+tags+'</div>':'')+'</div>'+close;};
-const grouped=window.matchMedia&&matchMedia('(max-width:700px)').matches&&curFilter==='all'&&!searchTerm;
+const grouped=window.matchMedia&&matchMedia('(max-width:700px)').matches;
 grid.classList.toggle('pg-groups',grouped);
-if(grouped){const byId={};PLUGINS.forEach(p=>byId[p.id]=p);
-grid.innerHTML=RSK_PGROUPS.map(g=>{const ps=g.ids.map(id=>byId[id]).filter(Boolean);return '<section class="pg-g"><h3 class="pg-h">'+g[lang]+' <span>'+ps.length+'</span></h3><div class="pg-row">'+ps.map(card).join('')+'</div></section>';}).join('');}
-else grid.innerHTML=filtered.map(card).join('');grid.querySelectorAll('.rev').forEach(el=>observer.observe(el));}
+if(grouped){const byId={};filtered.forEach(p=>byId[p.id]=p);
+grid.innerHTML=RSK_PGROUPS.map(g=>{const ps=g.ids.map(id=>byId[id]).filter(Boolean);if(!ps.length)return '';return '<section class="pg-g"><h3 class="pg-h">'+g[lang]+' <span>'+ps.length+'</span></h3><div class="pg-row">'+ps.map(card).join('')+'</div></section>';}).join('');}
+else grid.innerHTML=filtered.map(card).join('');
+if(!filtered.length)grid.innerHTML='<p class="pg-none">'+(lang==='es'?'Ningún plugin coincide con la búsqueda.':'No plugin matches your search.')+'</p>';grid.querySelectorAll('.rev').forEach(el=>observer.observe(el));}
 function toggleCard(btn){const body=btn.nextElementSibling;const open=btn.classList.toggle('open');body.classList.toggle('vis',open);}
 function filterPlugins(btn,filter){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');curFilter=filter;buildPlugins();}
 function getFiltered(){if(curFilter==='all')return PLUGINS;if(curFilter==='suite')return PLUGINS.filter(p=>p.pack!=='standalone');if(curFilter==='tbs')return PLUGINS.filter(p=>p.pack==='tbs');if(curFilter==='standalone')return PLUGINS.filter(p=>p.badge==='FREE');return PLUGINS.filter(p=>p.compat.includes(curFilter));}
