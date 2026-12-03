@@ -14,3 +14,4 @@ Search for `LAUNCH:` and restore each block, then run `python3 tools/build.py`.
   - License: "itch.io purchases are activated via your download key in the RSK Studio Launcher." and updates "or the original purchase page on rsk-studio.itch.io".
   - FAQ updates: "with an itch.io key, the Launcher tells you when there is a new version and installs it".
 - Restore price and buy buttons; Steam forum card in Support.
+- Home Launcher box: remove the `#launcher-box{display:none}` rule (marked LAUNCH).
