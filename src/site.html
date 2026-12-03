@@ -1480,6 +1480,15 @@ body.light .pg-h{color:#141b33}
 #pgrid.pg-groups .pc-img{width:100%!important;border:0!important;border-bottom:1px solid var(--border)!important;border-radius:0!important}
 #pgrid.pg-groups .pc-b{padding:.8rem .9rem .9rem!important}
 #pgrid.pg-groups .pc:hover{transform:none}
+
+/* mobile packs & expansions: carousel */
+@media(max-width:700px){
+  .pk-row{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:.8rem;align-items:stretch;overflow-x:auto;margin:0 -1rem;padding:0 12% .4rem;scroll-padding:0 12%;scroll-snap-type:x mandatory;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%)}
+  .pk-row::-webkit-scrollbar{display:none}
+  .pk-row>*{scroll-snap-align:center;margin:0!important;min-width:0}
+  .pk-row .sf-btns{flex-direction:column}.pk-row .sf-btn{width:100%;text-align:center;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -1734,6 +1743,7 @@ body.light .pg-h{color:#141b33}
   <h2 class="sec-title" style="font-size:1.7rem;margin-bottom:.5rem" data-l="en">Packs and expansions</h2><h2 class="sec-title" style="font-size:1.7rem;margin-bottom:.5rem" data-l="es">Packs y expansiones</h2>
   <p class="sec-sub" style="margin-bottom:1.5rem" data-l="en">All plugins above are included in the Engine Suite. The TBS Combat Pack and the two 3D DLCs are upcoming expansions.</p><p class="sec-sub" style="margin-bottom:1.5rem" data-l="es">Todos los plugins de arriba están incluidos en la Engine Suite. El TBS Combat Pack y los dos DLC 3D son expansiones que llegarán pronto.</p>
 
+  <div class="pk-row">
   <div class="suite-featured rev" id="suite-card">
     <div class="suite-featured-img"><img src="engine-suite.webp" width="1260" height="1000" alt="RSK Studio Engine Suite" loading="lazy" style="object-fit:contain;background:#080a1a"></div>
     <div class="suite-featured-info">
@@ -1794,6 +1804,7 @@ body.light .pg-h{color:#141b33}
       </div>
     </div>
   </article>
+  </div>
 </div></div>
 
 <div class="tab-panel" id="tab-race"><div class="container">
@@ -2282,7 +2293,7 @@ els.forEach(function(b){io.observe(b)});})();
 /* mobile carousels open on their 2nd card, so there is a card peeking on both sides */
 function rskCenterRows(){
   if(!window.matchMedia||!matchMedia('(max-width:700px)').matches)return;
-  document.querySelectorAll('.sh-row,.xp-grid,.pg-row').forEach(function(row){
+  document.querySelectorAll('.sh-row,.xp-grid,.pg-row,.pk-row').forEach(function(row){
     if(row.dataset.centred||row.scrollWidth<=row.clientWidth+2)return;
     if(row.querySelector('.pc-hit'))return;
     var c=row.children[Math.min(1,row.children.length-1)];if(!c)return;

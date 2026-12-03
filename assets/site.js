@@ -208,7 +208,7 @@ els.forEach(function(b){io.observe(b)});})();
 /* mobile carousels open on their 2nd card, so there is a card peeking on both sides */
 function rskCenterRows(){
   if(!window.matchMedia||!matchMedia('(max-width:700px)').matches)return;
-  document.querySelectorAll('.sh-row,.xp-grid,.pg-row').forEach(function(row){
+  document.querySelectorAll('.sh-row,.xp-grid,.pg-row,.pk-row').forEach(function(row){
     if(row.dataset.centred||row.scrollWidth<=row.clientWidth+2)return;
     if(row.querySelector('.pc-hit'))return;
     var c=row.children[Math.min(1,row.children.length-1)];if(!c)return;
