@@ -1422,3 +1422,6 @@ body.light .spot-cta{background:#007799;color:#fff}
 
 /* LAUNCH: remove this rule to show the Launcher box on the home page again */
 #launcher-box{display:none!important}
+
+/* mobile shorts: 2x2 grid, every card whole (no cut-off peeking cards) */
+@media(max-width:600px){.sh-row{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr 1fr;gap:.7rem;overflow:visible;margin-right:0;padding-right:0;scroll-snap-type:none}.sh-card .sh-play{width:46px;height:46px;margin:-23px 0 0 -23px}}
