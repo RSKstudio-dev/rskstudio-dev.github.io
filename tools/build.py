@@ -28,8 +28,6 @@ PAGES = {
                 'How RSK Studio handles your data: launch emails with MailerLite, your rights, and what this website stores.'),
     'thanks':  ('thanks/',                'thanks',  'Subscription confirmed — RSK Studio',
                 'Your email is confirmed. You will get the RSK Studio launch news.'),
-    'press':   ('press/',                 'press',   'Press kit — RSK Studio',
-                'RSK Studio press kit: fact sheet, description, logo and high-resolution images of the Engine Suite and the 3D DLCs for RPG Maker MZ.'),
     'qs':      ('plugins/quick-start/',   'qs',     'Quick start — install RSK plugins in RPG Maker MZ',
                 'Download, install, activate and play: set up RSK Studio plugins in RPG Maker MZ in under five minutes, with load order and platform notes.'),
     'compat':  ('plugins/compatibility/', 'compat',  'Compatibility — RSK plugins on PC, browser, Android and VisuStella',
@@ -79,6 +77,7 @@ panels = {}
 for i, (pos, pid) in enumerate(starts):
     end = starts[i + 1][0] if i + 1 < len(starts) else foot_at
     panels[pid] = body_wo_js[pos:end]
+panels.pop('press', None)  # DRAFT: press kit is not published until Isaak approves it
 missing = set(PAGES) - set(panels)
 assert not missing, missing
 
