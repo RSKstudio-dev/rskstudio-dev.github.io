@@ -132,7 +132,7 @@ def head_for(pid):
         h = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"', r'\1%s/dlc/%s-poster.webp"' % (SITE, pid), h)
     if pid != 'hero':   # the hero art is only needed on the home page
         h = re.sub(r'<link rel="preload" as="image" href="[^"]*">\n?', '', h)
-    if pid == 'thanks':
+    if pid in ('thanks', 'press'):
         h = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex">', h)
     h = absolutize_html(h)
     return h + '<link rel="stylesheet" href="/assets/site.css?v=%s">\n' % V
@@ -152,6 +152,6 @@ for pid, (path, navid, title, desc) in PAGES.items():
 
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join('  <url><loc>%s/%s</loc></url>\n' % (SITE, v[0]) for k, v in PAGES.items() if k != 'thanks') + '</urlset>\n')
+    + ''.join('  <url><loc>%s/%s</loc></url>\n' % (SITE, v[0]) for k, v in PAGES.items() if k not in ('thanks', 'press')) + '</urlset>\n')
 open(os.path.join(ROOT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
 print('assets v=%s  css %d KB  js %d KB' % (V, len(css) // 1024, len(js) // 1024))
