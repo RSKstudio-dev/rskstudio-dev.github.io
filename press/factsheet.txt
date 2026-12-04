@@ -1,0 +1,38 @@
+RSK STUDIO — PRESS FACT SHEET
+
+Developer:   RSK Studio (Isaak Ramos "RamSaK"), solo developer
+Based in:    Barcelona, Spain
+Website:     https://rskstudio.dev
+Steam:       https://store.steampowered.com/app/4580900  (coming soon)
+YouTube:     https://www.youtube.com/@RSKSTUDIO-OFFICIAL
+Discord:     https://discord.gg/ent3Hmb5c4
+Press:       hello@rskstudio.dev
+
+PRODUCT
+RSK Engine Suite — premium plugins for RPG Maker MZ
+- 22 plugins, each with a visual editor that runs inside the game: change it and see it instantly, no code.
+- Real 3D worlds and battles, lights, weather and day cycle, tactical and side-view combat,
+  dialogue bubbles, camera zoom, seamless maps, minimap, gamepad, menu and title designers.
+- RSK Studio Launcher: install, update and license manager.
+- Weapon & mount assets, UI elements, 32 music tracks.
+- 11 languages. Commercial use, no royalties.
+- Runs on PC (NW.js) and in the browser; most plugins also on Android (JoiPlay / MalDives).
+Release: coming soon on Steam. Price: to be announced.
+
+3D DLCs (in development, run on Model Studio 3D)
+- Race & Drift: Underground — street racing in an open night-time Tokyo: AI rivals, drifting that fills
+  your nitro, traffic, pedestrians and rain.
+- Shooter Mode — a World War II first-person shooter: Team Deathmatch and Conquest against bots
+  on 17 maps, killstreaks, headshots and a killcam.
+
+SHORT DESCRIPTION (50 words)
+RSK Studio makes premium plugins for RPG Maker MZ. The Engine Suite brings 22 plugins with visual
+editors that run inside your game, real 3D worlds and battles, dynamic weather and tactical combat,
+with commercial use and no royalties. Coming soon on Steam.
+
+ABOUT THE DEVELOPER
+Isaak Ramos (RamSaK) is a solo developer from Barcelona. He started with RPG Maker from zero,
+spent years pushing the engine past its limits with his own systems, and now turns that work into
+the tools he needed and could not find.
+
+All images in this kit may be used in articles and videos about RSK Studio.

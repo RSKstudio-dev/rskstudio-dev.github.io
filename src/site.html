@@ -1503,6 +1503,36 @@ body.light .pg-h{color:#141b33}
 #cl-list.pg-groups .vx-card{display:flex;flex-direction:column;align-items:stretch;padding:0;scroll-snap-align:center;overflow:hidden;min-width:0}
 #cl-list.pg-groups .vx-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0;flex:none}
 #cl-list.pg-groups .vx-b{padding:.85rem .9rem 1rem}
+
+/* press kit */
+.pr-top{display:flex;flex-wrap:wrap;gap:1rem;margin:1.6rem 0}
+.pr-dl{flex:1 1 320px;display:flex;align-items:center;gap:1rem;padding:1.1rem 1.4rem;border-radius:14px;background:var(--cyan);color:#00141a;text-decoration:none;box-shadow:0 0 28px rgba(0,229,255,.25);transition:filter .2s,transform .2s}
+.pr-dl:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.pr-dl svg{width:30px;height:30px;flex:none}.pr-dl b{display:block;font-family:var(--fh);font-size:1.25rem}.pr-dl small{font-size:.88rem;opacity:.8}
+.pr-mail{flex:0 1 300px;display:flex;flex-direction:column;justify-content:center;padding:1rem 1.4rem;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text2);text-decoration:none;font-size:.9rem}
+.pr-mail b{font-family:var(--fh);font-size:1.15rem;color:var(--cyan)}
+.pr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1rem}
+.pr-card{padding:1.5rem 1.6rem;border-radius:16px;border:1px solid var(--border);background:var(--card)}
+.pr-card h3,.pr-h{font-family:var(--fh);font-weight:700;font-size:1.2rem;color:var(--cyan);margin:0 0 .6rem}
+.pr-card h3:not(:first-child){margin-top:1.3rem}.pr-card h3:nth-child(-n+2){margin-top:0}
+.pr-card p,.pr-card li{color:var(--text);line-height:1.65}.pr-card ul{margin:0;padding-left:1.1rem}.pr-card li{margin:.25rem 0}
+.pr-facts dl{display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.2rem;margin:0}
+.pr-facts dt{color:var(--text2);font-size:.9rem}.pr-facts dd{margin:0;color:var(--text);font-weight:600}
+.pr-facts a{color:var(--cyan)}
+.pr-dev{display:flex;gap:1rem;align-items:flex-start}.pr-dev img{border-radius:50%;flex:none;border:2px solid rgba(0,229,255,.4)}.pr-dev p{margin:0}
+.pr-h{margin:2rem 0 .9rem}
+.pr-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.pr-shot{position:relative;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/9;background:#05080c}
+.pr-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.pr-shot span{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:1.4rem .8rem .55rem;background:linear-gradient(transparent,rgba(3,5,18,.9));color:#fff;font-family:var(--fh);font-weight:700;font-size:.95rem}
+.pr-shot span b{font-size:.8rem;color:#00141a;background:var(--cyan);border-radius:6px;padding:1px 7px;opacity:0;transition:opacity .2s}
+.pr-shot:hover img{transform:scale(1.04)}.pr-shot:hover span b,.pr-shot:focus-visible span b{opacity:1}
+.pr-logos{display:flex;flex-wrap:wrap;gap:.8rem}
+.pr-logo{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1.2rem 1.6rem;border-radius:14px;border:1px solid var(--border);background:#05070f;color:var(--text2);text-decoration:none;font-size:.85rem}
+.pr-logo-l{background:#eef2f7;color:#4a5570}.pr-logo b{color:var(--cyan)}
+body.light .pr-card,body.light .pr-mail{background:#fff}body.light .pr-dl{background:#007799;color:#fff}
+@media(max-width:900px){.pr-grid{grid-template-columns:1fr}.pr-gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pr-gal{grid-template-columns:1fr}.pr-shot span b{opacity:1}.pr-mail{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -1917,6 +1947,44 @@ body.light .pg-h{color:#141b33}
   </section>
 </div></div>
 
+<div class="tab-panel" id="tab-press"><div class="container">
+  <h2 class="sec-title" data-l="en">Press kit</h2><h2 class="sec-title" data-l="es">Kit de prensa</h2>
+  <p class="sec-sub"><span data-l="en">Everything you need to write or make a video about RSK Studio. All images may be used in articles and videos.</span><span data-l="es">Todo lo necesario para escribir o hacer un vídeo sobre RSK Studio. Puedes usar todas las imágenes en artículos y vídeos.</span></p>
+  <div class="pr-top">
+    <a class="pr-dl" href="press/rsk-studio-presskit.zip" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b data-l="en">Download the full kit</b><b data-l="es">Descargar el kit completo</b><small data-l="en">ZIP · 3.4 MB · logo, 15 images, fact sheet</small><small data-l="es">ZIP · 3,4 MB · logo, 15 imágenes y ficha</small></span></a>
+    <a class="pr-mail" href="mailto:hello@rskstudio.dev"><span data-l="en">Press contact</span><span data-l="es">Contacto de prensa</span><b>hello@rskstudio.dev</b></a>
+  </div>
+  <div class="pr-grid">
+    <section class="pr-card pr-facts">
+      <h3 data-l="en">Fact sheet</h3><h3 data-l="es">Ficha</h3>
+      <dl>
+        <dt data-l="en">Developer</dt><dt data-l="es">Desarrollador</dt><dd>RSK Studio · Isaak Ramos “RamSaK”</dd>
+        <dt data-l="en">Based in</dt><dt data-l="es">Desde</dt><dd data-l="en">Barcelona, Spain</dd><dd data-l="es">Barcelona, España</dd>
+        <dt data-l="en">Product</dt><dt data-l="es">Producto</dt><dd data-l="en">RSK Engine Suite, plugins for RPG Maker MZ</dd><dd data-l="es">RSK Engine Suite, plugins para RPG Maker MZ</dd>
+        <dt data-l="en">Release</dt><dt data-l="es">Lanzamiento</dt><dd data-l="en">Coming soon on Steam</dd><dd data-l="es">Próximamente en Steam</dd>
+        <dt data-l="en">Price</dt><dt data-l="es">Precio</dt><dd data-l="en">To be announced</dd><dd data-l="es">Por anunciar</dd>
+        <dt data-l="en">Runs on</dt><dt data-l="es">Funciona en</dt><dd data-l="en">PC (NW.js), browser; most plugins on Android (JoiPlay)</dd><dd data-l="es">PC (NW.js), navegador; la mayoría en Android (JoiPlay)</dd>
+        <dt data-l="en">Languages</dt><dt data-l="es">Idiomas</dt><dd>11</dd>
+        <dt data-l="en">Links</dt><dt data-l="es">Enlaces</dt><dd><a href="https://store.steampowered.com/app/4580900" target="_blank" rel="noopener">Steam</a> · <a href="https://www.youtube.com/@RSKSTUDIO-OFFICIAL" target="_blank" rel="noopener">YouTube</a> · <a href="https://discord.gg/ent3Hmb5c4" target="_blank" rel="noopener">Discord</a></dd>
+      </dl>
+    </section>
+    <section class="pr-card">
+      <h3 data-l="en">In one paragraph</h3><h3 data-l="es">En un párrafo</h3>
+      <p data-l="en">RSK Studio makes premium plugins for RPG Maker MZ. The Engine Suite brings 22 plugins with visual editors that run inside your game, real 3D worlds and battles, dynamic weather and tactical combat, with commercial use and no royalties. Coming soon on Steam.</p>
+      <p data-l="es">RSK Studio hace plugins premium para RPG Maker MZ. El Engine Suite reúne 22 plugins con editores visuales que funcionan dentro del juego, mundos y batallas en 3D real, clima dinámico y combate táctico, con uso comercial y sin royalties. Próximamente en Steam.</p>
+      <h3 data-l="en">Highlights</h3><h3 data-l="es">Lo más destacado</h3>
+      <ul data-l="en"><li>Every plugin has an in-game editor: change it and see it instantly, no code.</li><li>Real 3D worlds and battles inside RPG Maker MZ.</li><li>RSK Studio Launcher to install, update and activate everything.</li><li>Two 3D DLCs in development: Race &amp; Drift: Underground and Shooter Mode.</li></ul>
+      <ul data-l="es"><li>Cada plugin tiene un editor dentro del juego: cambias algo y lo ves al momento, sin código.</li><li>Mundos y batallas en 3D real dentro de RPG Maker MZ.</li><li>RSK Studio Launcher para instalar, actualizar y activar todo.</li><li>Dos DLC 3D en desarrollo: Race &amp; Drift: Underground y Shooter Mode.</li></ul>
+      <h3 data-l="en">About the developer</h3><h3 data-l="es">Sobre el desarrollador</h3>
+      <div class="pr-dev"><img src="img/creator-avatar-v2.webp" alt="Isaak Ramos (RamSaK)" width="64" height="64"><p data-l="en">Isaak Ramos (RamSaK) is a solo developer from Barcelona. He started with RPG Maker from zero, spent years pushing the engine past its limits with his own systems, and now turns that work into the tools he needed and could not find.</p><p data-l="es">Isaak Ramos (RamSaK) es un desarrollador en solitario de Barcelona. Empezó con RPG Maker desde cero, pasó años llevando el motor más allá de sus límites con sus propios sistemas y ahora convierte ese trabajo en las herramientas que necesitaba y no encontraba.</p></div>
+    </section>
+  </div>
+  <h3 class="pr-h" data-l="en">Images</h3><h3 class="pr-h" data-l="es">Imágenes</h3>
+  <div class="pr-gal"><a class="pr-shot" href="press/img/engine-suite-bubble-studio.jpg" download><img loading="lazy" src="dlc/teaser-poster-v4.webp" alt="Bubble Studio"><span>Bubble Studio<b>↓ JPG</b></span></a><a class="pr-shot" href="press/img/battle-studio-summons.jpg" download><img loading="lazy" src="dlc/battle-summon-poster.webp" alt="Battle Studio"><span>Battle Studio<b>↓ JPG</b></span></a><a class="pr-shot" href="press/img/race-drift-key-art.jpg" download><img loading="lazy" src="dlc/race-poster.webp" alt="Race &amp; Drift: Underground"><span>Race &amp; Drift: Underground<b>↓ JPG</b></span></a><a class="pr-shot" href="press/img/shooter-mode-key-art.jpg" download><img loading="lazy" src="dlc/shooter-poster.webp" alt="Shooter Mode"><span>Shooter Mode<b>↓ JPG</b></span></a><a class="pr-shot" href="press/img/race-drift-2.jpg" download><img loading="lazy" src="dlc/race-still-2.webp" alt="Race &amp; Drift: Underground"><span>Race &amp; Drift: Underground<b>↓ JPG</b></span></a><a class="pr-shot" href="press/img/shooter-mode-1.jpg" download><img loading="lazy" src="dlc/shooter-still-1.webp" alt="Shooter Mode"><span>Shooter Mode<b>↓ JPG</b></span></a><a class="pr-shot" href="press/img/launcher-home.jpg" download><img loading="lazy" src="launcher/home.webp" alt="RSK Studio Launcher"><span>RSK Studio Launcher<b>↓ JPG</b></span></a><a class="pr-shot" href="press/img/engine-suite-cover.jpg" download><img loading="lazy" src="engine-suite.webp" alt="Engine Suite"><span>Engine Suite<b>↓ JPG</b></span></a><a class="pr-shot" href="press/img/rsk-studio-banner.jpg" download><img loading="lazy" src="hero-web-v3.webp" alt="RSK Studio banner"><span>RSK Studio banner<b>↓ JPG</b></span></a></div>
+  <h3 class="pr-h" data-l="en">Logo</h3><h3 class="pr-h" data-l="es">Logo</h3>
+  <div class="pr-logos"><a class="pr-logo" href="press/img/rsk-studio-logo-512.png" download><img src="logo-512.png" alt="RSK Studio logo" width="120" height="120"><span>PNG · 512 × 512 <b>↓</b></span></a><a class="pr-logo pr-logo-l" href="press/img/rsk-studio-logo-512.png" download><img src="logo-512.png" alt="" width="120" height="120"><span data-l="en">On light backgrounds</span><span data-l="es">Sobre fondo claro</span></a></div>
+</div></div>
+
 <div class="tab-panel" id="tab-privacy"><div class="container">
   <h2 class="sec-title" data-l="en">Privacy policy</h2><h2 class="sec-title" data-l="es">Política de privacidad</h2>
   <div class="pv">
@@ -2098,7 +2166,7 @@ body.light .pg-h{color:#141b33}
     <a href="https://ko-fi.com/rskstudio" target="_blank" rel="noopener" title="Ko-fi" style="color:var(--text2);transition:color .2s;display:flex;align-items:center"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path fill-rule="evenodd" d="M1.5 6.2A1.7 1.7 0 0 1 3.2 4.5h13.6a1.7 1.7 0 0 1 1.7 1.7V7h.8a4.3 4.3 0 0 1 0 8.6h-1.1A6.3 6.3 0 0 1 12 20.5H8a6.5 6.5 0 0 1-6.5-6.5V6.2zM18.5 9.2v4.2h.8a2.1 2.1 0 0 0 0-4.2h-.8zM10 16.6s-3.8-2.2-3.8-4.8a2 2 0 0 1 3.8-.9 2 2 0 0 1 3.8.9c0 2.6-3.8 4.8-3.8 4.8z"/></svg></a>
     <a href="mailto:support@rskstudio.dev" title="Email" style="color:var(--text2);transition:color .2s;display:flex;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
   </div>
-  <div style="opacity:.6;"><span data-l="en">© 2026 RSK Studio · All rights reserved</span><span data-l="es">© 2026 RSK Studio · Todos los derechos reservados</span> · <a href="/privacy/" style="color:inherit"><span data-l="en">Privacy</span><span data-l="es">Privacidad</span></a></div>
+  <div style="opacity:.6;"><span data-l="en">© 2026 RSK Studio · All rights reserved</span><span data-l="es">© 2026 RSK Studio · Todos los derechos reservados</span> · <a href="/privacy/" style="color:inherit"><span data-l="en">Privacy</span><span data-l="es">Privacidad</span></a> · <a href="/press/" style="color:inherit"><span data-l="en">Press kit</span><span data-l="es">Kit de prensa</span></a></div>
 </footer>
 <script>
 /* LAUNCH: set to true when the itch.io plugin pages are public */

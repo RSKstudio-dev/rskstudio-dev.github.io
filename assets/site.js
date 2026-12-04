@@ -226,7 +226,7 @@ function rskCenterRows(){
 })();
 
 ;/* multipage: tabs are real pages now */
-var RSK_ROUTES = {"hero": "/", "plugins": "/plugins/", "race": "/race-drift/", "shooter": "/shooter/", "privacy": "/privacy/", "thanks": "/thanks/", "qs": "/plugins/quick-start/", "compat": "/plugins/compatibility/", "cl": "/plugins/versions/", "lic": "/license/", "faq": "/faq/", "sup": "/support/"};
+var RSK_ROUTES = {"hero": "/", "plugins": "/plugins/", "race": "/race-drift/", "shooter": "/shooter/", "privacy": "/privacy/", "thanks": "/thanks/", "press": "/press/", "qs": "/plugins/quick-start/", "compat": "/plugins/compatibility/", "cl": "/plugins/versions/", "lic": "/license/", "faq": "/faq/", "sup": "/support/"};
 openTab = function (id) {
   var p = document.getElementById('tab-' + id);
   if (p && p.classList.contains('on')) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
