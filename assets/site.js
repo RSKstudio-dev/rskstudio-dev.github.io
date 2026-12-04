@@ -252,9 +252,7 @@ function rskArrows(){
   function upd(row){var w=row.parentNode,a=w.querySelectorAll(':scope>.cr-a');if(a.length<2)return;
     var can=mob&&row.scrollWidth>row.clientWidth+4;
     a[0].hidden=!can||row.scrollLeft<8;a[1].hidden=!can||row.scrollLeft>row.scrollWidth-row.clientWidth-8;
-    var m=row.querySelector('img,video,iframe,.sh-thumb'),top=row.offsetTop+(m&&m.offsetHeight>40?m.offsetTop-row.offsetTop+m.offsetHeight/2:row.offsetHeight/2);
-    if(m&&m.offsetParent!==row&&m.offsetHeight>40){var r1=m.getBoundingClientRect(),r0=w.getBoundingClientRect();top=r1.top-r0.top+r1.height/2;}
-    if(row.classList.contains('cx-gr'))top=row.offsetTop+34;
+    var top=row.offsetTop+(row.offsetHeight-6)/2;
     a[0].style.top=a[1].style.top=top+'px';}
 }
 (function(){var go=function(){requestAnimationFrame(function(){requestAnimationFrame(rskArrows)});};

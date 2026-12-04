@@ -1560,9 +1560,9 @@ body.light .cx-gc{background:#fff}
 .cr-w{position:relative}
 .cr-a{display:none}
 @media(max-width:700px){
-  .cr-a{display:flex;align-items:center;justify-content:center;position:absolute;z-index:3;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(8,10,26,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;padding:0;cursor:pointer;transition:opacity .2s;-webkit-tap-highlight-color:transparent}
-  .cr-a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  .cr-a.l{left:2px}.cr-a.r{right:2px}
+  .cr-a{display:flex;align-items:center;justify-content:center;position:absolute;z-index:3;width:28px;height:28px;margin-top:-14px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(8,10,26,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;padding:0;cursor:pointer;transition:opacity .2s;-webkit-tap-highlight-color:transparent}
+  .cr-a svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .cr-a.l{left:-10px}.cr-a.r{right:-10px}
   .cr-a[hidden]{display:flex;opacity:0;pointer-events:none}
   body.light .cr-a{background:rgba(255,255,255,.8);color:#141b33;border-color:rgba(20,30,60,.15)}
 }
@@ -2451,9 +2451,7 @@ function rskArrows(){
   function upd(row){var w=row.parentNode,a=w.querySelectorAll(':scope>.cr-a');if(a.length<2)return;
     var can=mob&&row.scrollWidth>row.clientWidth+4;
     a[0].hidden=!can||row.scrollLeft<8;a[1].hidden=!can||row.scrollLeft>row.scrollWidth-row.clientWidth-8;
-    var m=row.querySelector('img,video,iframe,.sh-thumb'),top=row.offsetTop+(m&&m.offsetHeight>40?m.offsetTop-row.offsetTop+m.offsetHeight/2:row.offsetHeight/2);
-    if(m&&m.offsetParent!==row&&m.offsetHeight>40){var r1=m.getBoundingClientRect(),r0=w.getBoundingClientRect();top=r1.top-r0.top+r1.height/2;}
-    if(row.classList.contains('cx-gr'))top=row.offsetTop+34;
+    var top=row.offsetTop+(row.offsetHeight-6)/2;
     a[0].style.top=a[1].style.top=top+'px';}
 }
 (function(){var go=function(){requestAnimationFrame(function(){requestAnimationFrame(rskArrows)});};
