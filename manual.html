@@ -187,11 +187,8 @@ footer{font-family:var(--fn);letter-spacing:0;font-size:13px}
         const line = (x1, y1, x2, y2, lw, col) => { x.strokeStyle = col; x.lineWidth = lw; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); };
         switch (lang) {
             case 'es': x.fillStyle = '#c60b1e'; x.fillRect(0, 0, w, h); x.fillStyle = '#ffc400'; x.fillRect(0, h / 4, w, h / 2); break;
-            case 'en': x.fillStyle = '#012169'; x.fillRect(0, 0, w, h);
-                line(0, 0, w, h, 4.4, '#fff'); line(w, 0, 0, h, 4.4, '#fff'); line(0, 0, w, h, 1.5, '#c8102e'); line(w, 0, 0, h, 1.5, '#c8102e');
-                line(w / 2, 0, w / 2, h, 6.5, '#fff'); line(0, h / 2, w, h / 2, 6.5, '#fff'); line(w / 2, 0, w / 2, h, 3.6, '#c8102e'); line(0, h / 2, w, h / 2, 3.6, '#c8102e'); break;
-            case 'pt': x.fillStyle = '#da291c'; x.fillRect(0, 0, w, h); x.fillStyle = '#046a38'; x.fillRect(0, 0, w * .4, h);
-                x.fillStyle = '#ffe900'; x.beginPath(); x.arc(w * .4, h / 2, h * .24, 0, 7); x.fill(); x.fillStyle = '#da291c'; x.fillRect(w * .4 - 2.6, h / 2 - 3.2, 5.2, 6); break;
+            case 'en': for (let i = 0; i < 13; i++) { x.fillStyle = i % 2 ? '#fff' : '#b22234'; x.fillRect(0, h * i / 13, w, h / 13 + .5); } x.fillStyle = '#3c3b6e'; x.fillRect(0, 0, w * .4, h * 7 / 13); x.fillStyle = '#fff'; for (let r = 0; r < 4; r++) for (let q = 0; q < 5 - (r % 2); q++) { x.beginPath(); x.arc(w * .4 * ((q + (r % 2 ? 1 : .5)) / 5), h * 7 / 13 * ((r + .6) / 4.2), Math.max(.6, h * .035), 0, 7); x.fill(); } break;
+            case 'pt': x.fillStyle = '#009c3b'; x.fillRect(0, 0, w, h); x.fillStyle = '#ffdf00'; x.beginPath(); x.moveTo(w * .08, h / 2); x.lineTo(w / 2, h * .1); x.lineTo(w * .92, h / 2); x.lineTo(w / 2, h * .9); x.closePath(); x.fill(); x.fillStyle = '#002776'; x.beginPath(); x.arc(w / 2, h / 2, h * .25, 0, 7); x.fill(); x.save(); x.beginPath(); x.arc(w / 2, h / 2, h * .25, 0, 7); x.clip(); x.strokeStyle = '#fff'; x.lineWidth = Math.max(.8, h * .045); x.beginPath(); x.arc(w / 2 - h * .1, h * 1.05, h * .62, -Math.PI * .72, -Math.PI * .28); x.stroke(); x.restore(); break;
             case 'fr': vs(['#002395', '#fff', '#ed2939']); break;
             case 'it': vs(['#009246', '#fff', '#ce2b37']); break;
             case 'de': hs(['#000', '#dd0000', '#ffce00']); break;
@@ -212,7 +209,7 @@ footer{font-family:var(--fn);letter-spacing:0;font-size:13px}
 })();
 
 const LANGS = {
-    es:{flag:'es',name:'Español'},en:{flag:'gb',name:'English'},pt:{flag:'br',name:'Português'},
+    en:{flag:'us',name:'English'},es:{flag:'es',name:'Español'},pt:{flag:'br',name:'Português'},
     fr:{flag:'fr',name:'Français'},de:{flag:'de',name:'Deutsch'},it:{flag:'it',name:'Italiano'},
     ru:{flag:'ru',name:'Русский'},uk:{flag:'ua',name:'Українська'},ja:{flag:'jp',name:'日本語'},
     zh:{flag:'cn',name:'中文'},ko:{flag:'kr',name:'한국어'}
