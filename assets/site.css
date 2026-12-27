@@ -1409,7 +1409,7 @@ body.light .bh-chip{color:#007799}
   /* phones: the four figures as full-width rows (number left, label right), so no label ever has to wrap */
   .bh-nums{display:grid;grid-template-columns:1fr;gap:.5rem;margin-bottom:1.4rem}
   .bh-nums>div,.bh-nums>div:first-child{display:flex;align-items:center;gap:.9rem;text-align:left;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.03);padding:.55rem 1rem}
-  .bh-nums dt{font-size:2rem;min-width:3.2rem;text-align:center}
+  .bh-nums dt{font-size:2rem;flex:0 0 3.8rem;width:3.8rem;text-align:center}
   .bh-nums dd{font-size:1rem;margin:0}
   .bh-btn{display:flex;justify-content:center;width:100%}
   /* the three notes as one left-aligned list, centred as a block */
@@ -1418,7 +1418,7 @@ body.light .bh-chip{color:#007799}
   .bh-ft svg{margin-top:.15rem}
   .bh-btn,.bh-nums dd{white-space:nowrap}
 }
-@media(max-width:360px){.bh-h{font-size:1.4rem}.bh-nums dd{font-size:.9rem}.bh-nums>div,.bh-nums>div:first-child{padding:.5rem .75rem;gap:.6rem}.bh-nums dt{min-width:2.8rem}.bh-btn{font-size:1.05rem;padding:0 1rem}.bh-ft{font-size:.8rem}}
+@media(max-width:360px){.bh-h{font-size:1.4rem}.bh-nums dd{font-size:.9rem}.bh-nums>div,.bh-nums>div:first-child{padding:.5rem .75rem;gap:.6rem}.bh-nums dt{flex-basis:3.4rem;width:3.4rem}.bh-btn{font-size:1.05rem;padding:0 1rem}.bh-ft{font-size:.8rem}}
 @media(max-width:340px){.bh-ft{font-size:.74rem}}
 /* pre-launch: only the Steam card is shown, centre it */
 .buy:not(:has(.buy-itch)){grid-template-columns:1fr}
