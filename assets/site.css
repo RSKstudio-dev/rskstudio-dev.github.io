@@ -1393,6 +1393,18 @@ body.light .buy:not(:has(.buy-itch)) .buy-btn{background:#007799;border-color:#0
 
 /* tutorial (16:9) above the shorts row */
 .sh-tuts{display:grid;gap:1rem;margin:0 0 1.2rem}
+.sh-list{margin:-.4rem 0 1.4rem;text-align:right;font-family:var(--fh);font-weight:700;font-size:.95rem}
+.sh-list a{color:var(--cyan);text-decoration:none}.sh-list a:hover{text-decoration:underline}
+body.light .sh-list a{color:#007799}
+/* several quick looks: a row of cards, the title under each (the thumbnails carry their own big text) */
+.sh-tuts.multi{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.sh-titem{display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.sh-titem .sh-tut{box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.sh-titem .sh-tut .sh-play{width:60px;height:60px;margin:-30px 0 0 -30px}
+.sh-titem .sh-tut .sh-play svg{width:24px;height:24px}
+.sh-titem .sh-tcap{position:static;background:none;padding:0 .15rem;gap:.35rem}
+.sh-titem .sh-tcap b{font-size:1.02rem;color:var(--text,#fff)}
+@media(max-width:860px){.sh-tuts.multi{grid-template-columns:1fr}}
 .sh-tut{position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#05080c;cursor:pointer;padding:0;color:inherit;font:inherit;text-align:left;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .sh-tut img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .sh-tut:hover img{transform:scale(1.02)}

@@ -76,6 +76,8 @@ function lxPick(i){var b=document.querySelectorAll('.lx-shot');b.forEach(functio
 /* Shorts: paste the ID from each link (youtube.com/shorts/ID) and a short title. Empty list = section hidden. */
 /* Tutorials (horizontal videos): youtube.com/watch?v=ID */
 const RSK_TUTORIALS=[
+  {id:'Q-PKIElaDB0',tag:{en:'Quick look',es:'Vistazo rápido'},title:{en:'Speech bubbles and dialogue scenes in RPG Maker MZ',es:'Bocadillos y escenas de diálogo en RPG Maker MZ'}},
+  {id:'-RycfvxkT0Y',tag:{en:'Quick look',es:'Vistazo rápido'},title:{en:'Echo, positional audio and 8 channels in RPG Maker MZ',es:'Eco, audio posicional y 8 canales en RPG Maker MZ'}},
   {id:'fXLonS2AmBw',tag:{en:'Quick look',es:'Vistazo rápido'},title:{en:'Day, night and weather in RPG Maker MZ',es:'Día, noche y clima en RPG Maker MZ'}},
 ];
 const RSK_SHORTS=[
@@ -88,17 +90,22 @@ const RSK_SHORTS=[
   const box=document.getElementById('sh-tuts'), sec=document.getElementById('shorts');
   if(!box||!RSK_TUTORIALS.length) return;
   sec.hidden=false;
+  const multi=RSK_TUTORIALS.length>1; if(multi) box.classList.add('multi');
   for(const v of RSK_TUTORIALS){
     const b=document.createElement('button'); b.className='sh-tut'; b.type='button';
     b.setAttribute('aria-label','Play: '+v.title.en);
     b.innerHTML='<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v.id+'/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg\'">'+
       '<span class="sh-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>'+
-      '<span class="sh-tcap"><em><span data-l="en">'+v.tag.en+'</span><span data-l="es">'+v.tag.es+'</span></em><b><span data-l="en">'+v.title.en+'</span><span data-l="es">'+v.title.es+'</span></b></span>';
+      (multi?'':'<span class="sh-tcap"><em><span data-l="en">'+v.tag.en+'</span><span data-l="es">'+v.tag.es+'</span></em><b><span data-l="en">'+v.title.en+'</span><span data-l="es">'+v.title.es+'</span></b></span>');
     b.addEventListener('click',()=>{ if(b.querySelector('iframe')) return;
       const f=document.createElement('iframe');
       f.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&playsinline=1&rel=0';
       f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title=v.title.en; b.appendChild(f); });
-    box.appendChild(b);
+    if(!multi){ box.appendChild(b); continue; }
+    const it=document.createElement('div'); it.className='sh-titem'; it.appendChild(b);
+    const cap=document.createElement('div'); cap.className='sh-tcap';
+    cap.innerHTML='<em><span data-l="en">'+v.tag.en+'</span><span data-l="es">'+v.tag.es+'</span></em><b><span data-l="en">'+v.title.en+'</span><span data-l="es">'+v.title.es+'</span></b>';
+    it.appendChild(cap); box.appendChild(it);
   }
 })();
 (function(){

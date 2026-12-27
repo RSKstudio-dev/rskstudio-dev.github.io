@@ -1420,6 +1420,18 @@ body.light .buy:not(:has(.buy-itch)) .buy-btn{background:#007799;border-color:#0
 
 /* tutorial (16:9) above the shorts row */
 .sh-tuts{display:grid;gap:1rem;margin:0 0 1.2rem}
+.sh-list{margin:-.4rem 0 1.4rem;text-align:right;font-family:var(--fh);font-weight:700;font-size:.95rem}
+.sh-list a{color:var(--cyan);text-decoration:none}.sh-list a:hover{text-decoration:underline}
+body.light .sh-list a{color:#007799}
+/* several quick looks: a row of cards, the title under each (the thumbnails carry their own big text) */
+.sh-tuts.multi{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.sh-titem{display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.sh-titem .sh-tut{box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.sh-titem .sh-tut .sh-play{width:60px;height:60px;margin:-30px 0 0 -30px}
+.sh-titem .sh-tut .sh-play svg{width:24px;height:24px}
+.sh-titem .sh-tcap{position:static;background:none;padding:0 .15rem;gap:.35rem}
+.sh-titem .sh-tcap b{font-size:1.02rem;color:var(--text,#fff)}
+@media(max-width:860px){.sh-tuts.multi{grid-template-columns:1fr}}
 .sh-tut{position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#05080c;cursor:pointer;padding:0;color:inherit;font:inherit;text-align:left;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .sh-tut img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .sh-tut:hover img{transform:scale(1.02)}
@@ -1738,6 +1750,7 @@ body.light .cx-gc{background:#fff}
           <a href="https://www.youtube.com/@RSKSTUDIO-OFFICIAL?sub_confirmation=1" target="_blank" rel="noopener" class="sh-all" data-l="en">Subscribe on YouTube ↗</a><a href="https://www.youtube.com/@RSKSTUDIO-OFFICIAL?sub_confirmation=1" target="_blank" rel="noopener" class="sh-all" data-l="es">Suscríbete en YouTube ↗</a>
         </div>
         <div class="sh-tuts" id="sh-tuts"></div>
+        <p class="sh-list"><a href="https://www.youtube.com/watch?v=fXLonS2AmBw&amp;list=PLb-vQvUuwK18" target="_blank" rel="noopener"><span data-l="en">All quick looks on YouTube ↗</span><span data-l="es">Todos los vistazos en YouTube ↗</span></a></p>
         <article class="spot">
           <div class="spot-media"><video class="dx-vid spot-vid" muted loop playsinline preload="none" poster="dlc/battle-summon-poster.webp" aria-label="RSK Battle Studio: two summons in battle"><source media="(max-width: 800px)" src="dlc/battle-summon-720p60.mp4" type="video/mp4"><source src="dlc/battle-summon-1080p60.mp4" type="video/mp4"></video></div>
           <div class="spot-b">
@@ -2279,6 +2292,8 @@ function lxPick(i){var b=document.querySelectorAll('.lx-shot');b.forEach(functio
 /* Shorts: paste the ID from each link (youtube.com/shorts/ID) and a short title. Empty list = section hidden. */
 /* Tutorials (horizontal videos): youtube.com/watch?v=ID */
 const RSK_TUTORIALS=[
+  {id:'Q-PKIElaDB0',tag:{en:'Quick look',es:'Vistazo rápido'},title:{en:'Speech bubbles and dialogue scenes in RPG Maker MZ',es:'Bocadillos y escenas de diálogo en RPG Maker MZ'}},
+  {id:'-RycfvxkT0Y',tag:{en:'Quick look',es:'Vistazo rápido'},title:{en:'Echo, positional audio and 8 channels in RPG Maker MZ',es:'Eco, audio posicional y 8 canales en RPG Maker MZ'}},
   {id:'fXLonS2AmBw',tag:{en:'Quick look',es:'Vistazo rápido'},title:{en:'Day, night and weather in RPG Maker MZ',es:'Día, noche y clima en RPG Maker MZ'}},
 ];
 const RSK_SHORTS=[
@@ -2291,17 +2306,22 @@ const RSK_SHORTS=[
   const box=document.getElementById('sh-tuts'), sec=document.getElementById('shorts');
   if(!box||!RSK_TUTORIALS.length) return;
   sec.hidden=false;
+  const multi=RSK_TUTORIALS.length>1; if(multi) box.classList.add('multi');
   for(const v of RSK_TUTORIALS){
     const b=document.createElement('button'); b.className='sh-tut'; b.type='button';
     b.setAttribute('aria-label','Play: '+v.title.en);
     b.innerHTML='<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v.id+'/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg\'">'+
       '<span class="sh-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>'+
-      '<span class="sh-tcap"><em><span data-l="en">'+v.tag.en+'</span><span data-l="es">'+v.tag.es+'</span></em><b><span data-l="en">'+v.title.en+'</span><span data-l="es">'+v.title.es+'</span></b></span>';
+      (multi?'':'<span class="sh-tcap"><em><span data-l="en">'+v.tag.en+'</span><span data-l="es">'+v.tag.es+'</span></em><b><span data-l="en">'+v.title.en+'</span><span data-l="es">'+v.title.es+'</span></b></span>');
     b.addEventListener('click',()=>{ if(b.querySelector('iframe')) return;
       const f=document.createElement('iframe');
       f.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&playsinline=1&rel=0';
       f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title=v.title.en; b.appendChild(f); });
-    box.appendChild(b);
+    if(!multi){ box.appendChild(b); continue; }
+    const it=document.createElement('div'); it.className='sh-titem'; it.appendChild(b);
+    const cap=document.createElement('div'); cap.className='sh-tcap';
+    cap.innerHTML='<em><span data-l="en">'+v.tag.en+'</span><span data-l="es">'+v.tag.es+'</span></em><b><span data-l="en">'+v.title.en+'</span><span data-l="es">'+v.title.es+'</span></b>';
+    it.appendChild(cap); box.appendChild(it);
   }
 })();
 (function(){
